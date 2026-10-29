@@ -74,27 +74,6 @@ package X2CitySpecification_BatterySupervision_MeasurementQualification {
     satisfy bmsGroupVoltageQualification by
         X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
 
-    requirement <'REQ-SYS-BMSIF-007'> bmsIdentityInformationDecoding : AbstractSoftwareRequirement {
-        doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
-            Parent: [REQ-SYS-BMS-003](../../Specification/BmsIntegration.sysml). Sources:
-            [selected-unit UART acceptance](../BatterySupervision.md#selected-unit-uart-read-acceptance-contract),
-            [BAT-001](../../BatteryAssembly/BatteryAssembly.md#fixed-inputs-and-provenance). Verify: T-SW/T-SYS identity
-            decoding against installed-unit captures. Encoding remains open under OI-041/061 and
-            WS-OI-018/019. Startup checks are BATSUP-001.
-        */
-        subject supervision:BatterySupervision =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
-        require constraint {
-            doc /*
-                BatterySupervision shall decode and preserve identity information as informational data only
-                when an accepted 0x05 payload conforms to the selected-unit schema.
-            */
-        }
-    }
-    satisfy bmsIdentityInformationDecoding by
-        X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
-
     requirement <'REQ-SYS-BMSIF-008'> bmsTemperatureQualification : AbstractSoftwareRequirement {
         doc /*
             Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.

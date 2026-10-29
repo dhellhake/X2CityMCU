@@ -54,7 +54,6 @@ package X2CitySpecification_BatteryControl_BmsIntegration {
         require X2CitySpecification_BatterySupervision_BmsCommunication::bmsTransactionAcceptance;
         require X2CitySpecification_BatterySupervision_MeasurementQualification::bmsBasicInformationDecoding;
         require X2CitySpecification_BatterySupervision_MeasurementQualification::bmsGroupVoltageQualification;
-        require X2CitySpecification_BatterySupervision_MeasurementQualification::bmsIdentityInformationDecoding;
         require X2CitySpecification_BatterySupervision_MeasurementQualification::bmsTemperatureQualification;
         require X2CitySpecification_BatterySupervision_MeasurementQualification::bmsFieldQualification;
         require X2CitySpecification_BatterySupervision_MeasurementQualification::bmsObservationAgeQualification;
@@ -74,7 +73,6 @@ package X2CitySpecification_BatteryControl_BmsIntegration {
         require X2CitySpecification_BatterySupervision_BmsCommunication::bmsOutstandingRequestLimit;
         require X2CitySpecification_BatterySupervision_BmsCommunication::bmsReadRetrySchedule;
         require X2CitySpecification_BatterySupervision_Reporting::bmsOutputPublicationTiming;
-        require X2CitySpecification_BatterySupervision_BmsCommunication::bmsIdentityRequestSchedule;
         require X2CitySpecification_BatterySupervision_Reporting::bmsPackCurrentPublication;
     }
     satisfy batteryInterfaceProvision by X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl;

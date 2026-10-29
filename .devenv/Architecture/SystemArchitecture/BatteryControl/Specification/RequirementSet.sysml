@@ -144,7 +144,6 @@ package X2CitySpecification_BatteryControl_RequirementSet {
         end #derive bmsTransactionAcceptance : Requirements::RequirementCheck;
         end #derive bmsBasicInformationDecoding : Requirements::RequirementCheck;
         end #derive bmsGroupVoltageQualification : Requirements::RequirementCheck;
-        end #derive bmsIdentityInformationDecoding : Requirements::RequirementCheck;
         end #derive bmsTemperatureQualification : Requirements::RequirementCheck;
         end #derive bmsFieldQualification : Requirements::RequirementCheck;
         end #derive bmsObservationAgeQualification : Requirements::RequirementCheck;
@@ -157,7 +156,6 @@ package X2CitySpecification_BatteryControl_RequirementSet {
         end #derive bmsOutstandingRequestLimit : Requirements::RequirementCheck;
         end #derive bmsReadRetrySchedule : Requirements::RequirementCheck;
         end #derive bmsOutputPublicationTiming : Requirements::RequirementCheck;
-        end #derive bmsIdentityRequestSchedule : Requirements::RequirementCheck;
         end #derive bmsPackCurrentPublication : Requirements::RequirementCheck;
         end #derive statusReporting : Requirements::RequirementCheck;
     }
@@ -174,7 +172,6 @@ package X2CitySpecification_BatteryControl_RequirementSet {
         end bmsTransactionAcceptance ::> X2CitySpecification_BatterySupervision_BmsCommunication::bmsTransactionAcceptance;
         end bmsBasicInformationDecoding ::> X2CitySpecification_BatterySupervision_MeasurementQualification::bmsBasicInformationDecoding;
         end bmsGroupVoltageQualification ::> X2CitySpecification_BatterySupervision_MeasurementQualification::bmsGroupVoltageQualification;
-        end bmsIdentityInformationDecoding ::> X2CitySpecification_BatterySupervision_MeasurementQualification::bmsIdentityInformationDecoding;
         end bmsTemperatureQualification ::> X2CitySpecification_BatterySupervision_MeasurementQualification::bmsTemperatureQualification;
         end bmsFieldQualification ::> X2CitySpecification_BatterySupervision_MeasurementQualification::bmsFieldQualification;
         end bmsObservationAgeQualification ::> X2CitySpecification_BatterySupervision_MeasurementQualification::bmsObservationAgeQualification;
@@ -187,7 +184,6 @@ package X2CitySpecification_BatteryControl_RequirementSet {
         end bmsOutstandingRequestLimit ::> X2CitySpecification_BatterySupervision_BmsCommunication::bmsOutstandingRequestLimit;
         end bmsReadRetrySchedule ::> X2CitySpecification_BatterySupervision_BmsCommunication::bmsReadRetrySchedule;
         end bmsOutputPublicationTiming ::> X2CitySpecification_BatterySupervision_Reporting::bmsOutputPublicationTiming;
-        end bmsIdentityRequestSchedule ::> X2CitySpecification_BatterySupervision_BmsCommunication::bmsIdentityRequestSchedule;
         end bmsPackCurrentPublication ::> X2CitySpecification_BatterySupervision_Reporting::bmsPackCurrentPublication;
         end statusReporting ::> X2CitySpecification_BatteryControl_Reporting::batteryStatusReporting;
     }

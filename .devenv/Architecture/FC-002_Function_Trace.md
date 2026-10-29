@@ -5,13 +5,13 @@
 
 The historical [package release record](FC-001_Functional_Concept.md#release-record) approved that released contribution trace. Logical ownership remains provisional for current working rows; the trace does not approve working successors or change their requirement statuses. The 2026-10-28 BatteryControl working clarification traces independent BatteryStatus reporting and restart-retained battery operating effects through F-003/F-006/F-007; the current Draft battery refinements add distinct report ordering, low-voltage warning status, output timing and physical protection owners without claiming release approval.
 
-Historical release context: **171 Approved, 12 Draft, 3 Deferred and 2 Withdrawn** among 188 catalogue records and **11 separately Approved safety goals**. The current EPCS scope is Draft: 14 functions, 11 active interface identities, eight active goals, 28 active events and a 337-record requirements catalogue including five inactive records and 207 architecture-hosted records, plus the current Draft FSC, battery, riding-current-coordination and inverter-current-estimation refinements. Historical trace counts do not approve the scope update. **F** means a functional contribution; **C** means a cross-cutting configuration/performance/environment or interface constraint applied to the listed functions. Neither is a change to requirement Type/Target, approval or a claim of satisfaction. Inactive records impose no functional obligation.
+Historical release context: **171 Approved, 12 Draft, 3 Deferred and 2 Withdrawn** among 188 catalogue records and **11 separately Approved safety goals**. The current EPCS scope is Draft: 14 functions, 11 active interface identities, eight active goals, 28 active events and a 335-record requirements catalogue including five inactive records, plus the current Draft FSC, battery, riding-current-coordination and inverter-current-estimation refinements. Historical trace counts do not approve the scope update. **F** means a functional contribution; **C** means a cross-cutting configuration/performance/environment or interface constraint applied to the listed functions. Neither is a change to requirement Type/Target, approval or a claim of satisfaction. Inactive records impose no functional obligation.
 
 Each requirement link leads to its canonical text, target, source and verification. Function links lead to contracts and coordinating logical owners. Whole-item constraints retain their upstream responsible target even where several functions contribute; this table does not allocate a requirement to several owners. Explicit parent relations for the new FSC rows are in their Derived from columns. Existing supporting requirements are not retroactively made safety-derived children.
 
 ## Released traction-control supplement
 
-The released 188-record snapshot and its five traction-control allocation records are historical. The active function trace below retains the current 319 System/Abstract requirement records; software and unit realizations remain pending.
+The released 188-record snapshot and its five traction-control allocation records are historical. The function trace below records contributions of current System/Abstract requirements; software and unit realizations remain pending.
 
 | Requirement / canonical source | Status / role | Contributing functionAs) |
 |---|---|---|
@@ -70,7 +70,6 @@ The released 188-record snapshot and its five traction-control allocation record
 | [REQ-SYS-BMSIF-003](SystemArchitecture/BatteryControl/BatterySupervision/Specification/BmsCommunication.sysml) | Draft / F | [F-006](FC-001_Functional_Concept.md#f-006) |
 | [REQ-SYS-BMSIF-005](SystemArchitecture/BatteryControl/BatterySupervision/Specification/MeasurementQualification.sysml) | Draft / F | [F-006](FC-001_Functional_Concept.md#f-006) |
 | [REQ-SYS-BMSIF-006](SystemArchitecture/BatteryControl/BatterySupervision/Specification/MeasurementQualification.sysml) | Draft / F | [F-006](FC-001_Functional_Concept.md#f-006) |
-| [REQ-SYS-BMSIF-007](SystemArchitecture/BatteryControl/BatterySupervision/Specification/MeasurementQualification.sysml) | Draft / F | [F-006](FC-001_Functional_Concept.md#f-006) |
 | [REQ-SYS-BMSIF-008](SystemArchitecture/BatteryControl/BatterySupervision/Specification/MeasurementQualification.sysml) | Draft / F | [F-006](FC-001_Functional_Concept.md#f-006), [F-007](FC-001_Functional_Concept.md#f-007) |
 | [REQ-SYS-BMSIF-009](SystemArchitecture/BatteryControl/BatterySupervision/Specification/MeasurementQualification.sysml) | Draft / F | [F-006](FC-001_Functional_Concept.md#f-006), [F-007](FC-001_Functional_Concept.md#f-007) |
 | [REQ-SYS-BMSIF-010](SystemArchitecture/BatteryControl/BatterySupervision/Specification/MeasurementQualification.sysml) | Draft / F | [F-006](FC-001_Functional_Concept.md#f-006), [F-007](FC-001_Functional_Concept.md#f-007) |
@@ -84,7 +83,6 @@ The released 188-record snapshot and its five traction-control allocation record
 | [REQ-SYS-BMSIF-018](SystemArchitecture/BatteryControl/BatterySupervision/Specification/BmsCommunication.sysml) | Draft / F | [F-006](FC-001_Functional_Concept.md#f-006) |
 | [REQ-SYS-BMSIF-019](SystemArchitecture/BatteryControl/BatterySupervision/Specification/BmsCommunication.sysml) | Draft / F | [F-006](FC-001_Functional_Concept.md#f-006) |
 | [REQ-SYS-BMSIF-020](SystemArchitecture/BatteryControl/BatterySupervision/Specification/Reporting.sysml) | Draft / F | [F-006](FC-001_Functional_Concept.md#f-006) |
-| [REQ-SYS-BMSIF-021](SystemArchitecture/BatteryControl/BatterySupervision/Specification/BmsCommunication.sysml) | Draft / F | [F-006](FC-001_Functional_Concept.md#f-006) |
 | [REQ-SYS-BMSIF-022](SystemArchitecture/BatteryControl/BatterySupervision/Specification/Reporting.sysml) | Draft / F | [F-006](FC-001_Functional_Concept.md#f-006), [F-007](FC-001_Functional_Concept.md#f-007) |
 | [REQ-SYS-LGTPOL-001](SystemArchitecture/LightControl/LightModeSelection/Specification/Requirements.sysml) | Draft / F | [F-016](FC-001_Functional_Concept.md#f-016) |
 | [REQ-SYS-LGTPOL-002](SystemArchitecture/LightControl/LightModeSelection/Specification/Requirements.sysml) | Draft / F | [F-016](FC-001_Functional_Concept.md#f-016) |

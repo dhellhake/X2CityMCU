@@ -14,7 +14,7 @@ package X2CitySpecification_BatterySupervision_BmsCommunication {
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                BatterySupervision shall issue only supported read-only BMS requests 0x03, 0x04 and 0x05.
+                BatterySupervision shall issue only supported read-only BMS requests 0x03 and 0x04.
             */
         }
     }
@@ -127,23 +127,4 @@ package X2CitySpecification_BatterySupervision_BmsCommunication {
     satisfy bmsReadRetrySchedule by
         X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
 
-    requirement <'REQ-SYS-BMSIF-021'> bmsIdentityRequestSchedule : AbstractSoftwareRequirement {
-        doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
-            Parent(s): REQ-SYS-BMS-003 (../BatteryControl.sysml). Source:
-            [selected-unit UART acceptance](../BatterySupervision.md#selected-unit-uart-read-acceptance-contract);
-            [Battery Integration consumer acceptance](../../BatteryControl.md#per-consumer-information-acceptance).
-            Verify: T-SW/T-SYS against accepted and rejected source evidence and applicable boundaries.
-            Open: installed-unit acceptance and physical timing under OI-041/061 and WS-OI-018/019.
-        */
-        subject supervision:BatterySupervision =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
-        require constraint {
-            doc /*
-                BatterySupervision shall issue no periodic 0x05 identity request.
-            */
-        }
-    }
-    satisfy bmsIdentityRequestSchedule by
-        X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
 }

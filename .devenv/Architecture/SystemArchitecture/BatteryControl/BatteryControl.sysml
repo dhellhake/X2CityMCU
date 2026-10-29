@@ -12,12 +12,11 @@ package X2CityContract_BatteryControl {
     enum def BmsReadRecordKind {
         enum Basic;
         enum FourteenGroup;
-        enum Identity;
     }
 
     item def BmsReadRequest {
         doc /*
-            A selected UART request for one BMSIF-001 record: Basic, FourteenGroup, or Identity. It is
+            A selected UART request for one BMSIF-001 record: Basic or FourteenGroup. It is
             read-only: it cannot write configuration, override protection, or command charging.
         */
         attribute recordKind:BmsReadRecordKind;
@@ -48,14 +47,13 @@ package X2CityContract_BatteryControl {
             Reported BMS identity/configuration evidence needed by BMSIF-001 to qualify source SOC against
             the fixed compiled configuration. Remaining capacity, standard nominal capacity, series-group
             count, and version are Basic (0x03) evidence; nominal capacity is not optional learned FCC and
-            requires scale and profile calibration qualification; reportedBmsIdentity is only Identity
-            (0x05) evidence. A response carries only its applicable evidence and does not establish
+            requires scale and profile calibration qualification. A response carries only its applicable
+            evidence and does not establish
             calibration, capacity acceptance, or a BMS write/configuration action.
         */
         attribute reportedRemainingCapacityAmpereHours:Real[0..1];
         attribute reportedNominalCapacityAmpereHours:Real[0..1];
         attribute reportedSeriesGroupCount:Integer[0..1];
-        attribute reportedBmsIdentity:String[0..1];
         attribute reportedBmsVersion:String[0..1];
     }
 
@@ -63,8 +61,8 @@ package X2CityContract_BatteryControl {
         doc /*
             Discriminated supplied BMS source response. Basic (0x03) carries its pack voltage/current,
             candidate SOC, available temperatures, protection/path state, capacity/group-count, and version
-            evidence; FourteenGroup (0x04) carries exactly the fourteen group voltages; Identity (0x05)
-            carries the device identity. Fields outside the selected recordKind are absent/unavailable,
+            evidence; FourteenGroup (0x04) carries exactly the fourteen group voltages. Fields outside
+            the selected recordKind are absent/unavailable,
             never fabricated or treated as current.
         */
         attribute recordKind:BmsReadRecordKind;

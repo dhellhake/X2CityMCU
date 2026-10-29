@@ -36,7 +36,6 @@ package X2CitySpecification_BatterySupervision_RequirementSet {
         require X2CitySpecification_BatterySupervision_BmsCommunication::bmsTransactionAcceptance;
         require X2CitySpecification_BatterySupervision_MeasurementQualification::bmsBasicInformationDecoding;
         require X2CitySpecification_BatterySupervision_MeasurementQualification::bmsGroupVoltageQualification;
-        require X2CitySpecification_BatterySupervision_MeasurementQualification::bmsIdentityInformationDecoding;
         require X2CitySpecification_BatterySupervision_MeasurementQualification::bmsTemperatureQualification;
         require X2CitySpecification_BatterySupervision_MeasurementQualification::bmsFieldQualification;
         require X2CitySpecification_BatterySupervision_MeasurementQualification::bmsObservationAgeQualification;
@@ -49,7 +48,6 @@ package X2CitySpecification_BatterySupervision_RequirementSet {
         require X2CitySpecification_BatterySupervision_BmsCommunication::bmsOutstandingRequestLimit;
         require X2CitySpecification_BatterySupervision_BmsCommunication::bmsReadRetrySchedule;
         require X2CitySpecification_BatterySupervision_Reporting::bmsOutputPublicationTiming;
-        require X2CitySpecification_BatterySupervision_BmsCommunication::bmsIdentityRequestSchedule;
         require X2CitySpecification_BatterySupervision_Reporting::bmsPackCurrentPublication;
         require X2CitySpecification_BatterySupervision_StartupAndRestart::startupRequiredEvidenceDeadline;
         require X2CitySpecification_BatterySupervision_FaultHandling::cyclicRequiredEvidenceFault;
