@@ -265,6 +265,7 @@ package X2CitySpecification_BatteryControl_RequirementSet {
         end #derive bmsMosDisabledStatus : Requirements::RequirementCheck;
         end #derive batteryFaultRecognition : Requirements::RequirementCheck;
         end #derive batteryStatusPublication : Requirements::RequirementCheck;
+        end #derive batteryFaultConditionQualification : Requirements::RequirementCheck;
         end #derive batteryStatusRestart : Requirements::RequirementCheck;
         end #derive lowDischargeVoltageStatus : Requirements::RequirementCheck;
     }
@@ -274,6 +275,7 @@ package X2CitySpecification_BatteryControl_RequirementSet {
         end bmsMosDisabledStatus ::> X2CitySpecification_BatterySupervision_Reporting::bmsMosDisabledStatus;
         end batteryFaultRecognition ::> X2CitySpecification_BatterySupervision_FaultHandling::batteryFaultRecognition;
         end batteryStatusPublication ::> X2CitySpecification_BatterySupervision_Reporting::batteryStatusPublication;
+        end batteryFaultConditionQualification ::> X2CitySpecification_BatterySupervision_Reporting::batteryFaultConditionQualification;
         end batteryStatusRestart ::> X2CitySpecification_BatterySupervision_StartupAndRestart::batteryStatusRestart;
         end lowDischargeVoltageStatus ::> X2CitySpecification_BatterySupervision_Reporting::lowDischargeVoltageStatus;
     }

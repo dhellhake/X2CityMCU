@@ -40,6 +40,7 @@ package X2CitySystemArchitecture {
 
     alias Qualification for X2CitySharedContracts::Qualification;
     alias QualifiedCurrent for X2CitySharedContracts::QualifiedCurrent;
+    alias QualifiedBoolean for X2CitySharedContracts::QualifiedBoolean;
     alias QualifiedPercentage for X2CitySharedContracts::QualifiedPercentage;
     alias ValidityStatus for X2CitySharedContracts::ValidityStatus;
         alias Expiry for X2CitySharedContracts::Expiry;
@@ -115,7 +116,6 @@ package X2CitySystemArchitecture {
     alias BmsReadRequestInputPort for X2CityContract_BatteryControl::BmsReadRequestInputPort;
     alias BmsTelemetryOutputPort for X2CityContract_BatteryControl::BmsTelemetryOutputPort;
     alias BmsTelemetryInputPort for X2CityContract_BatteryControl::BmsTelemetryInputPort;
-    alias BatteryStatus for X2CityContract_BatteryControl::BatteryStatus;
     alias BatteryStatusOutputPort for X2CityContract_BatteryControl::BatteryStatusOutputPort;
     alias BatteryStatusInputPort for X2CityContract_BatteryControl::BatteryStatusInputPort;
     alias BatteryOperatingLimitsOutputPort for X2CityContract_BatteryControl::BatteryOperatingLimitsOutputPort;

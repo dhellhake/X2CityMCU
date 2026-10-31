@@ -92,6 +92,6 @@ The existing charge and discharge voltage tapers use the current assigned values
 - [FaultHandling](Specification/FaultHandling.sysml)
 - [MeasurementQualification](Specification/MeasurementQualification.sysml)
 - [RegenerativeChargeCapability](Specification/RegenerativeChargeCapability.sysml)
-- [Reporting](Specification/Reporting.sysml)
+- [Reporting](Specification/Reporting.sysml) — includes [REQ-SYS-BATSUP-028](Specification/Reporting.sysml) (qualified BatteryStatus reporting fields).
 - [RequirementSet](Specification/RequirementSet.sysml)
 - [StartupAndRestart](Specification/StartupAndRestart.sysml)

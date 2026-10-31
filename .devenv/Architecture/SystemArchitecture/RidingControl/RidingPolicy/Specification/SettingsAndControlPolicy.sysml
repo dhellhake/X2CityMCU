@@ -480,9 +480,12 @@ package X2CitySpecification_RidingPolicy_SettingsAndControlPolicy {
         require constraint {
             doc /*
                 RidingPolicy shall publish on reportableErrorCodesOut a qualified set of
-                distinct currently positively known reportable codes, including 0x01 for
-                known true lowDischargeVoltageWarning or MOS-disabled warning and the
-                assigned codes for current qualified present faults. Qualified false,
+                distinct currently positively known reportable codes, including 0x01 when either
+                batteryStatusIn.lowDischargeVoltageWarning or batteryStatusIn.mosDisabledWarning has
+                value=true and qualification=Qualified, and 0x07 when
+                batteryStatusIn.batteryFault has value=true and qualification=Qualified. Unknown or
+                false evidence in any pair does not hide another pair's known positive cause.
+                Other mapped fault codes remain unchanged. Qualified false,
                 absent, stale or unknown evidence withdraws the respective cause; other
                 positively known causes remain reportable. Deduplicate causes sharing a
                 code. The empty set does not establish health or readiness. This reporting

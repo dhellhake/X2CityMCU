@@ -79,18 +79,6 @@ package X2CityContract_BatteryControl {
         item socSourceEvidence:BmsSocSourceEvidence[0..1];
     }
 
-    item def BatteryStatus {
-        doc /*
-            Logical reporting contract: battery fault, ordinary at-least-one-MOS-disabled warning, and
-            lowDischargeVoltageWarning are independent, simultaneous conditions. Each has meaningful
-            known/unknown state; unknown is not absence. Battery fault includes BMS faults (including BMS
-            thermal faults), recognized startup mismatch and recognized required battery-information
-            failure under REQ-SYS-BATSUP-017, REQ-SYS-BATSUP-022 and REQ-SYS-BATSUP-023. Diagnostic evidence remains available independently of operating-limit
-            qualification. This item carries reporting information only; detailed representation is deferred
-            to software realization.
-        */
-    }
-
     port def BatteryPowerPort {
         doc /*
             Physical bidirectional battery-power connection between BatteryControl and EnergyPath.
@@ -129,18 +117,36 @@ package X2CityContract_BatteryControl {
 
     port def BatteryStatusOutputPort {
         doc /*
-            Publishes independent battery reporting conditions including lowDischargeVoltageWarning;
-            operating qualification and effective limits travel as independent current pairs.
+            Publishes independent qualified Boolean reports of current battery fault, MOS-disabled state,
+            and low discharge voltage. Each condition carries its own qualification. Reporting does not set
+            operating limits.
         */
-        out item status:BatteryStatus;
+        out item batteryFault:QualifiedBoolean {
+            doc /*
+                Any known present current cause under REQ-SYS-BATSUP-017, -022 or -023 is true. False is
+                qualified only when all applicable cause assessments are known absent; otherwise unknown.
+            */
+        }
+        out item mosDisabledWarning:QualifiedBoolean {
+            doc /*
+                Requires both MOS path states to be qualified: true if either is disabled, false if both
+                are enabled, and unknown otherwise (REQ-SYS-BATSUP-006).
+            */
+        }
+        out item lowDischargeVoltageWarning:QualifiedBoolean {
+            doc /*
+                Requires qualified readings for all fourteen group voltages and qualified discharge cutoff
+                calibration: true when Vl <= Dcut, false when Vl > Dcut, and unknown otherwise
+                (REQ-SYS-BATSUP-026).
+            */
+        }
     }
 
     port def BatteryStatusInputPort {
-        doc /*
-            Receives independent battery reporting conditions including lowDischargeVoltageWarning at
-            RidingControl.
-        */
-        in item status:BatteryStatus;
+        doc /* Receives three independent qualified Boolean reporting conditions at RidingControl. */
+        in item batteryFault:QualifiedBoolean;
+        in item mosDisabledWarning:QualifiedBoolean;
+        in item lowDischargeVoltageWarning:QualifiedBoolean;
     }
 
     port def BatteryOperatingLimitsOutputPort {
@@ -214,7 +220,9 @@ package X2CityContract_BatteryControl {
     interface def IfA003BatteryStatus {
         end producer:BatteryStatusOutputPort;
         end consumer:BatteryStatusInputPort;
-        flow producer.status to consumer.status;
+        flow producer.batteryFault to consumer.batteryFault;
+        flow producer.mosDisabledWarning to consumer.mosDisabledWarning;
+        flow producer.lowDischargeVoltageWarning to consumer.lowDischargeVoltageWarning;
     }
 
     interface def IfA003BatteryOperatingLimits {
@@ -284,8 +292,9 @@ package X2CityComponent_BatteryControl {
         }
         port batteryStatusOut:BatteryStatusOutputPort {
             doc /*
-                External RidingControl reporting conditions, including independent
-                lowDischargeVoltageWarning.
+                External current BMS fault and independent warnings for both-MOS-disabled and low
+                discharge voltage. Each is reported only when its own evidence is qualified. Reporting
+                is independent of operating-limit and operating-policy decisions.
             */
         }
         port batteryOperatingLimitsOut:BatteryOperatingLimitsOutputPort {
@@ -313,7 +322,9 @@ package X2CityComponent_BatteryControl {
         connect batterySupervision.bmsReadRequestOut to batteryAssembly.bms.bmsReadRequestIn;
         interface bmsTelemetryFromAssembly : IfA009BmsTelemetry
         connect batteryAssembly.bms.bmsTelemetryOut to batterySupervision.bmsTelemetryIn;
-        flow statusFromSupervision from batterySupervision.batteryStatusOut.status to batteryStatusOut.status;
+        flow batteryFaultFromSupervision from batterySupervision.batteryStatusOut.batteryFault to batteryStatusOut.batteryFault;
+        flow mosDisabledWarningFromSupervision from batterySupervision.batteryStatusOut.mosDisabledWarning to batteryStatusOut.mosDisabledWarning;
+        flow lowDischargeVoltageWarningFromSupervision from batterySupervision.batteryStatusOut.lowDischargeVoltageWarning to batteryStatusOut.lowDischargeVoltageWarning;
         flow dischargeLimitFromSupervision from batterySupervision.batteryOperatingLimitsOut.dischargeCurrentLimitAmperes to
             batteryOperatingLimitsOut.dischargeCurrentLimitAmperes;
         flow regenerativeChargeLimitFromSupervision from batterySupervision.batteryOperatingLimitsOut.regenerativeChargeCurrentLimitAmperes to

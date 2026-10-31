@@ -52,8 +52,11 @@ package X2CityComponent_BatterySupervision {
         }
         port batteryStatusOut:BatteryStatusOutputPort {
             doc /*
-                Publishes independent battery reporting conditions including lowDischargeVoltageWarning;
-                operating qualification and effective limits travel as independent current pairs.
+                Publishes current BMS fault and independent both-MOS-disabled and low-discharge-voltage
+                warnings. Each condition carries its own qualification and is updated independently of
+                operating limits. Battery fault is true for any known current BMS fault, startup fault, or
+                failure of required battery information; warnings require their respective known evidence.
+                This reporting does not impose operating limits.
             */
         }
         port batteryOperatingLimitsOut:BatteryOperatingLimitsOutputPort {

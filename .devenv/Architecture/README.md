@@ -1,6 +1,6 @@
 # Architecture and requirements
 
-**Historical scoped approval — 2026-10-31:** Dominik approved the 65 then-current canonical requirements allocated under BatteryControl, BatteryAssembly, Cells, Bms and BatterySupervision. The current BatteryControl collection has 64 canonical requirements: 47 Approved and 17 Draft, across eight collections (three Approved, five Draft). These current statuses do not extend the historical approval. See the [BatteryControl approval record](SystemArchitecture/BatteryControl/BatteryControl.md#requirement-review-status); other requirements retain their recorded statuses.
+**Historical scoped approval — 2026-10-31:** Dominik approved the 65 then-current canonical requirements allocated under BatteryControl, BatteryAssembly, Cells, Bms and BatterySupervision. The current BatteryControl collection has 65 canonical requirements: 47 Approved and 18 Draft, across eight collections (three Approved, five Draft). These current statuses do not extend the historical approval. See the [BatteryControl approval record](SystemArchitecture/BatteryControl/BatteryControl.md#requirement-review-status); other requirements retain their recorded statuses.
 
 The current scope is the Draft E/E retrofit on a supplied BMW mechanical platform. The 2026-10-06 owner scope decision is not a release; software realization, electrical allocation and verification remain open.
 

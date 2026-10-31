@@ -22,7 +22,7 @@ The released 188-record snapshot and its five traction-control allocation record
 | [REQ-AS-TRQDC-001](SystemArchitecture/Traction/TractionControl/MotorControl/Specification/Requirements.sysml) | Draft Abstract Software / F | [F-005](FC-001_Functional_Concept.md#f-005), [F-009](FC-001_Functional_Concept.md#f-009) |
 | [REQ-AS-TRQDC-002](SystemArchitecture/Traction/TractionControl/MotorControl/Specification/Requirements.sysml) | Draft Abstract Software / F | [F-005](FC-001_Functional_Concept.md#f-005), [F-009](FC-001_Functional_Concept.md#f-009) |
 
-**Historical partial approval — 2026-10-31:** The 65 then-current canonical requirements allocated under BatteryControl, BatteryAssembly, Cells, Bms and BatterySupervision were Approved. The current BatteryControl collection contains 64 canonical requirements (47 Approved, 17 Draft); this status reconciliation does not extend the historical approval. See the [BatteryControl approval record](SystemArchitecture/BatteryControl/BatteryControl.md#requirement-review-status). Other rows and the overall EPCS trace retain their recorded statuses.
+**Historical partial approval — 2026-10-31:** The 65 then-current canonical requirements allocated under BatteryControl, BatteryAssembly, Cells, Bms and BatterySupervision were Approved. The current BatteryControl collection contains 65 canonical requirements (47 Approved, 18 Draft); this status reconciliation does not extend the historical approval. See the [BatteryControl approval record](SystemArchitecture/BatteryControl/BatteryControl.md#requirement-review-status). Other rows and the overall EPCS trace retain their recorded statuses.
 
 ## Catalogue record mapping
 
@@ -58,6 +58,7 @@ The released 188-record snapshot and its five traction-control allocation record
 | [REQ-SYS-BATSUP-024](SystemArchitecture/BatteryControl/BatterySupervision/Specification/StartupAndRestart.sysml) | Approved / F | [F-007](FC-001_Functional_Concept.md#f-007) |
 | [REQ-SYS-BATSUP-026](SystemArchitecture/BatteryControl/BatterySupervision/Specification/Reporting.sysml) | Approved / F | [F-007](FC-001_Functional_Concept.md#f-007) |
 | [REQ-SYS-BATSUP-027](SystemArchitecture/BatteryControl/BatterySupervision/Specification/Reporting.sysml) | Approved / F | [F-003](FC-001_Functional_Concept.md#f-003), [F-007](FC-001_Functional_Concept.md#f-007) |
+| [REQ-SYS-BATSUP-028](SystemArchitecture/BatteryControl/BatterySupervision/Specification/Reporting.sysml) | Draft / F | [F-003](FC-001_Functional_Concept.md#f-003), [F-006](FC-001_Functional_Concept.md#f-006), [F-007](FC-001_Functional_Concept.md#f-007) |
 | [REQ-SYS-BMS-010](SystemArchitecture/BatteryControl/Specification/Reporting.sysml) | Approved / F | [F-003](FC-001_Functional_Concept.md#f-003), [F-007](FC-001_Functional_Concept.md#f-007) |
 | [REQ-SYS-REG-012](SystemArchitecture/BatteryControl/Specification/OperatingPolicy.sysml) | Approved / F | [F-007](FC-001_Functional_Concept.md#f-007) |
 | [REQ-SYS-CUR-001](SystemArchitecture/RidingControl/Specification/CurrentBudgeting.sysml) | Draft System / F | [F-007](FC-001_Functional_Concept.md#f-007), [F-009](FC-001_Functional_Concept.md#f-009) |

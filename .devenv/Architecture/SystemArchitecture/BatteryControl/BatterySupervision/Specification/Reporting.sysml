@@ -39,15 +39,43 @@ package X2CitySpecification_BatterySupervision_Reporting {
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                BatterySupervision shall publish the current battery-fault condition, MOS-disabled warning and
-                lowDischargeVoltageWarning concurrently as independently qualified BatteryStatus conditions,
-                without battery-local priority or HMI-code selection, within the BMSIF-020 component output budget.
-                The fault condition reflects the live cause independently of operating-limit qualification.
-                Qualified absence or unknown evidence withdraws its current reporting evidence.
+                BatterySupervision shall publish three direct Boolean/Qualification pairs on batteryStatusOut:
+                batteryFault, mosDisabledWarning and lowDischargeVoltageWarning. Each pair is published coherently
+                with independent qualification and contains value:Boolean and qualification:Qualification,
+                representing current evidence without battery-local priority or HMI-code selection, within the
+                BMSIF-020 component output budget. batteryFault reflects
+                live recognized causes independently of operating-limit qualification; known fault conditions remain
+                reportable when operating limits are unqualified. Each warning preserves its own qualification.
+                Qualified absence or unknown evidence withdraws only that condition's current reporting evidence.
             */
         }
     }
     satisfy batteryStatusPublication by
+        X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
+
+    requirement <'REQ-SYS-BATSUP-028'> batteryFaultConditionQualification : AbstractSoftwareRequirement {
+        doc /*
+            Status: Draft. Current amendment: 2026-10-31.
+            Parent: [REQ-SYS-BMS-010](../../Specification/Reporting.sysml). Sources: BATSUP-017, -022, -023;
+            AG-001. Verify: T-SW/T-SYS truth-table combinations of concurrent current fault assessments,
+            including known-present with other unknown, all-known-absent, unknown-only, startup and recovery.
+            Initial evidence unqualification alone and SOC/pack-current-only loss are not faults under the
+            current-cause scope of the cited recognition rules. Source accuracy and thresholds remain open.
+        */
+        subject supervision:BatterySupervision =
+            X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
+        require constraint {
+            doc /*
+                BatterySupervision shall qualify the current aggregate fault assessment on
+                batteryStatusOut.batteryFault from REQ-SYS-BATSUP-017, REQ-SYS-BATSUP-022 and
+                REQ-SYS-BATSUP-023 as follows: any known present cause yields
+                {value=true, qualification=Qualified}, even when another applicable cause is unknown;
+                all applicable causes known absent yield {value=false, qualification=Qualified}; otherwise
+                qualification is Unqualified and value is ignored.
+            */
+        }
+    }
+    satisfy batteryFaultConditionQualification by
         X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
 
     requirement <'REQ-SYS-BMSIF-020'> bmsOutputPublicationTiming : AbstractSoftwareRequirement {

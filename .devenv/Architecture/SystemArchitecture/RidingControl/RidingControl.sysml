@@ -111,7 +111,7 @@ package X2CityComponent_RidingControl {
         port qualifiedTemperatureIn:QualifiedTemperatureInputPort { doc /* Qualified motor and traction-board temperature observations. */ }
         port tractionConditionEvidenceIn:TractionConditionEvidenceInputPort { doc /* Local traction condition evidence for RidingControl fault classification and response. */ }
         port hmiRiderSettingsRequestIn:RiderSettingsRequestInputPort { doc /* Qualified requested settings; requested and pending state remains internal. */ }
-        port batteryStatusIn:BatteryStatusInputPort { doc /* Current reporting conditions only. Ready, torque and restoration use operational values and qualification, not BatteryStatus. */ }
+        port batteryStatusIn:BatteryStatusInputPort { doc /* Receives current BMS fault and independent MOS-disabled and low-discharge-voltage warnings. Each Boolean is usable only when its own qualification is Qualified. Reporting does not set operating limits; Ready, torque and restoration continue to use operational values and qualification. */ }
         port actualTractionOutputIn:ActualTractionInputPort { doc /* Qualified actual applied wheel-torque/output observations from Traction for demand and powered-forward regenerative rearm policy; not stage-state or PWM evidence. */ }
         port batteryOperatingLimitsIn:BatteryOperatingLimitsInputPort { doc /* Existing stream feeds battery Ready guards and the coordinator allocation. Required discharge assessment must be qualified for Ready; qualified zero is distinct from unqualified. Eligibility depends on operational qualification and values, independently of BatteryStatus. A qualified zero is known no capability; an unqualified branch carries conservative zero without qualification. Zero charge acceptance suppresses requested regenerative braking without implying zero wheel torque. */ }
         port batteryCurrentIn:BatteryCurrentInputPort { doc /* Qualified measured pack current for the sole coordinator shared-budget supervision. */ }
@@ -131,7 +131,9 @@ package X2CityComponent_RidingControl {
         flow qualifiedTemperatureInToPolicy from qualifiedTemperatureIn.payload to ridingPolicy.qualifiedTemperatureIn.payload;
         flow tractionConditionEvidenceInToPolicy from tractionConditionEvidenceIn.payload to ridingPolicy.tractionConditionEvidenceIn.payload;
         flow hmiRiderSettingsRequestInToPolicy from hmiRiderSettingsRequestIn.payload to ridingPolicy.hmiRiderSettingsRequestIn.payload;
-        flow batteryStatusInToPolicy from batteryStatusIn.status to ridingPolicy.batteryStatusIn.status;
+        flow batteryFaultInToPolicy from batteryStatusIn.batteryFault to ridingPolicy.batteryStatusIn.batteryFault;
+        flow mosDisabledWarningInToPolicy from batteryStatusIn.mosDisabledWarning to ridingPolicy.batteryStatusIn.mosDisabledWarning;
+        flow lowDischargeVoltageWarningInToPolicy from batteryStatusIn.lowDischargeVoltageWarning to ridingPolicy.batteryStatusIn.lowDischargeVoltageWarning;
         flow actualTractionOutputInToPolicy from actualTractionOutputIn.payload to ridingPolicy.actualTractionOutputIn.payload;
         flow batteryOperatingLimitsInToPolicyDischarge from batteryOperatingLimitsIn.dischargeCurrentLimitAmperes to ridingPolicy.batteryOperatingLimitsIn.dischargeCurrentLimitAmperes;
         flow batteryOperatingLimitsInToPolicyRegenerativeCharge from batteryOperatingLimitsIn.regenerativeChargeCurrentLimitAmperes to ridingPolicy.batteryOperatingLimitsIn.regenerativeChargeCurrentLimitAmperes;

@@ -20,6 +20,7 @@ package X2CitySpecification_BatteryControl_Reporting {
         require X2CitySpecification_BatterySupervision_Reporting::batteryStatusPublication;
         require X2CitySpecification_BatterySupervision_StartupAndRestart::batteryStatusRestart;
         require X2CitySpecification_BatterySupervision_Reporting::lowDischargeVoltageStatus;
+        require X2CitySpecification_BatterySupervision_Reporting::batteryFaultConditionQualification;
         require constraint {
             doc /*
                 BatteryControl shall provide RidingControl with BatteryStatus containing the qualified

@@ -24,6 +24,7 @@ package X2CitySpecification_BatterySupervision_RequirementSet {
         require X2CitySpecification_BatterySupervision_FaultHandling::batteryFaultRecognition;
         require X2CitySpecification_BatterySupervision_FaultHandling::batteryCurrentFaultEffect;
         require X2CitySpecification_BatterySupervision_Reporting::batteryStatusPublication;
+        require X2CitySpecification_BatterySupervision_Reporting::batteryFaultConditionQualification;
         require X2CitySpecification_BatterySupervision_StartupAndRestart::batteryStatusRestart;
         require X2CitySpecification_BatterySupervision_StartupAndRestart::startupCapacityReference;
         require X2CitySpecification_BatterySupervision_RegenerativeChargeCapability::regenerativeBaseCurrent;
