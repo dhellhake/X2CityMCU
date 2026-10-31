@@ -80,7 +80,8 @@ package X2CitySpecification_BatterySupervision_MeasurementQualification {
             Parent: [REQ-SYS-BMS-003](../../Specification/BmsIntegration.sysml). Sources:
             [selected-unit UART acceptance](../BatterySupervision.md#selected-unit-uart-read-acceptance-contract),
             [consumer acceptance](../../BatteryControl.md#per-consumer-information-acceptance). Verify:
-            T-SW/T-SYS block structure, conversion and source ordinals. Owner mapping identifies T2 as the
+            T-SW/T-SYS NTC-count value, indicated/contained-count agreement, block structure, conversion
+            and source ordinals. Owner mapping identifies T2 as the
             centre-pack probe; T1 physical interpretation is unconfirmed. Field withdrawal and dependent
             limits are BMSIF-017 and BATSUP-009/013. Physical accuracy, coverage, latency and installed
             schema remain open under OI-041/061.
@@ -90,8 +91,9 @@ package X2CitySpecification_BatterySupervision_MeasurementQualification {
         require constraint {
             doc /*
                 For an accepted 0x03 response, BatterySupervision shall qualify its temperature block only
-                when the block at its defined payload position after the NTC count contains exactly three
-                ordered big-endian 16-bit values in 0.1 K units, with count 3. Convert each raw value r to
+                when the reported NTC-count field equals 3 and the block at its defined payload position
+                after that field contains exactly three ordered big-endian 16-bit values in 0.1 K units.
+                Convert each raw value r to
                 Celsius as (r − 2731) / 10 and preserve source ordinals 1=MOS, 2=T1, 3=T2, the centre-pack
                 probe.
             */
