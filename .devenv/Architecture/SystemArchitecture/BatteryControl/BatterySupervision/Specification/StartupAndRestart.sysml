@@ -4,8 +4,9 @@ package X2CitySpecification_BatterySupervision_StartupAndRestart {
 
     requirement <'REQ-SYS-BATSUP-001'> bmsStartupChecks : AbstractSoftwareRequirement {
         doc /*
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-006](../../Specification/StartupAndClassification.sysml).
             Sources: selected-unit UART acceptance (BatterySupervision.md).
             Verify: T-SW/T-SYS accepted, missing, invalid and mismatched startup evidence at normal and
@@ -18,7 +19,8 @@ package X2CitySpecification_BatterySupervision_StartupAndRestart {
                 At each normal or unexpected controller startup, BatterySupervision shall pass exactly two
                 compatibility checks only when the same current accepted Basic (0x03) response reports
                 decoded software version 3.2 and 14 series groups, using the selected-unit protocol
-                reference for version interpretation.
+                reference for version interpretation. Failed checks shall be reevaluated on each fresh accepted
+                Basic response without requiring a new startup.
             */
         }
     }
@@ -27,8 +29,9 @@ package X2CitySpecification_BatterySupervision_StartupAndRestart {
 
     requirement <'REQ-SYS-BATSUP-007'> startupCapacityReference : AbstractSoftwareRequirement {
         doc /*
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml).
             Sources: REQ-SYS-BMS-001 (../BatteryControl.md); owner-authorized pack capability
             decisions.
@@ -42,7 +45,8 @@ package X2CitySpecification_BatterySupervision_StartupAndRestart {
             doc /*
                 At each normal or unexpected controller startup, BatterySupervision shall capture as C_Ah
                 the first finite, positive, qualified standard nominal full-pack capacity in ampere-hours
-                from a current accepted Basic (0x03) response.
+                from a current accepted Basic (0x03) response. If capture is pending, it shall complete when
+                such a value becomes available, without requiring a restart.
             */
         }
     }
@@ -51,8 +55,9 @@ package X2CitySpecification_BatterySupervision_StartupAndRestart {
 
     requirement <'REQ-SYS-BATSUP-021'> batteryStatusRestart : AbstractSoftwareRequirement {
         doc /*
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml);
             [REQ-SYS-BMS-010](../../Specification/Reporting.sysml).
             Sources: FLT-005/006 restart handling.
@@ -63,8 +68,8 @@ package X2CitySpecification_BatterySupervision_StartupAndRestart {
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                At each normal or unexpected controller restart BatterySupervision shall discard prior-cycle
-                retained battery fault effects and diagnostic evidence.
+                At each normal or unexpected controller restart BatterySupervision shall assess current conditions
+                anew; historical battery fault evidence shall not determine functional fault effects.
             */
         }
     }
@@ -73,8 +78,9 @@ package X2CitySpecification_BatterySupervision_StartupAndRestart {
 
     requirement <'REQ-SYS-BATSUP-022'> startupRequiredEvidenceDeadline : AbstractSoftwareRequirement {
         doc /*
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-006](../../Specification/StartupAndClassification.sysml). Sources: selected-unit UART acceptance and
             BATSUP-001 startup qualification.
             Verify: T-SW/T-SYS initial waiting and deadline boundaries. Open: OI-041/061 and WS-OI-018/019.
@@ -86,7 +92,8 @@ package X2CitySpecification_BatterySupervision_StartupAndRestart {
                 At each normal or unexpected controller startup, BatterySupervision shall recognize a
                 battery-information fault if either startup check or required startup data, including the
                 capacity reference before capture, remains unavailable or unqualified 1 s after polling
-                begins.
+                begins. This fault shall clear automatically when both checks pass and required startup data
+                are available and qualified, including completion of any pending capacity capture.
             */
         }
     }

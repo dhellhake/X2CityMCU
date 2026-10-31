@@ -80,11 +80,13 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
 
     requirement <'REQ-SYS-STA-001'> readyEligibilityGuards : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Requirements/System_Requirements/Power_Startup_and_Faults.md#req-sys-sta-001 (line 16).
             Original target: LE-EPCS.
             Original type: System Requirement.
-            Status: unspecified in source.
+            Historical status: unspecified in source.
+            Status: Draft.
             ID: <a id="req-sys-sta-001"></a>`REQ-SYS-STA-001`
             Original obligation column: Requirement
             Planned verification / distinguishing cases: `T-SYS`, `T-FI`. S: withhold each guard separately;
@@ -104,7 +106,10 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
                 Startup (`VS-003`) shall enter Ready (`VS-004`, drive enabled) only with simultaneous
                 standstill and physical accelerator rest, all
                 [REQ-SYS-STA-003](PowerStartupAndFaults.sysml)–[REQ-SYS-STA-007](PowerStartupAndFaults.sysml)
-                prerequisites, no current-session fault inhibition and applicable operating permissives.
+                prerequisites, no current fault inhibition and applicable operating permissives. These
+                first Ready guards apply until admission is completed after each start or unexpected restart.
+                A subsequent fault shall not revoke completed startup admission or reapply those first-entry
+                guards solely on recovery.
             */
         }
     }
@@ -221,11 +226,13 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
 
     requirement <'REQ-SYS-STA-006'> startupSelfTestRenewal : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Requirements/System_Requirements/Power_Startup_and_Faults.md#req-sys-sta-006 (line 21).
             Original target: LE-EPCS.
             Original type: System Requirement.
-            Status: unspecified in source.
+            Historical status: unspecified in source.
+            Status: Draft.
             ID: <a id="req-sys-sta-006"></a>`REQ-SYS-STA-006`
             Original obligation column: Requirement
             Planned verification / distinguishing cases: `I`, `T-SYS`, `T-FI`. S/F: cover incomplete/failed
@@ -242,7 +249,8 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
         require constraint {
             doc /*
                 Every normal start and unexpected restart shall perform the required self-tests anew; Ready
-                shall require all checks to pass.
+                shall require all checks to pass. Failed or incomplete checks may be retried within the
+                operating cycle when applicable, and require fresh passing evidence.
             */
         }
     }
@@ -391,18 +399,20 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
     }
     satisfy invalidBrakeTorqueInhibition by X2CitySystemArchitecture::x2CityVehicle.epcs;
 
-    requirement <'REQ-SYS-FLT-005'> sessionFaultInhibitionRetention : SystemRequirement {
+    requirement <'REQ-SYS-FLT-005'> currentFaultInhibitionAndRecovery : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Requirements/System_Requirements/Power_Startup_and_Faults.md#req-sys-flt-005 (line 32).
             Original target: LE-EPCS.
             Original type: System Requirement.
-            Status: unspecified in source.
+            Historical status: unspecified in source.
+            Status: Draft.
             ID: <a id="req-sys-flt-005"></a>`REQ-SYS-FLT-005`
             Original obligation column: Requirement
             Planned verification / distinguishing cases: `I`, `T-SYS`, `T-FI`. F: all defined categories,
-            recognition phases and nonrestart recovery attempts; persistent/new faults in the next session
-            establish fresh inhibition.
+            recognition phases, overlapping faults and recovery without restart; verify fresh evidence,
+            first Ready guards and resumption under current permissives.
             Sources: [DEC-FLT-002](../../DEC-001_Decisions_and_Open_Issues.md#dec-flt-002),
             [DEC-FLT-004](../../DEC-001_Decisions_and_Open_Issues.md#dec-flt-004),
             [DEC-FLT-005](../../DEC-001_Decisions_and_Open_Issues.md#dec-flt-005),
@@ -411,22 +421,24 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
             [DEC-TMP-002](../../DEC-001_Decisions_and_Open_Issues.md#dec-tmp-002),
             [DEC-STA-001](../../DEC-001_Decisions_and_Open_Issues.md#dec-sta-001)
             Open dependencies / qualifications: `WS-OI-001`, `WS-OI-002`, `WS-OI-007`, `WS-OI-008`,
-            `WS-OI-010`, `WS-OI-012`, `WS-OI-013`, `WS-OI-015`, `WS-OI-018`, `WS-OI-019`: Unexpected clean
-            restart needs no additional rider power cycle. Report reset, brake-light release and
-            charge-dependent cutoff have separate lifetimes.
+            `WS-OI-010`, `WS-OI-012`, `WS-OI-013`, `WS-OI-015`, `WS-OI-018`, `WS-OI-019`: Current evidence
+            and operating permissives remain required. Report reset, brake-light release and charge-dependent
+            cutoff have separate lifetimes.
         */
         subject owner:X2CityMCU =
             X2CitySystemArchitecture::x2CityVehicle.epcs;
         require constraint {
             doc /*
-                A recognized fault requiring fixing, temperature-limit fault or
-                required-temperature-information fault shall retain both-sign torque inhibition throughout
-                the session despite clearance. Driving shall become eligible only after a normal/unexpected
-                restart with successful self-tests, the complete Ready guard and current permissives.
+                A currently recognized fault requiring fixing, temperature-limit fault or required
+                temperature-information fault shall inhibit both torque signs. When all such current
+                faults clear and required current evidence is qualified, driving eligibility and permitted
+                output shall recover automatically within the same operating cycle under normal guards and
+                level-dependent resumption, using current valid demand. Historical faults shall not require
+                restart or manual fault rearm.
             */
         }
     }
-    satisfy sessionFaultInhibitionRetention by X2CitySystemArchitecture::x2CityVehicle.epcs;
+    satisfy currentFaultInhibitionAndRecovery by X2CitySystemArchitecture::x2CityVehicle.epcs;
 
     requirement <'REQ-SYS-FLT-006'> freshFaultAssessmentAtRestart : SystemRequirement {
         doc /*
@@ -488,6 +500,7 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
 
     requirement <'REQ-SYS-FLT-008'> socInformationLossReporting : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Requirements/System_Requirements/Power_Startup_and_Faults.md#req-sys-flt-008 (line 35).
             Original target: LE-EPCS.
@@ -497,7 +510,7 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
             retained**
             Original obligation column: Requirement
             Planned verification / distinguishing cases: `I`, `T-SYS`, `T-FI`: lose and restore SOC alone;
-            independently inject required-source and actual battery faults and verify their retained
+            independently inject required-source and actual battery faults and verify their current
             reactions.
             Sources: [DEC-FLT-005](../../DEC-001_Decisions_and_Open_Issues.md#dec-flt-005)
             Open dependencies / qualifications: `WS-OI-005/007/010/018`: Whole-frame loss and other
@@ -525,7 +538,7 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
             ID: <a id="req-sys-flt-009"></a>`REQ-SYS-FLT-009`
             Original obligation column: Requirement
             Planned verification / distinguishing cases: `I`, `T-SYS`, `T-FI`. F: verify the EPCS physical
-            torque response independently of selected report/link availability, plus assigned electrical
+            torque response independently of current report/link availability, plus assigned electrical
             protection responses. Supplied mechanical braking remains an external assumption.
             Sources: [DEC-FLT-007](../../DEC-001_Decisions_and_Open_Issues.md#dec-flt-007),
             [DEC-TMP-001](../../DEC-001_Decisions_and_Open_Issues.md#dec-tmp-001),
@@ -561,7 +574,7 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
             Sources: [DEC-FLT-005](../../DEC-001_Decisions_and_Open_Issues.md#dec-flt-005),
             [DEC-FLT-007](../../DEC-001_Decisions_and_Open_Issues.md#dec-flt-007)
             Open dependencies / qualifications: `WS-OI-005/007/010/018`: BMS-reported errors and other
-            required-data faults retain their assigned responses and reporting.
+            required-data faults retain their assigned functional responses; reporting follows current conditions.
         */
         subject owner:X2CityMCU =
             X2CitySystemArchitecture::x2CityVehicle.epcs;
@@ -576,11 +589,13 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
 
     requirement <'REQ-SYS-FLT-011'> failureHistoryDiscardAtRestart : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Requirements/System_Requirements/Power_Startup_and_Faults.md#req-sys-flt-011 (line 38).
             Original target: LE-EPCS.
             Original type: System Requirement.
-            Status: unspecified in source.
+            Historical status: unspecified in source.
+            Status: Draft.
             ID: <a id="req-sys-flt-011"></a>`REQ-SYS-FLT-011`
             Original obligation column: Requirement
             Planned verification / distinguishing cases: `I`, `T-SYS`, `T-FI`. Inspect retained-state
@@ -588,7 +603,7 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
             be detected anew.
             Sources: [DEC-FLT-007](../../DEC-001_Decisions_and_Open_Issues.md#dec-flt-007)
             Open dependencies / qualifications: `OI-047`, `WS-OI-007`, `WS-OI-009`, `WS-OI-010`,
-            `WS-OI-018`: Current-session first-fault retention remains required; the charge-dependent cutoff
+            `WS-OI-018`: Functional fault inhibition follows current conditions; the charge-dependent cutoff
             is not a failure record.
         */
         subject owner:X2CityMCU =
@@ -604,16 +619,18 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
 
     requirement <'REQ-SYS-FLT-012'> motorOutputInformationLossResponse : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
+            Status: Draft. Current amendment: 2026-10-31.
             Original source:
             .devenv/Requirements/System_Requirements/Power_Startup_and_Faults.md#req-sys-flt-012 (line 39).
             Original target: LE-EPCS.
             Original type: System Requirement.
-            Status: unspecified in source.
+            Historical status: unspecified in source.
             ID: <a id="req-sys-flt-012"></a>`REQ-SYS-FLT-012`
             Original obligation column: Requirement
             Planned verification / distinguishing cases: `I`, `T-SYS`, `T-FI`. Qualify output information,
             then independently lose/invalidate its required contributors during positive, negative and zero
-            demand; restore information without restart and verify retained inhibition/reporting with
+            demand; restore information without restart and verify automatic recovery and current reporting with
             independent light recovery. Repeat clean, persistent and new-fault restarts.
             Sources: [DEC-FLT-011](../../DEC-001_Decisions_and_Open_Issues.md#dec-flt-011),
             [REQ-SYS-INT-003](../Traction/Specification/InterfaceQualification.sysml),
@@ -628,8 +645,8 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
         require constraint {
             doc /*
                 Recognized invalidity or loss of previously qualified information required to determine
-                actual motor output shall inhibit both commanded torque signs and retain inhibition until a
-                qualifying restart under REQ-SYS-FLT-005/006. Report the selected fault as 0x05 unless an
+                actual motor output shall inhibit both commanded torque signs while the fault is present, with
+                recovery under REQ-SYS-FLT-005. Include the current fault as 0x05 in reporting unless an
                 existing specific project code applies.
             */
         }
@@ -638,11 +655,13 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
 
     requirement <'REQ-SYS-TMP-001'> temperatureLimitFaultResponse : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Requirements/System_Requirements/Power_Startup_and_Faults.md#req-sys-tmp-001 (line 45).
             Original target: LE-EPCS.
             Original type: System Requirement.
-            Status: unspecified in source.
+            Historical status: unspecified in source.
+            Status: Draft.
             ID: <a id="req-sys-tmp-001"></a>`REQ-SYS-TMP-001`
             Original obligation column: Requirement
             Planned verification / distinguishing cases: `I`, `A`, `T-SYS`, `T-FI`. F: cover every
@@ -661,7 +680,7 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
             doc /*
                 A recognized violation of any applicable upper/lower temperature limit shall invoke
                 [REQ-SYS-FLT-009](PowerStartupAndFaults.sysml)/[REQ-SYS-FLT-005](PowerStartupAndFaults.sysml):
-                both torque signs inhibited, no Ready and recovery only after a qualifying restart.
+                both torque signs inhibited while present and automatic recovery under current permissives.
             */
         }
     }
@@ -669,11 +688,13 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
 
     requirement <'REQ-SYS-TMP-002'> temperatureInformationFaultResponse : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Requirements/System_Requirements/Power_Startup_and_Faults.md#req-sys-tmp-002 (line 46).
             Original target: LE-EPCS.
             Original type: System Requirement.
-            Status: unspecified in source.
+            Historical status: unspecified in source.
+            Status: Draft.
             ID: <a id="req-sys-tmp-002"></a>`REQ-SYS-TMP-002`
             Original obligation column: Requirement
             Planned verification / distinguishing cases: `I`, `T-SYS`, `T-FI`. F: cover each defined
@@ -690,7 +711,7 @@ package X2CitySpecification_X2CityMCU_PowerStartupAndFaults {
         require constraint {
             doc /*
                 Recognized invalid/unavailable information required to establish operation within
-                temperature limits shall invoke the same retained both-sign fault response.
+                temperature limits shall invoke the same current-fault both-sign response.
             */
         }
     }

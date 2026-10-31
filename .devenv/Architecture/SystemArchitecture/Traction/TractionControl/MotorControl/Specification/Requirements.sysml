@@ -211,6 +211,7 @@ package X2CitySpecification_MotorControl_Requirements {
 
     requirement <'REQ-SYS-TRQACT-002'> tractionConditionEvidencePublication : AbstractSoftwareRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Architecture/SystemArchitecture/Traction/TractionControl/MotorControl/MotorControl.md#req-sys-trqact-002
             (line 16).
@@ -241,8 +242,8 @@ package X2CitySpecification_MotorControl_Requirements {
                 `TractionStageEvidence` only as physical-stage evidence and
                 `TractionHardwareProtectionEvidence` only as independent hardware-protection evidence;
                 neither command field proves physical zero output, torque, electrical braking, energy
-                direction, or protection action. RidingControl alone latches, reports, and determines
-                restart lifetime.
+                direction, or protection action. RidingControl evaluates current fault response and reporting
+                under the applicable current-evidence and operating guards.
             */
         }
     }

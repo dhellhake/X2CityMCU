@@ -175,7 +175,7 @@ package X2CitySpecification_AcceleratorPositionIdentification_RequirementSet {
         end #derive derived : Requirements::RequirementCheck;
     }
     #derivation connection rEQSYSFLT005ToREQSYSACC029 : REQSYSFLT005ToREQSYSACC029Derivation {
-        end original ::> X2CitySpecification_X2CityMCU_PowerStartupAndFaults::sessionFaultInhibitionRetention;
+        end original ::> X2CitySpecification_X2CityMCU_PowerStartupAndFaults::currentFaultInhibitionAndRecovery;
         end derived ::> X2CitySpecification_AcceleratorPositionIdentification_Requirements::acceleratorFaultEventRetention;
     }
 

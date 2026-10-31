@@ -43,7 +43,7 @@ package X2CitySpecification_MechanicalBrakeDetection_Requirements {
             Derived from / governing contracts: `DEC-REF-002`, `DEC-FLT-002`, `DEC-FLT-003`, `DEC-LGT-001`;
             [INT-001](../../../Specification/InterfaceQualification.sysml).
             Planned verification and remaining gate: `I`, `T-FI`: verify unknown state independently of
-            torque inhibition, retained report and full rear brightness. `WS-OI-010`, `WS-OI-012`,
+            torque inhibition, current report and full rear brightness. `WS-OI-010`, `WS-OI-012`,
             `WS-OI-016`: full brightness does not establish a physical press or failed-handle identity.
         */
         subject owner:MechanicalBrakeDetection =
@@ -116,6 +116,7 @@ package X2CitySpecification_MechanicalBrakeDetection_Requirements {
 
     requirement <'REQ-SYS-BRKDET-002'> brakeQualificationAndFaultRetention : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Architecture/SystemArchitecture/DriverInteraction/MechanicalBrakeDetection/MechanicalBrakeDetection.md#req-sys-brkdet-002
             (line 36).
@@ -128,7 +129,7 @@ package X2CitySpecification_MechanicalBrakeDetection_Requirements {
             [REQ-SYS-BRK-008](Requirements.sysml),
             [REQ-SYS-INT-002](../../../Specification/InterfaceQualification.sysml).
             Planned verification and remaining gate: `T-SYS`, `T-FI`: compare initial startup waiting,
-            recognized fault, source recovery, and the Session latch. Fault-recognition criteria remain
+            recognized fault, source recovery, and the current Session response. Fault-recognition criteria remain
             derived work.
         */
         subject owner:MechanicalBrakeDetection =
@@ -137,7 +138,7 @@ package X2CitySpecification_MechanicalBrakeDetection_Requirements {
             doc /*
                 `LE-MECHANICAL-BRAKE` shall preserve the distinction between initial qualification pending
                 and a recognized measurement fault in `BrakeLeverState.Qualification`; requalification of
-                current information may restore consumer use but shall not clear a Session-retained fault.
+                current information may restore consumer use when current fault and operating guards permit.
             */
         }
     }

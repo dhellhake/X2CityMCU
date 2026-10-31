@@ -9,7 +9,7 @@ package X2CitySpecification_BatterySupervision_Reporting {
             Parent(s): [REQ-SYS-BMS-010](../../Specification/Reporting.sysml).
             Sources: qualified BMS charge/discharge path observation; BMSIF-009–011.
             Verify: T-SW/T-SYS all enabled, disabled and unqualified path combinations and recovery.
-            Evidence / open: Display-code selection remains RidingControl responsibility; status does not
+            Evidence / open: Display-code cycling remains HMIControl responsibility; status does not
             establish isolation or a fault.
         */
         subject supervision:BatterySupervision =
@@ -27,8 +27,9 @@ package X2CitySpecification_BatterySupervision_Reporting {
 
     requirement <'REQ-SYS-BATSUP-020'> batteryStatusPublication : AbstractSoftwareRequirement {
         doc /*
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-010](../../Specification/Reporting.sysml).
             Sources: FLT-005/006, BMS-007, TMP-001/002 and BATSUP-001.
             Verify: T-SW/T-SYS concurrent conditions and BMSIF-020 component publication. Evidence / open:
@@ -38,9 +39,11 @@ package X2CitySpecification_BatterySupervision_Reporting {
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                BatterySupervision shall publish the battery-fault condition, MOS-disabled warning and
-                lowDischargeVoltageWarning concurrently as independent BatteryStatus conditions, without
-                battery-local priority or HMI-code selection, within the BMSIF-020 component output budget.
+                BatterySupervision shall publish the current battery-fault condition, MOS-disabled warning and
+                lowDischargeVoltageWarning concurrently as independently qualified BatteryStatus conditions,
+                without battery-local priority or HMI-code selection, within the BMSIF-020 component output budget.
+                The fault condition reflects the live cause independently of operating-limit qualification.
+                Qualified absence or unknown evidence withdraws its current reporting evidence.
             */
         }
     }
@@ -93,29 +96,7 @@ package X2CitySpecification_BatterySupervision_Reporting {
     satisfy bmsPackCurrentPublication by
         X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
 
-    requirement <'REQ-SYS-BATSUP-025'> batteryFaultReportEvidence : AbstractSoftwareRequirement {
-        doc /*
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
-            Parent: [REQ-SYS-BMS-010](../../Specification/Reporting.sysml). Sources: FLT-005/006, BMS-007 and
-            TMP-001/002.
-            Verify: T-SW/T-SYS brief, cleared, simultaneous and overlapping faults. Open: OI-041/061 and
-            WS-OI-018/019.
-        */
-        subject supervision:BatterySupervision =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
-        require constraint {
-            doc /*
-                BatterySupervision shall capture and make each recognized fault and its common recognition
-                order available to RidingControl for reporting, including brief, cleared and simultaneous
-                events even while operating assessments are unqualified.
-            */
-        }
-    }
-    satisfy batteryFaultReportEvidence by
-        X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
-
-    requirement <'REQ-SYS-BATSUP-026'> lowDischargeVoltageStatus : AbstractSoftwareRequirement {
+requirement <'REQ-SYS-BATSUP-026'> lowDischargeVoltageStatus : AbstractSoftwareRequirement {
         doc /*
             Status: Approved.
             Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.

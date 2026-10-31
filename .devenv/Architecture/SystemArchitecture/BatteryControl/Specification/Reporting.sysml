@@ -19,7 +19,6 @@ package X2CitySpecification_BatteryControl_Reporting {
         require X2CitySpecification_BatterySupervision_FaultHandling::batteryFaultRecognition;
         require X2CitySpecification_BatterySupervision_Reporting::batteryStatusPublication;
         require X2CitySpecification_BatterySupervision_StartupAndRestart::batteryStatusRestart;
-        require X2CitySpecification_BatterySupervision_Reporting::batteryFaultReportEvidence;
         require X2CitySpecification_BatterySupervision_Reporting::lowDischargeVoltageStatus;
         require constraint {
             doc /*

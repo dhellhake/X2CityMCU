@@ -289,7 +289,7 @@ package X2CitySpecification_AcceleratorPositionIdentification_Requirements {
             Original obligation column: Requirement
             Derived from: [REQ-SYS-ACC-006](Requirements.sysml), [REQ-SYS-ACC-007](Requirements.sysml)
             Related / governing contracts: Health-only source recovery does not restore Position;
-            RidingControl session fault retention remains governed by `REQ-SYS-FLT-005`.
+            RidingControl current fault response remains governed by `REQ-SYS-FLT-005`.
             Planned verification / acceptance: `T-SYS`, `T-FI`: invalidate a result, recover health without
             a new measurement, then provide one; verify only the final case restores Position.
         */
@@ -306,6 +306,7 @@ package X2CitySpecification_AcceleratorPositionIdentification_Requirements {
 
     requirement <'REQ-SYS-ACC-029'> acceleratorFaultEventRetention : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Architecture/SystemArchitecture/DriverInteraction/AcceleratorPositionIdentification/AcceleratorPositionIdentification.md#req-sys-acc-029
             (line 45).
@@ -317,16 +318,16 @@ package X2CitySpecification_AcceleratorPositionIdentification_Requirements {
             Derived from: [REQ-SYS-FLT-003](../../../Specification/PowerStartupAndFaults.sysml),
             [REQ-SYS-FLT-005](../../../Specification/PowerStartupAndFaults.sysml)
             Related / governing contracts: Existing whole-system fault-response timing remains governing;
-            RidingControl owns session inhibition and retention.
+            RidingControl owns current fault inhibition and recovery.
             Planned verification / acceptance: `T-SYS`, `T-FI`: create a transient recognized fault and
-            verify RidingControl receives its response input despite later source recovery.
+            verify timely RidingControl response and withdrawal on qualified source recovery.
         */
         subject owner:AcceleratorPositionIdentification =
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.accelerator;
         require constraint {
             doc /*
                 `LE-ACCELERATOR` shall make each recognized accelerator fault qualification available to the
-                RidingControl session fault-response path despite subsequent source recovery.
+                RidingControl current fault-response path and withdraw it after qualified source recovery.
             */
         }
     }

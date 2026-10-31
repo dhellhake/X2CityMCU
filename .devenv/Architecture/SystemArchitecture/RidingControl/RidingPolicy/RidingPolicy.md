@@ -2,7 +2,7 @@
 
 `LE-RIDING-POLICY` is the policy component inside RidingControl. It consumes qualified operation requests, runtime readiness, rider inputs, motion and motor-position information, battery status and operating limits, traction condition and output evidence, and rider-settings requests. It also consumes the independently qualified traction current budgets from CurrentConsumptionCoordination. See [RidingPolicy.sysml](RidingPolicy.sysml) for the complete modeled boundary.
 
-The modeled outputs include riding authority, signed wheel-torque demand, selected fault indication, and compute sleep request. The component boundary is defined in [RidingPolicy.sysml](RidingPolicy.sysml); its canonical abstract software requirement allocation is maintained in [Settings and control policy](RidingPolicy.md).
+The modeled outputs include riding authority, signed wheel-torque demand, current reportable error codes, and compute sleep request. The component boundary is defined in [RidingPolicy.sysml](RidingPolicy.sysml); its canonical abstract software requirement allocation is maintained in [Settings and control policy](RidingPolicy.md).
 
 <a id="context-rider-control-specification"></a>
 <a id="context-settings-and-control-policy-specification"></a>
@@ -92,9 +92,9 @@ The software leaves realize only the following refinements. Qualified input gene
 
 The canonical `REQ-SYS-CTL-002` retains its historical approval provenance; the current row is a Draft successor. Its logical obligations include the command record, typed evidence, capability recovery state, directional current limits, post-stop rearm evidence and simultaneous-event precedence. Detailed realization and unit derivation are pending; these obligations do not add a rider decision or replace parent-system physical-output verification.
 
-The following derived values remain an engineering release gate: full level maps and same-positive endpoints, 35% neutral interpretation, ramps and low-speed taper shapes, velocity/standstill interpretation, freshness/coherency and authority/command expiry bounds, and command-transfer/traction-response bounds. The applicable compiled-parameter and validation contract is REQ-SYS-PLT-CAL-001 in [SystemInterfaceAllocations](../../Compute/Platform/Specification/SystemInterfaceAllocations.sysml). No implicit numeric default applies; missing, unreleased or failed-validation values yield unavailable/withdrawal behavior. An unavailable per-sign battery branch withdraws only that branch and never enlarges it. Parameter changes require rebuild, deployment and restart, with no activation or runtime-context transition. This is not evidence that the policy is implementation-ready.
+The following derived values remain an engineering release gate: full level maps and same-positive endpoints, 35% neutral interpretation, ramps and low-speed taper shapes, velocity/standstill interpretation, freshness/coherency and authority/command expiry bounds, and command-transfer/traction-response bounds. The applicable compiled-parameter and validation contract is REQ-SYS-PLT-CAL-001 in [SystemInterfaceAllocations](../../Compute/Platform/Specification/SystemInterfaceAllocations.sysml). No implicit numeric default applies; missing, unreleased or failed-validation values yield unavailable/withdrawal behavior. An unavailable per-sign battery branch withdraws only that branch and never enlarges it; current faults cannot retain that withdrawal after their conditions clear and required evidence requalifies. Parameter changes require rebuild, deployment and restart, with no activation or runtime-context transition. This is not evidence that the policy is implementation-ready.
 
 <a id="context-settings-and-control-policy-fault-report-tie-selection"></a>
-### Fault-report tie selection
+### Current fault reporting
 
-The following approved software refinement selects one deterministic implementation of the already approved consistent-tie rule; it does not rank physical fault severity or change the response to any recognized fault.
+RidingPolicy maps known current conditions to distinct reportable codes. HMIControl cycles them; report order does not rank physical severity or change fault response.

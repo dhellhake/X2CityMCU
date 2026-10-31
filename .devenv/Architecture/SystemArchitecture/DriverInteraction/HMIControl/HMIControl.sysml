@@ -65,7 +65,7 @@ package X2CityComponent_HmiControl {
         part hmiInformationProcessing:HmiInformationProcessing; // LE-HMI
         port ridingSettingsOut:RiderSettingsRequestOutputPort { doc /* Qualified requested riding level/speed receipt for RidingControl. */ }
         port runningLightStateOut:NormalLightRequestOutputPort { doc /* Qualified normal-light request for LightControl; it carries no retained-light policy. */ }
-        port selectedFaultIn:SelectedFaultIndicationInputPort { doc /* Qualified Session-selected wire code, including no-error, for report encoding only. */ }
+        port reportableErrorCodesIn:ReportableErrorCodesInputPort { doc /* Qualified set of known currently reportable codes for HMI cycling only. */ }
         port stateOfChargeIn:BatteryStateOfChargeInputPort { doc /* Qualified actual SOC for rider-information encoding. */ }
         port batteryCurrentIn:BatteryCurrentInputPort { doc /* Qualified signed pack current for rider-information encoding. */ }
         port vehicleMotionIn:QualifiedVehicleMotionInputPort { doc /* Qualified Traction-owned speed/direction/standstill for rider-information encoding. */ }
@@ -81,7 +81,7 @@ package X2CityComponent_HmiControl {
             connect hmiElectricalInterface.powerLockObservationOut to hmiInformationProcessing.powerLockObservationIn;
         flow settingsFromInformation from hmiInformationProcessing.ridingSettingsOut.payload to ridingSettingsOut.payload;
         flow lightRequestFromInformation from hmiInformationProcessing.runningLightStateOut.normalLightRequest to runningLightStateOut.normalLightRequest;
-        flow selectedFaultToInformation from selectedFaultIn.selectedFaultIndication to hmiInformationProcessing.selectedFaultIn.selectedFaultIndication;
+        flow reportableErrorCodesToInformation from reportableErrorCodesIn.reportableErrorCodes to hmiInformationProcessing.reportableErrorCodesIn.reportableErrorCodes;
         flow stateOfChargeToInformation from stateOfChargeIn.actualStateOfChargePercent to hmiInformationProcessing.stateOfChargeIn.actualStateOfChargePercent;
         flow batteryCurrentToInformation from batteryCurrentIn.signedPackCurrentAmperes to hmiInformationProcessing.batteryCurrentIn.signedPackCurrentAmperes;
         flow vehicleMotionToInformation from vehicleMotionIn.payload to hmiInformationProcessing.vehicleMotionIn.payload;

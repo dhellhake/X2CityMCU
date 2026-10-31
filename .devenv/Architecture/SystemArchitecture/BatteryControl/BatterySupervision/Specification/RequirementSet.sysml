@@ -6,8 +6,10 @@ package X2CitySpecification_BatterySupervision_RequirementSet {
         doc /*
             Organizational conjunction of canonical obligations for the BatterySupervision
             architectural occurrence.
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31; this applied
+            to the prior conjunction and does not approve the amended collection.
         */
         subject supervision:BatterySupervision =
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
@@ -20,7 +22,7 @@ package X2CitySpecification_BatterySupervision_RequirementSet {
         require X2CitySpecification_BatterySupervision_DischargeCapability::dischargePathCapability;
         require X2CitySpecification_BatterySupervision_Reporting::bmsMosDisabledStatus;
         require X2CitySpecification_BatterySupervision_FaultHandling::batteryFaultRecognition;
-        require X2CitySpecification_BatterySupervision_FaultHandling::batteryFaultRetainedEffect;
+        require X2CitySpecification_BatterySupervision_FaultHandling::batteryCurrentFaultEffect;
         require X2CitySpecification_BatterySupervision_Reporting::batteryStatusPublication;
         require X2CitySpecification_BatterySupervision_StartupAndRestart::batteryStatusRestart;
         require X2CitySpecification_BatterySupervision_StartupAndRestart::startupCapacityReference;
@@ -54,7 +56,6 @@ package X2CitySpecification_BatterySupervision_RequirementSet {
         require X2CitySpecification_BatterySupervision_StartupAndRestart::startupRequiredEvidenceDeadline;
         require X2CitySpecification_BatterySupervision_FaultHandling::cyclicRequiredEvidenceFault;
         require X2CitySpecification_BatterySupervision_StartupAndRestart::capacityReferenceRetention;
-        require X2CitySpecification_BatterySupervision_Reporting::batteryFaultReportEvidence;
         require X2CitySpecification_BatterySupervision_Reporting::lowDischargeVoltageStatus;
         require X2CitySpecification_BatterySupervision_Reporting::batteryStatusNotFunctionalInput;
     }

@@ -49,7 +49,7 @@ package X2CityContract_MotorControl {
     }
     enum def TractionConditionCategory { enum TemperatureLimit; enum TemperatureInformation; enum SupplyCondition; enum SupplyInformation; enum OutputStage; enum HardwareProtection; }
     item def TractionConditionEvidence:>QualifiedInformationRecord {
-        doc /* Local traction condition/fault evidence for Session. Session owns the common fault latch, selection, priority and restart lifetime. computeSleepPermitted may be true only with current qualified physical stage inhibition and evidence that inhibition is retained without MCU execution; commanded zero or software actuationInhibited alone is insufficient. */
+        doc /* Local traction condition/fault evidence for Session. RidingControl owns current fault response and reportable-code composition; HMIControl owns code cycling. computeSleepPermitted may be true only with current qualified physical stage inhibition and evidence that inhibition is retained without MCU execution; commanded zero or software actuationInhibited alone is insufficient. */
         attribute startupTractionConditionsAccepted:Boolean;
         attribute recognizedFault:Boolean;
         attribute actuationInhibited:Boolean;
@@ -97,7 +97,7 @@ package X2CityComponent_MotorControl {
     private import X2CityContract_TractionControl::*;
 
     part def MotorControl { // LE-MOTOR-CTRL
-        /* Software logical responsibility for controlled traction output. It derives requested phase excitation from authority, demand and qualified feedback. It must inhibit both propulsion and regenerative signs until required startup traction conditions, including GVDD, are qualified and accepted; any recognized fault remains inhibited until a clean restart. Measurement remains active while actuation is disarmed, so startup evidence does not depend on activation. Session owns the common fault latch. It qualifies a local average inverter DC-branch current estimate and uses it to enforce independently qualified traction allocations while retaining the FOC phase-current loops. */
+        /* Software logical responsibility for controlled traction output. It derives requested phase excitation from authority, demand and qualified feedback. It must inhibit both propulsion and regenerative signs until required startup traction conditions, including GVDD, are qualified and accepted; recognized faults inhibit while present, with automatic recovery under current evidence and guards. Measurement remains active while actuation is disarmed, so startup evidence does not depend on activation. Session owns the current fault response. It qualifies a local average inverter DC-branch current estimate and uses it to enforce independently qualified traction allocations while retaining the FOC phase-current loops. */
         port ridingAuthorityIn:RidingAuthorityInputPort { doc /* RidingControl authorization boundary for excitation. */ }
         port wheelTorqueCommandIn:WheelTorqueCommandInputPort { doc /* Signed demand input; a zero request remains distinct from inhibition. */ }
         port motorPositionIn:MotorPositionInputPort { doc /* Qualified electrical position/qualification composite from the estimator. */ }

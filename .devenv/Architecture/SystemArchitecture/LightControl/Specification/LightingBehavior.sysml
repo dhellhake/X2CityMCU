@@ -181,6 +181,7 @@ package X2CitySpecification_LightControl_LightingBehavior {
 
     requirement <'REQ-VEH-LGT-008'> rearNormalLightRestoration : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Architecture/SystemArchitecture/LightControl/LightControl.md#req-veh-lgt-008 (line 50).
             Original target: LE-LIGHT-CONTROL.
@@ -191,7 +192,7 @@ package X2CitySpecification_LightControl_LightingBehavior {
             Derived from: —
             Sources / governing contracts: `DEC-LGT-001`, `DEC-FLT-002`, `DEC-FLT-003`.
             Planned verification: `T-FI`, `T-SYS`: restore qualified released/absent states with retained
-            fault and torque state; Full shall not remain latched.
+            current fault and torque states; Full shall not remain latched.
         */
         subject owner:LightControl =
             X2CitySystemArchitecture::x2CityVehicle.epcs.lightControl;
@@ -199,7 +200,7 @@ package X2CitySpecification_LightControl_LightingBehavior {
             doc /*
                 While powered, the rear shall return to the current normal Dim/Off state when both levers
                 are qualified released and actual electrical braking is qualified absent, even if related
-                torque-inhibition or fault-report state remains latched.
+                another current torque-inhibition or fault-report condition remains present.
             */
         }
     }

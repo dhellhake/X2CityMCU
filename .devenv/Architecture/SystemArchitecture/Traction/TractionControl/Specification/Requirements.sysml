@@ -36,6 +36,7 @@ package X2CitySpecification_TractionControl_Requirements {
 
     requirement <'REQ-SYS-TRQRAIL-002'> tractionRailFaultResponse : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Architecture/SystemArchitecture/Traction/TractionControl/TractionControl.md#req-sys-trqrail-002
             (line 47).
@@ -59,9 +60,9 @@ package X2CitySpecification_TractionControl_Requirements {
                 condition, `LE-TRACTION-CONTROL` shall withdraw both torque signs and set
                 `TractionConditionEvidence.recognizedFault` with the applicable supply category. Restoration
                 of rail evidence, including hardware UVLO auto-recovery, shall not itself re-enable
-                actuation; RidingControl retains session the common current-session latch and reporting
-                policy until a qualifying clean restart. An initial unknown rail state is not this
-                recognized fault.
+                actuation without current qualified evidence and operating permissives. When the fault clears,
+                RidingControl shall allow automatic recovery under REQ-SYS-FLT-005. An initial unknown
+                rail state is not this recognized fault.
             */
         }
     }

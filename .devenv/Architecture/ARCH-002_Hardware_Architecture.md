@@ -82,7 +82,7 @@ HC-CONTROLLER is the selected shared vehicle-controller hardware. Its physical h
 
 | State / action | Physical owner | Required separation |
 |---|---|---|
-| Riding Ready, riding fault history, rider command and traction execution | HC-CONTROLLER with vehicle physical contributors | A vehicle-controller restart starts ineligible and has no old fault history; fresh qualification is required.  |
+| Riding Ready, riding fault history, rider command and traction execution | HC-CONTROLLER with vehicle physical contributors | A vehicle-controller restart starts ineligible and has no old fault history; normal startup qualification is required. During operation, current faults withhold dependent function only while present or required information remains unqualified.  |
 | Cell-path backstop, balancing and vendor observations | HC-BMS | BMS trip/recovery/telemetry return is not a vehicle policy reset. Its qualified configuration and actual behavior remain supplied-component acceptance work. |
 
 The following are allocation boundaries, not completeness or independence claims:

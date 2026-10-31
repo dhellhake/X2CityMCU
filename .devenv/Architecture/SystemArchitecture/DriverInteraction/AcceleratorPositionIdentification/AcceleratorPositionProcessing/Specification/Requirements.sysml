@@ -321,7 +321,7 @@ package X2CitySpecification_AcceleratorPositionProcessing_Requirements {
             ID: <a id="req-sys-acc-040"></a>`REQ-SYS-ACC-040` **Draft allocation**
             Original obligation column: Requirement
             Derived from: [REQ-SYS-ACC-029](../../Specification/Requirements.sysml)
-            Related / governing contracts: RidingControl owns session fault inhibition and retention.
+            Related / governing contracts: RidingControl owns current fault inhibition and recovery.
             Planned verification / acceptance: `T-SW`, `T-SYS`: verify RidingControl receives a transient
             fault.
         */

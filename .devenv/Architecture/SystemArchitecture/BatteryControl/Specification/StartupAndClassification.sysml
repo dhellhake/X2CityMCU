@@ -33,8 +33,9 @@ package X2CitySpecification_BatteryControl_StartupAndClassification {
 
     requirement <'REQ-SYS-BMS-007'> batteryOperatingClassification : SystemRequirement {
         doc /*
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-CONTROL.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-CONTROL.
             Sources: REQ-SYS-BMS-005; BAT-001; DEC-FLT-005–009 and DEC-TMP-001–003.
             Planned verification: A, T-SYS, T-FI. Exercise qualified and unqualified branch inputs and
             ordinary restrictions; compare each published effective current limit with its applicable
@@ -47,7 +48,7 @@ package X2CitySpecification_BatteryControl_StartupAndClassification {
         require X2CitySpecification_BatterySupervision_RegenerativeChargeCapability::chargePathCapability;
         require X2CitySpecification_BatterySupervision_DischargeCapability::dischargePathCapability;
         require X2CitySpecification_BatterySupervision_FaultHandling::batteryFaultRecognition;
-        require X2CitySpecification_BatterySupervision_FaultHandling::batteryFaultRetainedEffect;
+        require X2CitySpecification_BatterySupervision_FaultHandling::batteryCurrentFaultEffect;
         require X2CitySpecification_BatterySupervision_StartupAndRestart::startupCapacityReference;
         require X2CitySpecification_BatterySupervision_RegenerativeChargeCapability::regenerativeBaseCurrent;
         require X2CitySpecification_BatterySupervision_RegenerativeChargeCapability::regenerativeTemperatureCeiling;
@@ -62,7 +63,7 @@ package X2CitySpecification_BatteryControl_StartupAndClassification {
             doc /*
                 BatteryControl shall publish independently qualified effective current limits for
                 regenerative charge and discharge based on their applicable battery operating assessments and
-                the retained fault effect under REQ-SYS-BATSUP-019.
+                the current fault effect under REQ-SYS-BATSUP-019.
             */
         }
         require X2CitySpecification_BatterySupervision_FaultHandling::cyclicRequiredEvidenceFault;

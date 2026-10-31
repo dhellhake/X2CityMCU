@@ -98,7 +98,7 @@ package X2CitySystemArchitecture {
     alias TractionConditionEvidence for X2CityContract_MotorControl::TractionConditionEvidence;
     alias TractionConditionCategory for X2CityContract_MotorControl::TractionConditionCategory;
     alias PhysicalMotorActuation for X2CityContract_MotorControl::PhysicalMotorActuation;
-    alias SelectedFaultIndication for X2CityContract_RidingControl::SelectedFaultIndication;
+    alias ReportableErrorCodes for X2CityContract_RidingControl::ReportableErrorCodes;
     alias NormalLightRequest for X2CityContract_LightControl::NormalLightRequest;
     alias FrontLightMode for X2CityContract_LightControl::FrontLightMode;
     alias RearLightMode for X2CityContract_LightControl::RearLightMode;
@@ -137,7 +137,7 @@ package X2CitySystemArchitecture {
     alias RiderSettingsRequestInputPort for X2CityContract_RidingControl::RiderSettingsRequestInputPort;
     alias RidingAuthorityOutputPort for X2CityContract_RidingControl::RidingAuthorityOutputPort;
     alias RidingAuthorityInputPort for X2CityContract_RidingControl::RidingAuthorityInputPort;
-    alias SelectedFaultIndicationOutputPort for X2CityContract_RidingControl::SelectedFaultIndicationOutputPort;
+    alias ReportableErrorCodesOutputPort for X2CityContract_RidingControl::ReportableErrorCodesOutputPort;
     alias WheelTorqueCommandOutputPort for X2CityContract_RidingControl::WheelTorqueCommandOutputPort;
     alias WheelTorqueCommandInputPort for X2CityContract_RidingControl::WheelTorqueCommandInputPort;
     alias ActualTractionOutputPort for X2CityContract_MotorControl::ActualTractionOutputPort;
@@ -362,9 +362,9 @@ package X2CitySystemArchitecture {
     interface ifA005ElectricalBrakingToLightControl : IfA005ElectricalBrakingState
         connect x2CityVehicle.epcs.traction.electricalBrakingStateOut to x2CityVehicle.epcs.lightControl.electricalBrakingStateIn;
 
-    // IF-A-006: RidingControl selects the fault indication; HMI encodes it.
-    interface ifA006SelectedFaultToHmi : X2CityContract_RidingControl::IfA006SelectedFaultIndication
-        connect x2CityVehicle.epcs.ridingControl.selectedFaultIndicationOut to x2CityVehicle.epcs.driverInteraction.selectedFaultIn;
+    // IF-A-006: RidingControl supplies current reportable codes; HMI cycles and encodes them.
+    interface ifA006ReportableErrorCodesToHmi : X2CityContract_RidingControl::IfA006ReportableErrorCodes
+        connect x2CityVehicle.epcs.ridingControl.reportableErrorCodesOut to x2CityVehicle.epcs.driverInteraction.reportableErrorCodesIn;
     interface ifA006HmiToLightControl : IfA006NormalLightRequest
         connect x2CityVehicle.epcs.driverInteraction.runningLightStateOut to x2CityVehicle.epcs.lightControl.runningLightStateIn;
 }
@@ -433,8 +433,8 @@ package X2CityComponent_X2CityMCU {
             connect driverInteraction.acceleratorHealthOut to compute.platform.acceleratorHealthIn;
         interface settingsToRidingControl : IfA002RiderSettingsRequest
             connect driverInteraction.ridingSettingsOut to ridingControl.hmiRiderSettingsRequestIn;
-        interface selectedFaultToDriverInteraction : IfA006SelectedFaultIndication
-            connect ridingControl.selectedFaultIndicationOut to driverInteraction.selectedFaultIn;
+        interface reportableErrorCodesToDriverInteraction : IfA006ReportableErrorCodes
+            connect ridingControl.reportableErrorCodesOut to driverInteraction.reportableErrorCodesIn;
         interface ridingAuthorityToTraction : X2CityContract_RidingControl::IfA004RidingAuthority
             connect ridingControl.ridingAuthorityOut to traction.ridingAuthorityIn;
         interface wheelTorqueCommandToTraction : X2CityContract_RidingControl::IfA004WheelTorqueCommand

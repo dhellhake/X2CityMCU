@@ -355,26 +355,29 @@ package X2CitySpecification_X2CityMCU_RiderControl {
 
     requirement <'REQ-SYS-REG-005'> regenerativeCapabilityRecoveryInhibition : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source: .devenv/Requirements/System_Requirements/Rider_Control.md#req-sys-reg-005 (line
             39).
             Original target: LE-EPCS.
             Original type: System Requirement.
-            Status: unspecified in source.
+            Historical status: unspecified in source.
+            Status: Draft.
             ID: <a id="req-sys-reg-005"></a>`REQ-SYS-REG-005`
             Original obligation column: Requirement
             Planned verification / distinguishing cases: `T-SYS`. Test full disable, partial reduction and
             partial relaxation; permitted reduced torque may continue following demand.
             Sources: [DEC-REG-003](../../DEC-001_Decisions_and_Open_Issues.md#dec-reg-003)
             Open dependencies / qualifications: `WS-OI-002`, `WS-OI-003`, `WS-OI-005`: Capability is
-            limited, not frozen actual torque. Restart-required faults follow F instead.
+            limited, not frozen actual torque. Fault withdrawal follows REQ-SYS-FLT-005.
         */
         subject owner:X2CityMCU =
             X2CitySystemArchitecture::x2CityVehicle.epcs;
         require constraint {
             doc /*
-                Clearing/relaxing an operating restriction shall not restore/increase regenerative
-                capability while the scooter has remained moving and the accelerator continuously in the
-                regenerative range since reduction.
+                Clearing/relaxing an ordinary nonfault operating restriction shall not restore or increase
+                regenerative capability while the scooter has remained moving and the accelerator
+                continuously in the regenerative range since reduction. Fault-induced withdrawal shall
+                not create an episode held by this guard after that fault clears.
             */
         }
     }
@@ -382,11 +385,13 @@ package X2CitySpecification_X2CityMCU_RiderControl {
 
     requirement <'REQ-SYS-REG-006'> regenerativeCapabilityRecoveryQualification : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source: .devenv/Requirements/System_Requirements/Rider_Control.md#req-sys-reg-006 (line
             40).
             Original target: LE-EPCS.
             Original type: System Requirement.
-            Status: unspecified in source.
+            Historical status: unspecified in source.
+            Status: Draft.
             ID: <a id="req-sys-reg-006"></a>`REQ-SYS-REG-006`
             Original obligation column: Requirement
             Planned verification / distinguishing cases: `T-SYS`. Exit/re-enter before clearance; stop
@@ -394,15 +399,15 @@ package X2CitySpecification_X2CityMCU_RiderControl {
             episode's stop does not qualify a new episode.
             Sources: [DEC-REG-003](../../DEC-001_Decisions_and_Open_Issues.md#dec-reg-003)
             Open dependencies / qualifications: `WS-OI-001`, `WS-OI-002`, `WS-OI-005`: New/overlapping
-            episode boundaries remain open; these events cannot clear fault inhibition.
+            episode boundaries remain open; these events do not override currently present faults or unqualified required information.
         */
         subject owner:X2CityMCU =
             X2CitySystemArchitecture::x2CityVehicle.epcs;
         require constraint {
             doc /*
-                For restrictions eligible for recovery without restart, leaving the regenerative range or
-                being at standstill shall qualify recovery for that episode, even before the restriction
-                clears/relaxes.
+                For ordinary nonfault operating restrictions, leaving the regenerative range or being at
+                standstill shall qualify recovery for that episode, even before the restriction clears or
+                relaxes. This guard shall not hold fault-induced withdrawal after the fault clears.
             */
         }
     }
@@ -410,11 +415,13 @@ package X2CitySpecification_X2CityMCU_RiderControl {
 
     requirement <'REQ-SYS-REG-007'> automaticRegenerativeCapabilityRecovery : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source: .devenv/Requirements/System_Requirements/Rider_Control.md#req-sys-reg-007 (line
             41).
             Original target: LE-EPCS.
             Original type: System Requirement.
-            Status: unspecified in source.
+            Historical status: unspecified in source.
+            Status: Draft.
             ID: <a id="req-sys-reg-007"></a>`REQ-SYS-REG-007`
             Original obligation column: Requirement
             Planned verification / distinguishing cases: `T-SYS`. Test both orders of
@@ -424,8 +431,8 @@ package X2CitySpecification_X2CityMCU_RiderControl {
             [DEC-REG-002](../../DEC-001_Decisions_and_Open_Issues.md#dec-reg-002),
             [DEC-REG-006](../../DEC-001_Decisions_and_Open_Issues.md#dec-reg-006)
             Open dependencies / qualifications: `WS-OI-001`, `WS-OI-002`, `WS-OI-003`, `WS-OI-005`,
-            `WS-OI-006`: Application still requires [REQ-SYS-REG-011](RiderControl.sysml); no automatic
-            fault recovery.
+            `WS-OI-006`: Application still requires [REQ-SYS-REG-011](RiderControl.sysml); fault recovery follows
+            REQ-SYS-FLT-005.
         */
         subject owner:X2CityMCU =
             X2CitySystemArchitecture::x2CityVehicle.epcs;

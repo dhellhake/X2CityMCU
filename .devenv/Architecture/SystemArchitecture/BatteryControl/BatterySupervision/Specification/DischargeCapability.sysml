@@ -4,8 +4,9 @@ package X2CitySpecification_BatterySupervision_DischargeCapability {
 
     requirement <'REQ-SYS-BATSUP-005'> dischargePathCapability : AbstractSoftwareRequirement {
         doc /*
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml).
             Sources: owner-authorized current-path capability; BAT-001; selected-unit UART facts.
             Verify: T-SW/T-SYS qualified disabled path and independently varied remaining discharge
@@ -15,7 +16,7 @@ package X2CitySpecification_BatterySupervision_DischargeCapability {
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                With all other applicable discharge evidence qualified and no retained fault effect under
+                With all other applicable discharge evidence qualified and no current fault effect under
                 REQ-SYS-BATSUP-019, BatterySupervision shall publish a qualified zero discharge current
                 limit when the discharge path is qualified disabled.
             */
@@ -94,8 +95,9 @@ package X2CitySpecification_BatterySupervision_DischargeCapability {
 
     requirement <'REQ-SYS-BATSUP-015'> dischargePackCeiling : AbstractSoftwareRequirement {
         doc /*
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml);
             [REQ-SYS-SOC-003](../../Specification/OperatingPolicy.sysml) / [REQ-SYS-SOC-005](../../Specification/OperatingPolicy.sysml).
             Sources: REQ-SYS-BMS-001; owner-authorized discharge capability.
@@ -106,7 +108,7 @@ package X2CitySpecification_BatterySupervision_DischargeCapability {
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                With required discharge evidence qualified, discharge path enabled and no retained fault
+                With required discharge evidence qualified, discharge path enabled and no current fault
                 effect under REQ-SYS-BATSUP-019, BatterySupervision shall publish a qualified discharge
                 current limit exactly equal to min(ITD, IVD).
             */

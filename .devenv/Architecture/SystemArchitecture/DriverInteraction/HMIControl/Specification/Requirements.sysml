@@ -149,13 +149,14 @@ package X2CitySpecification_HMIControl_Requirements {
 
     requirement <'REQ-VEH-HMI-004'> acceleratorFaultIndication : SystemRequirement {
         doc /*
+            Status: Draft. Current amendment: 2026-10-31.
             Original source:
             .devenv/Architecture/SystemArchitecture/DriverInteraction/HMIControl/HMIControl.md#req-veh-hmi-004
             (line 63).
             Original target: LE-HMI-CONTROL.
             Original type: System Requirement.
-            Status: Draft, Approved.
-            ID: <a id="req-veh-hmi-004"></a>`REQ-VEH-HMI-004` **Approved body; Draft target**
+            Historical status: Draft, Approved.
+            ID: <a id="req-veh-hmi-004"></a>`REQ-VEH-HMI-004` **Historical approved body; Draft target**
             Original obligation column: Requirement
             Sources / verification / gate: `DEC-FLT-003`; `I`, `T-SYS`, `T-FI`: defined invalid accelerator
             cases and valid-input exclusion. `OI-026`, `WS-OI-008/009/010`.
@@ -164,7 +165,7 @@ package X2CitySpecification_HMIControl_Requirements {
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl;
         require constraint {
             doc /*
-                A selected accelerator-input fault shall report VD18MT error-field `0x0A`, retained under
+                A current accelerator-input fault shall report VD18MT error-field `0x0A` under
                 [REQ-VEH-HMI-006](../../../RidingControl/Specification/SessionReportPolicy.sysml).
             */
         }
@@ -173,13 +174,14 @@ package X2CitySpecification_HMIControl_Requirements {
 
     requirement <'REQ-VEH-HMI-005'> brakeFaultIndication : SystemRequirement {
         doc /*
+            Status: Draft. Current amendment: 2026-10-31.
             Original source:
             .devenv/Architecture/SystemArchitecture/DriverInteraction/HMIControl/HMIControl.md#req-veh-hmi-005
             (line 64).
             Original target: LE-HMI-CONTROL.
             Original type: System Requirement.
-            Status: Draft, Approved.
-            ID: <a id="req-veh-hmi-005"></a>`REQ-VEH-HMI-005` **Approved body; Draft target**
+            Historical status: Draft, Approved.
+            ID: <a id="req-veh-hmi-005"></a>`REQ-VEH-HMI-005` **Historical approved body; Draft target**
             Original obligation column: Requirement
             Sources / verification / gate: `DEC-FLT-003`, `DEC-REF-002`; `I`, `T-SYS`, `T-FI`: detectable
             brake-invalidity and valid finite states. `WS-OI-008/009/010/012`; no handle identity or
@@ -189,22 +191,56 @@ package X2CitySpecification_HMIControl_Requirements {
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl;
         require constraint {
             doc /*
-                A selected shared-loop brake-input fault shall report VD18MT error-field `0x0D`, retained
+                A current shared-loop brake-input fault shall report VD18MT error-field `0x0D`
                 under [REQ-VEH-HMI-006](../../../RidingControl/Specification/SessionReportPolicy.sysml).
             */
         }
     }
     satisfy brakeFaultIndication by X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl;
 
+    requirement <'REQ-VEH-HMI-007'> currentFaultCodeCycling : SystemRequirement {
+        doc /*
+            Status: Draft. Current amendment: 2026-10-31.
+            Original source:
+            .devenv/Requirements/System_Requirements/Session_Report_Policy.md#req-veh-hmi-007 (line 8).
+            Original target: LE-RIDING.
+            Original type: System Requirement.
+            Historical status: unspecified in source.
+            ID: <a id="req-veh-hmi-007"></a>`REQ-VEH-HMI-007`
+            Original obligation column: Requirement
+            Planned verification / distinguishing cases: `I`, `T-SYS`, `T-FI`: single and multiple current
+            codes, equal dwell,
+            membership changes and communication recovery.
+            Sources:
+            [DEC-FLT-003](../../../../DEC-001_Decisions_and_Open_Issues.md#dec-flt-003),
+            [DEC-FLT-004](../../../../DEC-001_Decisions_and_Open_Issues.md#dec-flt-004),
+            [DEC-FLT-006](../../../../DEC-001_Decisions_and_Open_Issues.md#dec-flt-006),
+            [DEC-FLT-008](../../../../DEC-001_Decisions_and_Open_Issues.md#dec-flt-008)
+            Open dependencies / qualifications: `WS-OI-001/008/009/010/012/015/018/019`. Cycle every
+            distinct current code including 0x01; cycle order is not priority.
+        */
+        subject owner:HMIControl = X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl;
+        require constraint {
+            doc /*
+                HMIControl shall cycle through each distinct currently reportable error
+                code, including 0x01 when present, with the same calibratable dwell time
+                whenever display communication permits. A single code remains displayed
+                continuously; with no reportable code it shall report 0x00.
+            */
+        }
+    }
+    satisfy currentFaultCodeCycling by X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl;
+
     requirement <'REQ-VEH-HMI-008'> speedFaultIndication : SystemRequirement {
         doc /*
+            Status: Draft. Current amendment: 2026-10-31.
             Original source:
             .devenv/Architecture/SystemArchitecture/DriverInteraction/HMIControl/HMIControl.md#req-veh-hmi-008
             (line 65).
             Original target: LE-HMI-CONTROL.
             Original type: System Requirement.
-            Status: Draft, Approved.
-            ID: <a id="req-veh-hmi-008"></a>`REQ-VEH-HMI-008` **Approved body; Draft target**
+            Historical status: Draft, Approved.
+            ID: <a id="req-veh-hmi-008"></a>`REQ-VEH-HMI-008` **Historical approved body; Draft target**
             Original obligation column: Requirement
             Sources / verification / gate: `DEC-FLT-004`, `DEC-FLT-003`; `I`, `T-SYS`, `T-FI`: defined
             unreliable-speed cases, excluding wheel-setting display mismatch. `WS-OI-001/008/009/010/015`.
@@ -213,7 +249,7 @@ package X2CitySpecification_HMIControl_Requirements {
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl;
         require constraint {
             doc /*
-                A selected vehicle-speed-input fault shall report VD18MT error-field `0x03`, retained under
+                A current vehicle-speed-input fault shall report VD18MT error-field `0x03` under
                 [REQ-VEH-HMI-006](../../../RidingControl/Specification/SessionReportPolicy.sysml).
             */
         }
@@ -222,12 +258,13 @@ package X2CitySpecification_HMIControl_Requirements {
 
     requirement <'REQ-VEH-HMI-011'> batteryFaultIndication : SystemRequirement {
         doc /*
+            Status: Draft. Current amendment: 2026-10-31.
             Original source:
             .devenv/Architecture/SystemArchitecture/DriverInteraction/HMIControl/HMIControl.md#req-veh-hmi-011
             (line 66).
             Original target: LE-HMI-CONTROL.
             Original type: System Requirement.
-            Status: Draft.
+            Historical status: Draft.
             ID: <a id="req-veh-hmi-011"></a>`REQ-VEH-HMI-011` **Draft successor — 2026-10-26**
             Original obligation column: Requirement
             Sources / verification / gate: `DEC-FLT-006`, `DEC-TMP-001`, `DEC-FLT-007`; `I`, `T-SYS`,
@@ -238,7 +275,7 @@ package X2CitySpecification_HMIControl_Requirements {
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl;
         require constraint {
             doc /*
-                Selected actual battery faults shall report `0x07`, including BMS-reported thermal faults.
+                Current actual battery faults shall report `0x07`, including BMS-reported thermal faults.
                 SOC field loss or failed SOC initialization alone shall not generate `0x07`. Independently
                 recognized temperature-limit faults use `0x06` under HMI-013.
             */
@@ -248,16 +285,18 @@ package X2CitySpecification_HMIControl_Requirements {
 
     requirement <'REQ-VEH-HMI-012'> unavailableSocDisplayFallback : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Architecture/SystemArchitecture/DriverInteraction/HMIControl/HMIControl.md#req-veh-hmi-012
             (line 67).
             Original target: LE-HMI-CONTROL.
             Original type: System Requirement.
-            Status: Draft, Approved.
+            Historical status: Draft, Approved.
+            Status: Draft.
             ID: <a id="req-veh-hmi-012"></a>`REQ-VEH-HMI-012` **Approved body; Draft target**
             Original obligation column: Requirement
             Sources / verification / gate: `DEC-HMI-005`, `DEC-HMI-002`, `DEC-FLT-005`; `I`, `A`, `T-SYS`,
-            `T-FI`: recover valid mapping without restart while preserving independently retained fault
+            `T-FI`: recover valid mapping without restart while independently evaluating current functional fault
             effects. `WS-OI-005/007/008/009/010/018`.
         */
         subject owner:HMIControl =
@@ -298,39 +337,41 @@ package X2CitySpecification_HMIControl_Requirements {
     }
     satisfy temperatureFaultIndication by X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl;
 
-    requirement <'REQ-VEH-HMI-015'> selectedFaultCommunication : SystemRequirement {
+    requirement <'REQ-VEH-HMI-015'> currentErrorCodeCommunication : SystemRequirement {
         doc /*
+            Status: Draft. Current amendment: 2026-10-31.
             Original source:
             .devenv/Architecture/SystemArchitecture/DriverInteraction/HMIControl/HMIControl.md#req-veh-hmi-015
             (line 69).
             Original target: LE-HMI-CONTROL.
             Original type: System Requirement.
-            Status: Draft, Approved.
-            ID: <a id="req-veh-hmi-015"></a>`REQ-VEH-HMI-015` **Approved body; Draft target**
+            Historical status: Draft, Approved.
+            ID: <a id="req-veh-hmi-015"></a>`REQ-VEH-HMI-015` **Historical approved body; Draft target**
             Original obligation column: Requirement
             Sources / verification / gate: `DEC-HMI-006`; `I`, `T-SYS`, `T-FI`: each fault with and without
-            demand. `WS-OI-008/009/010/019`; no simultaneous competing-fault display is implied.
+            demand. `WS-OI-008/009/010/019`; distinct current codes are cycled in turn.
         */
         subject owner:HMIControl =
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl;
         require constraint {
             doc /*
-                A selected recognized fault shall be indicated whenever VD18MT communication is available,
+                Each current recognized fault shall be indicated in the code cycle whenever VD18MT communication is available,
                 independently of affected functions or functional reaction.
             */
         }
     }
-    satisfy selectedFaultCommunication by X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl;
+    satisfy currentErrorCodeCommunication by X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl;
 
     requirement <'REQ-VEH-HMI-016'> unassignedFaultCodeIndication : SystemRequirement {
         doc /*
+            Status: Draft. Current amendment: 2026-10-31.
             Original source:
             .devenv/Architecture/SystemArchitecture/DriverInteraction/HMIControl/HMIControl.md#req-veh-hmi-016
             (line 70).
             Original target: LE-HMI-CONTROL.
             Original type: System Requirement.
-            Status: Draft, Approved.
-            ID: <a id="req-veh-hmi-016"></a>`REQ-VEH-HMI-016` **Approved body; Draft target**
+            Historical status: Draft, Approved.
+            ID: <a id="req-veh-hmi-016"></a>`REQ-VEH-HMI-016` **Historical approved body; Draft target**
             Original obligation column: Requirement
             Sources / verification / gate: `DEC-FLT-008`; `I`, `T-SYS`, `T-FI`: generic versus assigned
             categories. `WS-OI-008/009/010/019`; invalid temperature data alone does not justify `0x06`.
@@ -339,7 +380,7 @@ package X2CitySpecification_HMIControl_Requirements {
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl;
         require constraint {
             doc /*
-                A selected recognized fault without a specifically assigned project code shall report
+                A current recognized fault without a specifically assigned project code shall report
                 `0x05`.
             */
         }

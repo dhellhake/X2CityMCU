@@ -78,6 +78,7 @@ package X2CitySpecification_X2CityMCU_BatteryControl {
 
     requirement <'REQ-SYS-BMS-005'> bmsProtectionRecoveryCoordination : SystemRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Architecture/SystemArchitecture/BatteryControl/BatteryControl.md#req-sys-bms-005 (line
             89).
@@ -108,7 +109,7 @@ package X2CitySpecification_X2CityMCU_BatteryControl {
                 Vehicle integration shall coordinate BMS trip, disconnect, recovery and riding-controller
                 restart behavior with riding fault inhibition, regenerated/residual-energy handling and
                 protection-limited auxiliary continuity. BMS protection release or restored telemetry alone
-                shall not clear a latched riding fault.
+                shall not establish that an independently recognized current riding fault has cleared.
             */
         }
     }

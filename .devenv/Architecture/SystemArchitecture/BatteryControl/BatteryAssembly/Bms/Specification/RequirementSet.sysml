@@ -6,8 +6,9 @@ package X2CitySpecification_Bms_RequirementSet {
         doc /*
             Organizational conjunction of canonical obligations for the supplied Bms architectural
             occurrence.
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31.
         */
         subject bms:Bms = X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batteryAssembly.bms;
         require X2CitySpecification_Bms_BmsIdentityAndConfiguration::selectedBmsIdentity;

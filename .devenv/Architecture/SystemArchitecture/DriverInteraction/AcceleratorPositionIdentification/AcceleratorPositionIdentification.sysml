@@ -5,7 +5,7 @@ package X2CityComponent_AcceleratorPositionIdentification {
     private import X2CityContract_AcceleratorPositionProcessing::*;
 
     part def AcceleratorPositionIdentification { // LE-ACCELERATOR
-        /* End-to-end logical accelerator function: electrical signal through measurement to qualified Position/Qualification. It owns no torque mapping, policy authorization or session latch. */
+        /* End-to-end logical accelerator function: electrical signal through measurement to qualified Position/Qualification. It owns no torque mapping or policy authorization. */
         part signalMeasurement:AcceleratorSignalMeasurement;
         part positionProcessing:AcceleratorPositionProcessing;
         port electricalSignalIn:AcceleratorElectricalSignalInputPort { doc /* Receives the unqualified electrical accelerator observation at the vehicle function boundary. */ }

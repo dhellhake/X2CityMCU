@@ -84,6 +84,7 @@ package X2CitySpecification_LightModeSelection_Requirements {
 
     requirement <'REQ-SYS-LGTPOL-004'> rearNormalLightSelection : AbstractSoftwareRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Architecture/SystemArchitecture/LightControl/LightModeSelection/LightModeSelection.md#req-sys-lgtpol-004
             (line 13).
@@ -97,7 +98,7 @@ package X2CitySpecification_LightModeSelection_Requirements {
             [LGT-008](../../Specification/LightingBehavior.sysml),
             [LGT-009](../../Specification/LightingBehavior.sysml)
             Planned verification / acceptance: `T-SW`, `T-FI`: restore qualifying released/absent states in
-            either order with a retained fault.
+            either order with another current fault.
         */
         subject owner:LightModeSelection =
             X2CitySystemArchitecture::x2CityVehicle.epcs.lightControl.lightModeSelection;
@@ -105,7 +106,7 @@ package X2CitySpecification_LightModeSelection_Requirements {
             doc /*
                 Only when both levers are qualified released and electrical braking is qualified absent,
                 `LE-LIGHT-POLICY` shall select rear Dim for retained normal On and rear Off for retained
-                normal Off, regardless of a retained related fault state.
+                normal Off, regardless of another current fault condition.
             */
         }
     }

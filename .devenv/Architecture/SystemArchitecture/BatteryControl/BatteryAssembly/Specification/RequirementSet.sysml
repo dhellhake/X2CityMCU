@@ -22,8 +22,9 @@ package X2CitySpecification_BatteryAssembly_RequirementSet {
         doc /*
             Organizational conjunction of canonical obligations for the BatteryAssembly architectural
             occurrence.
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31.
         */
         subject assembly:BatteryAssembly =
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batteryAssembly;
@@ -50,8 +51,9 @@ package X2CitySpecification_BatteryAssembly_RequirementSet {
         doc /*
             Organizational conjunction of canonical obligations for the BatteryAssembly architectural
             occurrence.
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31.
         */
         subject assembly:BatteryAssembly =
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batteryAssembly;

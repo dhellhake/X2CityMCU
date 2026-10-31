@@ -25,7 +25,7 @@ flowchart LR
 
 `MotorControl` owns semantic qualification and the control law. It consumes qualified electrical angle and phase current from MotorPositionEstimation, then commands the selected Hall-sensored FOC phase excitation. A zero torque command, `PhaseExcitationCommand.actuationInhibited`, and `TractionStageEvidence` of physical output are three different facts. `TractionHardwareProtectionEvidence` records independent hardware shutdown, which remains effective independently of software. HC-TRACTION-POWER/HC-INPUT-FE can physically support both logical roles without creating a logical `LE-TRACTION-HW` to MotorSignalMeasurement observation route.
 
-GVDD measurement, qualification, and local operating-condition evaluation remain inside TractionControl. RidingControl receives the resulting startup prerequisite and categorized condition evidence for its vehicle-level latch, report selection, and restart policy; no numeric qualified GVDD value crosses the boundary. Generic acquisition/conversion health continues over its existing service-health route.
+GVDD measurement, qualification, and local operating-condition evaluation remain inside TractionControl. RidingControl receives the resulting startup prerequisite and categorized condition evidence for current-fault response and report selection, without restart-dependent fault retention; no numeric qualified GVDD value crosses the boundary. Generic acquisition/conversion health continues over its existing service-health route.
 
 | Boundary | Rationale |
 |---|---|
@@ -39,7 +39,7 @@ See [parent requirements](TractionControl.md), [MotorControl allocation](MotorCo
 
 **Draft successor allocation — 2026-10-02.** **Type:** System Requirement. **Target:** `LE-TRACTION-CONTROL`, composed of `LE-MOTOR-CTRL` and `LE-TRACTION-HW`.
 
-This successor moves the residual traction temperature and PVDD/GVDD responsibilities from the obsolete generic Input leaves into TractionControl. GVDD measurement, qualification, and operating-condition evaluation are local; only the resulting startup prerequisite and categorized condition evidence cross to RidingControl, which retains vehicle fault latching, report selection, and restart lifetime. It does not change the approved temperature response: an applicable temperature-limit or required-temperature-information fault inhibits both signs and recovers only through the existing qualifying restart. It adds no derating behavior.
+This successor moves the residual traction temperature and PVDD/GVDD responsibilities from the obsolete generic Input leaves into TractionControl. GVDD measurement, qualification, and operating-condition evaluation are local; only the resulting startup prerequisite and categorized condition evidence cross to RidingControl, which applies functional vehicle fault inhibition only while current faults or required unqualified conditions remain and composes the current reportable code set; HMIControl owns code cycling. A currently applicable temperature-limit or required-temperature-information fault inhibits both signs while present or unqualified, then recovers automatically when absent and current requirements qualify. It adds no derating behavior.
 
 
 

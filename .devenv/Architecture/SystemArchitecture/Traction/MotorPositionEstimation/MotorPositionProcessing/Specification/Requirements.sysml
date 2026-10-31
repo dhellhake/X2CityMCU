@@ -131,6 +131,7 @@ package X2CitySpecification_MotorPositionProcessing_Requirements {
 
     requirement <'REQ-SYS-MPP-004'> motorPositionFaultQualification : AbstractSoftwareRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Architecture/SystemArchitecture/Traction/MotorPositionEstimation/MotorPositionProcessing/MotorPositionProcessing.md#req-sys-mpp-004
             (line 14).
@@ -140,7 +141,7 @@ package X2CitySpecification_MotorPositionProcessing_Requirements {
             ID: <a id="req-sys-mpp-004"></a>`REQ-SYS-MPP-004` **Draft**
             Original obligation column: Requirement
             Derived from: REQ-SYS-MPE-001, REQ-SYS-MPE-004, REQ-SYS-FLT-003
-            Governing dependencies / consumers: Existing Session/platform policy owns fault latching and
+            Governing dependencies / consumers: Existing Session/platform policy owns current fault response and
             reporting. Weak back-EMF or unavailable observer voltage alone, while a Hall-only estimate
             remains within accepted error, withholds observer contribution without representing a fault.
             Planned verification and remaining gate: `T-SW`, `A`, `T-FI`: each recognized failure,

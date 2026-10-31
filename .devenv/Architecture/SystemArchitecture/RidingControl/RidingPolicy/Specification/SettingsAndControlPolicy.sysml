@@ -242,6 +242,7 @@ package X2CitySpecification_RidingPolicy_SettingsAndControlPolicy {
 
     requirement <'REQ-SYS-CTL-001'> ridingEligibilityAndBudgetCoordination : AbstractSoftwareRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Requirements/Abstract_Software_Requirements/Settings_and_Control_Policy.md#req-sys-ctl-001
             (line 37).
@@ -258,8 +259,7 @@ package X2CitySpecification_RidingPolicy_SettingsAndControlPolicy {
             [REQ-SYS-INT-002](../../../Specification/InterfaceQualification.sysml),
             [REQ-SYS-SOC-008](../../Specification/Requirements.sysml)
             Planned verification / acceptance: I, A, T-SYS, T-FI plus software-interface tests: vary
-            discharge-branch evidence, missing initial checks and later requalification while a fault latch
-            remains set; reset with old inputs present; use independently qualified zero and nonzero
+            discharge-branch evidence, missing initial checks, current faults and later requalification; reset with old inputs present; use independently qualified zero and nonzero
             directional capabilities; independently invalidate charge-only and HMI-only information while
             propulsion inputs remain valid; and clear faults without restart. Compare outputs with parent
             state/transition cases; verify physical inhibition separately.
@@ -274,14 +274,14 @@ package X2CitySpecification_RidingPolicy_SettingsAndControlPolicy {
             doc /*
                 RidingPolicy shall publish current-startup drive-eligibility and current-session
                 fault-inhibition outputs, initially ineligible, under the complete Ready guard and
-                restart/retention rules of its system parents. Ready requires qualified discharge-limit
+                current-fault recovery rules of its system parents. Ready requires qualified discharge-limit
                 evidence and the other applicable parent guards; charge-only or HMI-only battery information
                 is not a Ready prerequisite. RidingPolicy shall apply the independently qualified
                 coordinator-issued traction current budgets to demand and forward them with the torque
                 command for Traction to enforce by actual electrical-transfer direction; it shall apply
                 capability recovery under REQ-SYS-SOC-008 without independently calculating SOC cutoffs.
-                Qualification loss or return alone shall neither set nor clear the current-session fault
-                latch. A qualified zero traction budget means no capability in that electrical-transfer
+                Qualification and fault presence shall be evaluated using current evidence; qualification return
+                alone shall not establish that an independently recognized fault is absent. A qualified zero traction budget means no capability in that electrical-transfer
                 direction and does not by itself suppress all positive wheel torque; an unqualified budget
                 remains distinct even when its conservative current is zero. Pack-current unavailability
                 alone does not invalidate an otherwise qualified capability or reserve-based budget.
@@ -446,49 +446,51 @@ package X2CitySpecification_RidingPolicy_SettingsAndControlPolicy {
     }
     satisfy signedWheelTorqueArbitration by X2CitySystemArchitecture::x2CityVehicle.epcs.ridingControl.ridingPolicy;
 
-    requirement <'REQ-SYS-CTL-004'> sessionFaultAndWarningSelection : AbstractSoftwareRequirement {
+    requirement <'REQ-SYS-CTL-004'> reportableErrorCodeComposition : AbstractSoftwareRequirement {
         doc /*
+            Status: Draft. Current amendment: 2026-10-31.
             Original source:
             .devenv/Requirements/Abstract_Software_Requirements/Settings_and_Control_Policy.md#req-sys-ctl-004
             (line 55).
             Original target: LE-RIDING-POLICY.
             Original type: Abstract Software Requirement.
-            Status: Draft.
+            Historical status: Draft.
             ID: <a id="req-sys-ctl-004"></a>`REQ-SYS-CTL-004` **Draft successor — 2026-10-26**
             Original obligation column: Requirement
             Target / realized by: `LE-RIDING-POLICY`
             Derived from: [REQ-VEH-HMI-006](../../Specification/SessionReportPolicy.sysml),
-            [REQ-VEH-HMI-007](../../Specification/SessionReportPolicy.sysml),
             [REQ-VEH-HMI-009](../../Specification/SessionReportPolicy.sysml),
             [REQ-VEH-HMI-010](../../Specification/SessionReportPolicy.sysml),
-            [REQ-VEH-HMI-018](../../Specification/SessionReportPolicy.sysml)
-            Planned verification / acceptance: `A`, `T-SW`, `T-SYS`. Cover all pairs and larger tied sets,
-            distinguishable arrival orders, existing selections, cleared conditions, both 0x01 causes
-            before/after faults, stale/missing deliveries and independent cause clearance. A tied 0x06/0x07
-            selects 0x06; distinguishably earlier 0x07 remains selected. Verify every recognized fault still
-            produces its assigned physical response.
-            Open dependencies / qualifications: DEC-FLT-008 / DEC-FLT-010; WS-OI-009/010/019. Tie rule is
-            now specified; recognition timing, indistinguishability resolution, classification coverage and
-            actual VD18MT presentation remain open. Numerical tie order applies only to the existing group,
-            after category assignment.
+            [REQ-VEH-HMI-014](../../Specification/SessionReportPolicy.sysml),
+            [REQ-VEH-HMI-004](../../../DriverInteraction/HMIControl/Specification/Requirements.sysml),
+            [REQ-VEH-HMI-005](../../../DriverInteraction/HMIControl/Specification/Requirements.sysml),
+            [REQ-VEH-HMI-008](../../../DriverInteraction/HMIControl/Specification/Requirements.sysml),
+            [REQ-VEH-HMI-011](../../../DriverInteraction/HMIControl/Specification/Requirements.sysml),
+            [REQ-VEH-HMI-013](../../../DriverInteraction/HMIControl/Specification/Requirements.sysml),
+            [REQ-VEH-HMI-016](../../../DriverInteraction/HMIControl/Specification/Requirements.sysml),
+            [REQ-VEH-HMI-017](../../../DriverInteraction/HMIControl/Specification/Requirements.sysml)
+            Planned verification / distinguishing cases: `A`, `T-SW`, `T-SYS`: concurrent current codes,
+            warning causes, duplicate
+            sources, qualified clearance, unknown evidence and independent functional response.
+            Open dependencies / qualifications: DEC-FLT-008/010; WS-OI-009/010/019. Current positive
+            evidence contributes each distinct code, including 0x01; missing
+            evidence does not remove other known positive codes or establish a healthy state.
         */
-        subject owner:RidingPolicy =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.ridingControl.ridingPolicy;
+        subject owner:RidingPolicy = X2CitySystemArchitecture::x2CityVehicle.epcs.ridingControl.ridingPolicy;
         require constraint {
             doc /*
-                When no fault-group report is yet selected, RidingPolicy shall select the earliest
-                recognized reportable group fault; if the earliest faults have indistinguishable recognition
-                order, it shall select the numerically lowest assigned code among that tied set. It shall
-                retain the selected group report until restart, above composed low-priority 0x01 (known true
-                low-discharge-voltage warning OR known true MOS-disabled warning), without replacement by a
-                later lower-numbered code. With no group fault, report 0x01 while either cause is active and
-                automatically clear each cause under its own qualification rule without restart. Each
-                BatteryStatus warning cause activates on known true, clears on known false, and withdraws
-                evidence when absent, stale or unknown without implying a healthy state or retaining stale
-                0x01. Voltage warning is independent of SOC and aggregate capability.
+                RidingPolicy shall publish on reportableErrorCodesOut a qualified set of
+                distinct currently positively known reportable codes, including 0x01 for
+                known true lowDischargeVoltageWarning or MOS-disabled warning and the
+                assigned codes for current qualified present faults. Qualified false,
+                absent, stale or unknown evidence withdraws the respective cause; other
+                positively known causes remain reportable. Deduplicate causes sharing a
+                code. The empty set does not establish health or readiness. This reporting
+                set shall not select a displayed code or alter any functional fault
+                response. Voltage warning is independent of SOC and aggregate capability.
             */
         }
     }
-    satisfy sessionFaultAndWarningSelection by X2CitySystemArchitecture::x2CityVehicle.epcs.ridingControl.ridingPolicy;
+    satisfy reportableErrorCodeComposition by X2CitySystemArchitecture::x2CityVehicle.epcs.ridingControl.ridingPolicy;
 
 }

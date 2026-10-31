@@ -39,6 +39,7 @@ package X2CitySpecification_TractionHardware_Requirements {
 
     requirement <'REQ-SYS-TRQHW-002'> independentTractionHardwareInhibit : AbstractHardwareRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Architecture/SystemArchitecture/Traction/TractionControl/TractionHardware/TractionHardware.md#req-sys-trqhw-002
             (line 11).
@@ -49,7 +50,9 @@ package X2CitySpecification_TractionHardware_Requirements {
             Original obligation column: Requirement
             Derived from: `REQ-SYS-HSI-009`, `REQ-SYS-TRQHW-001`; allocated traction HSI.
             Planned verification and remaining gate: `I`, `A`, `T-FI`: inspect pins and returns; remove
-            supplies and assert fault sources; measure PWM inputs, inhibit indication and physical energy
+            supplies and assert fault sources; verify independent protection and automatic release with
+            current qualified supply, supervisor, acquisition and evidence, without a manual reset or
+            power cycle. Measure PWM inputs, inhibit indication and physical energy
             outcome. Component selection, thresholds, coverage and response remain gates.
         */
         subject owner:TractionHardware =
@@ -58,9 +61,12 @@ package X2CitySpecification_TractionHardware_Requirements {
             doc /*
                 `LE-TRACTION-HW` shall realize the established traction-HSI six-gate `PERMIT`/inhibit
                 topology, including the normally-inhibited six-channel PWM gate, `RUN_EN`, watchdog
-                contribution and 3.3-V conditioning. A loss of independent supply, supervisor or fault-latch
+                contribution and 3.3-V conditioning. A loss of independent supply or supervisor or protection
                 health shall force every bridge PWM input low without MCU execution and shall present a
-                distinct inhibit observation to MotorControl. The external 5-V Hall supply is exclusively
+                distinct inhibit observation to MotorControl. Once current protection conditions, independent
+                supply and supervision are healthy, qualified inhibition and RUN_EN guards shall permit
+                automatic recovery without a fault-triggered manual reset or power cycle. Independent
+                current, voltage and thermal protection remains effective. The external 5-V Hall supply is exclusively
                 allocated to `LE-MOTOR-SIGNAL` by `REQ-SYS-MSM-001`; it is not a TractionHardware logical
                 responsibility.
             */

@@ -31,7 +31,7 @@ package X2CitySpecification_RidingPolicy_RequirementSet {
         end #derive derived : Requirements::RequirementCheck;
     }
     #derivation connection rEQSYSFLT005ToREQSYSCTL001 : REQSYSFLT005ToREQSYSCTL001Derivation {
-        end original ::> X2CitySpecification_X2CityMCU_PowerStartupAndFaults::sessionFaultInhibitionRetention;
+        end original ::> X2CitySpecification_X2CityMCU_PowerStartupAndFaults::currentFaultInhibitionAndRecovery;
         end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::ridingEligibilityAndBudgetCoordination;
     }
 
@@ -202,17 +202,8 @@ package X2CitySpecification_RidingPolicy_RequirementSet {
         end #derive derived : Requirements::RequirementCheck;
     }
     #derivation connection rEQVEHHMI006ToREQSYSCTL004 : REQVEHHMI006ToREQSYSCTL004Derivation {
-        end original ::> X2CitySpecification_RidingControl_SessionReportPolicy::sessionFaultReportRetention;
-        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::sessionFaultAndWarningSelection;
-    }
-
-    #derivation connection def REQVEHHMI007ToREQSYSCTL004Derivation {
-        end #original original : Requirements::RequirementCheck;
-        end #derive derived : Requirements::RequirementCheck;
-    }
-    #derivation connection rEQVEHHMI007ToREQSYSCTL004 : REQVEHHMI007ToREQSYSCTL004Derivation {
-        end original ::> X2CitySpecification_RidingControl_SessionReportPolicy::firstDetectedFaultReportSelection;
-        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::sessionFaultAndWarningSelection;
+        end original ::> X2CitySpecification_RidingControl_SessionReportPolicy::currentFaultReportLifetime;
+        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::reportableErrorCodeComposition;
     }
 
     #derivation connection def REQVEHHMI009ToREQSYSCTL004Derivation {
@@ -221,7 +212,7 @@ package X2CitySpecification_RidingPolicy_RequirementSet {
     }
     #derivation connection rEQVEHHMI009ToREQSYSCTL004 : REQVEHHMI009ToREQSYSCTL004Derivation {
         end original ::> X2CitySpecification_RidingControl_SessionReportPolicy::batteryWarningReportComposition;
-        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::sessionFaultAndWarningSelection;
+        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::reportableErrorCodeComposition;
     }
 
     #derivation connection def REQVEHHMI010ToREQSYSCTL004Derivation {
@@ -229,17 +220,80 @@ package X2CitySpecification_RidingPolicy_RequirementSet {
         end #derive derived : Requirements::RequirementCheck;
     }
     #derivation connection rEQVEHHMI010ToREQSYSCTL004 : REQVEHHMI010ToREQSYSCTL004Derivation {
-        end original ::> X2CitySpecification_RidingControl_SessionReportPolicy::retainedFaultReportPriority;
-        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::sessionFaultAndWarningSelection;
+        end original ::> X2CitySpecification_RidingControl_SessionReportPolicy::distinctCurrentCodeInclusion;
+        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::reportableErrorCodeComposition;
     }
 
-    #derivation connection def REQVEHHMI018ToREQSYSCTL004Derivation {
+    #derivation connection def REQVEHHMI014ToREQSYSCTL004Derivation {
         end #original original : Requirements::RequirementCheck;
         end #derive derived : Requirements::RequirementCheck;
     }
-    #derivation connection rEQVEHHMI018ToREQSYSCTL004 : REQVEHHMI018ToREQSYSCTL004Derivation {
-        end original ::> X2CitySpecification_RidingControl_SessionReportPolicy::tiedFaultReportSelection;
-        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::sessionFaultAndWarningSelection;
+    #derivation connection rEQVEHHMI014ToREQSYSCTL004 : REQVEHHMI014ToREQSYSCTL004Derivation {
+        end original ::> X2CitySpecification_RidingControl_SessionReportPolicy::currentTemperatureFaultReport;
+        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::reportableErrorCodeComposition;
+    }
+
+    #derivation connection def REQVEHHMI004ToREQSYSCTL004Derivation {
+        end #original original : Requirements::RequirementCheck;
+        end #derive derived : Requirements::RequirementCheck;
+    }
+    #derivation connection rEQVEHHMI004ToREQSYSCTL004 : REQVEHHMI004ToREQSYSCTL004Derivation {
+        end original ::> X2CitySpecification_HMIControl_Requirements::acceleratorFaultIndication;
+        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::reportableErrorCodeComposition;
+    }
+
+    #derivation connection def REQVEHHMI005ToREQSYSCTL004Derivation {
+        end #original original : Requirements::RequirementCheck;
+        end #derive derived : Requirements::RequirementCheck;
+    }
+    #derivation connection rEQVEHHMI005ToREQSYSCTL004 : REQVEHHMI005ToREQSYSCTL004Derivation {
+        end original ::> X2CitySpecification_HMIControl_Requirements::brakeFaultIndication;
+        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::reportableErrorCodeComposition;
+    }
+
+    #derivation connection def REQVEHHMI008ToREQSYSCTL004Derivation {
+        end #original original : Requirements::RequirementCheck;
+        end #derive derived : Requirements::RequirementCheck;
+    }
+    #derivation connection rEQVEHHMI008ToREQSYSCTL004 : REQVEHHMI008ToREQSYSCTL004Derivation {
+        end original ::> X2CitySpecification_HMIControl_Requirements::speedFaultIndication;
+        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::reportableErrorCodeComposition;
+    }
+
+    #derivation connection def REQVEHHMI011ToREQSYSCTL004Derivation {
+        end #original original : Requirements::RequirementCheck;
+        end #derive derived : Requirements::RequirementCheck;
+    }
+    #derivation connection rEQVEHHMI011ToREQSYSCTL004 : REQVEHHMI011ToREQSYSCTL004Derivation {
+        end original ::> X2CitySpecification_HMIControl_Requirements::batteryFaultIndication;
+        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::reportableErrorCodeComposition;
+    }
+
+    #derivation connection def REQVEHHMI013ToREQSYSCTL004Derivation {
+        end #original original : Requirements::RequirementCheck;
+        end #derive derived : Requirements::RequirementCheck;
+    }
+    #derivation connection rEQVEHHMI013ToREQSYSCTL004 : REQVEHHMI013ToREQSYSCTL004Derivation {
+        end original ::> X2CitySpecification_HMIControl_Requirements::temperatureFaultIndication;
+        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::reportableErrorCodeComposition;
+    }
+
+    #derivation connection def REQVEHHMI016ToREQSYSCTL004Derivation {
+        end #original original : Requirements::RequirementCheck;
+        end #derive derived : Requirements::RequirementCheck;
+    }
+    #derivation connection rEQVEHHMI016ToREQSYSCTL004 : REQVEHHMI016ToREQSYSCTL004Derivation {
+        end original ::> X2CitySpecification_HMIControl_Requirements::unassignedFaultCodeIndication;
+        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::reportableErrorCodeComposition;
+    }
+
+    #derivation connection def REQVEHHMI017ToREQSYSCTL004Derivation {
+        end #original original : Requirements::RequirementCheck;
+        end #derive derived : Requirements::RequirementCheck;
+    }
+    #derivation connection rEQVEHHMI017ToREQSYSCTL004 : REQVEHHMI017ToREQSYSCTL004Derivation {
+        end original ::> X2CitySpecification_HMIControl_Requirements::blockedMotorFaultIndication;
+        end derived ::> X2CitySpecification_RidingPolicy_SettingsAndControlPolicy::reportableErrorCodeComposition;
     }
 
 }

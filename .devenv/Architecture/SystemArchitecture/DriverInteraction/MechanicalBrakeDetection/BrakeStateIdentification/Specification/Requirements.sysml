@@ -155,6 +155,7 @@ package X2CitySpecification_BrakeStateIdentification_Requirements {
 
     requirement <'REQ-SYS-BRKSW-006'> brakeMeasurementFaultDelivery : AbstractSoftwareRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Architecture/SystemArchitecture/DriverInteraction/MechanicalBrakeDetection/BrakeStateIdentification/BrakeStateIdentification.md#req-sys-brksw-006
             (line 15).
@@ -166,14 +167,14 @@ package X2CitySpecification_BrakeStateIdentification_Requirements {
             Derived from: [REQ-SYS-BRKDET-002](../../Specification/Requirements.sysml).
             Related / governing contracts: `REQ-SYS-PLT-002`.
             Planned verification and remaining gate: `T-SW`, `T-SYS`, `T-FI`: create a transient recognized
-            fault and verify Session receipt despite recovery. RidingControl owns session fault retention.
+            fault and verify current Session receipt and subsequent recovery. RidingControl owns current response.
         */
         subject owner:BrakeStateIdentification =
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.mechanicalBrakeDetection.stateIdentification;
         require constraint {
             doc /*
                 `LE-BRAKE-STATE` shall deliver each recognized measurement fault to the RidingControl
-                session fault-response path so a subsequent recovery cannot lose the event.
+                current fault-response path while the fault is present and withdraw it on qualified recovery.
             */
         }
     }

@@ -85,8 +85,7 @@ package X2CityContract_BatteryControl {
             lowDischargeVoltageWarning are independent, simultaneous conditions. Each has meaningful
             known/unknown state; unknown is not absence. Battery fault includes BMS faults (including BMS
             thermal faults), recognized startup mismatch and recognized required battery-information
-            failure under REQ-SYS-BATSUP-017, REQ-SYS-BATSUP-022 and REQ-SYS-BATSUP-023. Recognition order is comparable with other RidingControl fault evidence for its
-            first-recognized rule. Diagnostic evidence remains available independently of operating-limit
+            failure under REQ-SYS-BATSUP-017, REQ-SYS-BATSUP-022 and REQ-SYS-BATSUP-023. Diagnostic evidence remains available independently of operating-limit
             qualification. This item carries reporting information only; detailed representation is deferred
             to software realization.
         */
@@ -149,7 +148,7 @@ package X2CityContract_BatteryControl {
             Publishes independently qualified total discharge and regenerative-charge current bounds to
             RidingControl under BMSPOL-001. Each assessment includes applicable shared and branch-specific
             checks. Effective limits are ordinary operating ceilings calculated from selected temperature
-            and voltage curves, subject to path status, qualification and retained faults. Physical current
+            and voltage curves, subject to path status, qualification and current faults. Physical current
             protection remains configured in the supplied BMS. Unqualified limits are zero and dependent
             operation is unavailable; zero alone does not qualify a limit. Battery current sign is not a
             wheel-torque sign.

@@ -21,9 +21,17 @@ package X2CityContract_RidingControl {
         attribute activeSpeedLimitKilometresPerHour:Real;
     }
     item def RidingAuthority:>QualifiedInformationRecord { attribute expiry:Expiry; }
-    item def SelectedFaultIndication:>QualifiedInformationRecord {
-        doc /* RidingControl's selected reportable wire code, including the no-error code. */
-        attribute selectedWireCode:Integer;
+    item def ReportableErrorCodes {
+        doc /*
+            Distinct positively known currently reportable wire codes in ascending order, from 0x01,
+            0x03, 0x04, 0x05, 0x06, 0x07, 0x0A and 0x0D; zero is not a member. Initialize
+            qualification to Unqualified and update value and qualification coherently. Qualification
+            describes usable current-context membership, not the health of every source: an unknown
+            source does not hide other known active codes. A qualified empty set means no codes are
+            known, not that driving is qualified.
+        */
+        attribute value:Integer[0..8] ordered;
+        attribute qualification:Qualification;
     }
     item def SignedWheelTorqueRequest:>QualifiedInformationRecord {
         doc /* Requested wheel torque in newton-metres; positive denotes forward wheel torque. Positive torque does not determine electrical transfer direction, including during rollback. Electrical transfer direction is independent. Coordinator-issued traction discharge and regenerative-charge budgets apply independently; branch qualification is explicit; a zero bound means that branch is forbidden or unqualified. */
@@ -53,13 +61,13 @@ package X2CityContract_RidingControl {
         doc /* Receives RidingControl's current authorization and expiry. The consumer evaluates it separately from command validity. */
         in item payload:RidingAuthority;
     }
-    port def SelectedFaultIndicationOutputPort {
-        doc /* Publishes RidingControl's selected reportable wire code, including the no-error code, with qualification for HMI report encoding. */
-        out item selectedFaultIndication:SelectedFaultIndication;
+    port def ReportableErrorCodesOutputPort {
+        doc /* Publishes RidingControl's qualified set of known currently reportable wire codes for HMI cycling. */
+        out item reportableErrorCodes:ReportableErrorCodes;
     }
-    port def SelectedFaultIndicationInputPort {
-        doc /* Receives the selected fault indication for HMI report encoding; the receiver does not select or latch faults. */
-        in item selectedFaultIndication:SelectedFaultIndication;
+    port def ReportableErrorCodesInputPort {
+        doc /* Receives the qualified set of known currently reportable codes for HMI cycling. */
+        in item reportableErrorCodes:ReportableErrorCodes;
     }
     port def WheelTorqueCommandOutputPort {
         doc /* Publishes signed wheel-torque demand with expiry and independently qualified coordinator-issued traction current budgets. It is a demand boundary, not authorization; zero branch bounds forbid or leave that branch unqualified. Electrical transfer direction is independent of wheel-torque sign. */
@@ -71,7 +79,7 @@ package X2CityContract_RidingControl {
     }
     interface def IfA004RidingAuthority { end producer:RidingAuthorityOutputPort; end consumer:RidingAuthorityInputPort; flow producer.payload to consumer.payload; }
     interface def IfA004WheelTorqueCommand { end producer:WheelTorqueCommandOutputPort; end consumer:WheelTorqueCommandInputPort; flow producer.payload to consumer.payload; }
-    interface def IfA006SelectedFaultIndication { end producer:SelectedFaultIndicationOutputPort; end consumer:SelectedFaultIndicationInputPort; flow producer.selectedFaultIndication to consumer.selectedFaultIndication; }
+    interface def IfA006ReportableErrorCodes { end producer:ReportableErrorCodesOutputPort; end consumer:ReportableErrorCodesInputPort; flow producer.reportableErrorCodes to consumer.reportableErrorCodes; }
 }
 
 package X2CityComponent_RidingControl {
@@ -93,7 +101,7 @@ package X2CityComponent_RidingControl {
         part ridingPolicy:RidingPolicy;
         part currentConsumptionCoordination:CurrentConsumptionCoordination;
         interface currentBudgetAllocation : IfRidingTractionCurrentBudget connect currentConsumptionCoordination.tractionCurrentBudgetOut to ridingPolicy.tractionCurrentBudgetIn;
-        doc /* System responsibility composed of software-allocated riding policy and current coordination leaves. It owns requested, pending and active settings, operation and fault lifetime, riding authority, demand arbitration, regenerative recovery and post-stop state. Qualified explicit physical Off ends the operation session immediately regardless of motion; Unknown or unavailable is not Off, and HMI UART loss does not alter the physical request. A later On starts fresh qualification, including if sleep has not begun. Authority and signed wheel-torque demand remain independent outputs. */
+        doc /* System responsibility composed of software-allocated riding policy and current coordination leaves. It owns requested, pending and active settings, operation and current fault response, riding authority, demand arbitration, regenerative recovery and post-stop state. Qualified explicit physical Off ends the operation session immediately regardless of motion; Unknown or unavailable is not Off, and HMI UART loss does not alter the physical request. A later On starts fresh qualification, including if sleep has not begun. Authority and signed wheel-torque demand remain independent outputs. */
         port vehicleOperationRequestIn:VehicleOperationRequestInputPort { doc /* Qualified interpretation of the physical On/Off request; UART availability is independent. */ }
         port runtimeInitializationIn:ComputeRuntimeInitializationInputPort { doc /* Compute startup/runtime readiness evidence for operation qualification. */ }
         port brakeLeverStateIn:BrakeLeverStateInputPort { doc /* Qualified brake lever State and Qualification from DriverInteraction. */ }
@@ -101,9 +109,9 @@ package X2CityComponent_RidingControl {
         port qualifiedVehicleMotionIn:QualifiedVehicleMotionInputPort { doc /* Traction-owned qualified speed, direction and standstill evidence. */ }
         port motorPositionIn:MotorPositionInputPort { doc /* Estimator Position and Qualification for existing fault supervision. */ }
         port qualifiedTemperatureIn:QualifiedTemperatureInputPort { doc /* Qualified motor and traction-board temperature observations. */ }
-        port tractionConditionEvidenceIn:TractionConditionEvidenceInputPort { doc /* Local traction condition evidence for RidingControl fault selection and lifetime. */ }
+        port tractionConditionEvidenceIn:TractionConditionEvidenceInputPort { doc /* Local traction condition evidence for RidingControl fault classification and response. */ }
         port hmiRiderSettingsRequestIn:RiderSettingsRequestInputPort { doc /* Qualified requested settings; requested and pending state remains internal. */ }
-        port batteryStatusIn:BatteryStatusInputPort { doc /* Reporting conditions only; first-recognized diagnostic selection uses common ordering. Ready, torque and restoration use operational values and qualification, not BatteryStatus. */ }
+        port batteryStatusIn:BatteryStatusInputPort { doc /* Current reporting conditions only. Ready, torque and restoration use operational values and qualification, not BatteryStatus. */ }
         port actualTractionOutputIn:ActualTractionInputPort { doc /* Qualified actual applied wheel-torque/output observations from Traction for demand and powered-forward regenerative rearm policy; not stage-state or PWM evidence. */ }
         port batteryOperatingLimitsIn:BatteryOperatingLimitsInputPort { doc /* Existing stream feeds battery Ready guards and the coordinator allocation. Required discharge assessment must be qualified for Ready; qualified zero is distinct from unqualified. Eligibility depends on operational qualification and values, independently of BatteryStatus. A qualified zero is known no capability; an unqualified branch carries conservative zero without qualification. Zero charge acceptance suppresses requested regenerative braking without implying zero wheel torque. */ }
         port batteryCurrentIn:BatteryCurrentInputPort { doc /* Qualified measured pack current for the sole coordinator shared-budget supervision. */ }
@@ -112,7 +120,7 @@ package X2CityComponent_RidingControl {
         }
         port ridingAuthorityOut:RidingAuthorityOutputPort { doc /* Current authorization and its expiry; independent of the signed torque command. */ }
         port wheelTorqueCommandOut:WheelTorqueCommandOutputPort { doc /* Signed wheel-torque demand and current bounds; authorization remains a separate output. */ }
-        port selectedFaultIndicationOut:SelectedFaultIndicationOutputPort { doc /* Selected reportable fault code and qualification for HMI encoding. */ }
+        port reportableErrorCodesOut:ReportableErrorCodesOutputPort { doc /* Qualified set of known currently reportable codes for HMI cycling. */ }
         port sleepRequestOut:ComputeSleepRequestOutputPort { doc /* Qualified current sleep eligibility grant only when explicit Off and current qualified traction computeSleepPermitted evidence support eligibility. False revokes the grant; this is not physical inhibition evidence. */ }
         flow vehicleOperationRequestInToPolicy from vehicleOperationRequestIn.request to ridingPolicy.vehicleOperationRequestIn.request;
         flow runtimeInitializationInToPolicy from runtimeInitializationIn.initialization to ridingPolicy.runtimeInitializationIn.initialization;
@@ -129,7 +137,7 @@ package X2CityComponent_RidingControl {
         flow batteryOperatingLimitsInToPolicyRegenerativeCharge from batteryOperatingLimitsIn.regenerativeChargeCurrentLimitAmperes to ridingPolicy.batteryOperatingLimitsIn.regenerativeChargeCurrentLimitAmperes;
         flow ridingAuthorityOutFromPolicy from ridingPolicy.ridingAuthorityOut.payload to ridingAuthorityOut.payload;
         flow wheelTorqueCommandOutFromPolicy from ridingPolicy.wheelTorqueCommandOut.payload to wheelTorqueCommandOut.payload;
-        flow selectedFaultIndicationOutFromPolicy from ridingPolicy.selectedFaultIndicationOut.selectedFaultIndication to selectedFaultIndicationOut.selectedFaultIndication;
+        flow reportableErrorCodesOutFromPolicy from ridingPolicy.reportableErrorCodesOut.reportableErrorCodes to reportableErrorCodesOut.reportableErrorCodes;
         flow sleepRequestOutFromPolicy from ridingPolicy.sleepRequestOut.request to sleepRequestOut.request;
         flow operatingLimitsToCoordinatorDischarge from batteryOperatingLimitsIn.dischargeCurrentLimitAmperes to currentConsumptionCoordination.batteryOperatingLimitsIn.dischargeCurrentLimitAmperes;
         flow operatingLimitsToCoordinatorRegenerativeCharge from batteryOperatingLimitsIn.regenerativeChargeCurrentLimitAmperes to currentConsumptionCoordination.batteryOperatingLimitsIn.regenerativeChargeCurrentLimitAmperes;

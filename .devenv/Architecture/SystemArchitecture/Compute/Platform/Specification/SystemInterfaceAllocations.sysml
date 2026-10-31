@@ -44,6 +44,7 @@ package X2CitySpecification_Platform_SystemInterfaceAllocations {
 
     requirement <'REQ-SYS-PLT-002'> platformDispatchAndFastAccess : AbstractSoftwareRequirement {
         doc /*
+            Current fault recovery amendment: Draft; prior status and approval metadata are historical.
             Original source:
             .devenv/Requirements/Abstract_Software_Requirements/System_Interface_Allocations.md#req-sys-plt-002
             (line 18).
@@ -78,7 +79,8 @@ package X2CitySpecification_Platform_SystemInterfaceAllocations {
                 resources shall be checked; immediate fast inhibition and relevant health evidence shall
                 remain effective and available to system-level fault classification. NMI and HardFault shall
                 not access shared fast resources; any crash-only action shall use disjoint hardware/register
-                ownership. A runtime/repair fast fault remains inhibited until applicable clean restart.
+                ownership. A fast fault shall inhibit while present; after clearance, acquisition, supervisory
+                health and required evidence shall qualify before automatic recovery under current guards.
                 Fast execution shall prevent unchecked shared access, complete required ordering before
                 output commit, bound interrupt masking and abort a late commit after break/inhibit.
             */

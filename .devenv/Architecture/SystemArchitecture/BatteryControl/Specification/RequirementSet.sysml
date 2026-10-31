@@ -6,8 +6,10 @@ package X2CitySpecification_BatteryControl_RequirementSet {
         doc /*
             Organizational conjunction of canonical obligations for the BatteryControl architectural
             occurrence.
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31; this applied
+            to the prior conjunction and does not approve the amended collection.
         */
         subject batteryControl:BatteryControl = X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl;
         require X2CitySpecification_BatteryControl_AssemblySelection::removableBatteryAssemblySelection;
@@ -215,7 +217,7 @@ package X2CitySpecification_BatteryControl_RequirementSet {
         end #derive dischargePathCapability : Requirements::RequirementCheck;
 
         end #derive batteryFaultRecognition : Requirements::RequirementCheck;
-        end #derive batteryFaultRetainedEffect : Requirements::RequirementCheck;
+        end #derive batteryCurrentFaultEffect : Requirements::RequirementCheck;
 
         end #derive batteryStatusRestart : Requirements::RequirementCheck;
         end #derive startupCapacityReference : Requirements::RequirementCheck;
@@ -240,7 +242,7 @@ package X2CitySpecification_BatteryControl_RequirementSet {
         end dischargePathCapability ::> X2CitySpecification_BatterySupervision_DischargeCapability::dischargePathCapability;
 
         end batteryFaultRecognition ::> X2CitySpecification_BatterySupervision_FaultHandling::batteryFaultRecognition;
-        end batteryFaultRetainedEffect ::> X2CitySpecification_BatterySupervision_FaultHandling::batteryFaultRetainedEffect;
+        end batteryCurrentFaultEffect ::> X2CitySpecification_BatterySupervision_FaultHandling::batteryCurrentFaultEffect;
 
         end batteryStatusRestart ::> X2CitySpecification_BatterySupervision_StartupAndRestart::batteryStatusRestart;
         end startupCapacityReference ::> X2CitySpecification_BatterySupervision_StartupAndRestart::startupCapacityReference;
@@ -264,7 +266,6 @@ package X2CitySpecification_BatteryControl_RequirementSet {
         end #derive batteryFaultRecognition : Requirements::RequirementCheck;
         end #derive batteryStatusPublication : Requirements::RequirementCheck;
         end #derive batteryStatusRestart : Requirements::RequirementCheck;
-        end #derive batteryFaultReportEvidence : Requirements::RequirementCheck;
         end #derive lowDischargeVoltageStatus : Requirements::RequirementCheck;
     }
 
@@ -274,7 +275,6 @@ package X2CitySpecification_BatteryControl_RequirementSet {
         end batteryFaultRecognition ::> X2CitySpecification_BatterySupervision_FaultHandling::batteryFaultRecognition;
         end batteryStatusPublication ::> X2CitySpecification_BatterySupervision_Reporting::batteryStatusPublication;
         end batteryStatusRestart ::> X2CitySpecification_BatterySupervision_StartupAndRestart::batteryStatusRestart;
-        end batteryFaultReportEvidence ::> X2CitySpecification_BatterySupervision_Reporting::batteryFaultReportEvidence;
         end lowDischargeVoltageStatus ::> X2CitySpecification_BatterySupervision_Reporting::lowDischargeVoltageStatus;
     }
 

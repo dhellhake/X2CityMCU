@@ -186,12 +186,13 @@ package X2CitySpecification_BatterySupervision_MeasurementQualification {
 
     requirement <'REQ-SYS-BMSIF-012'> bmsSourceRequalification : AbstractSoftwareRequirement {
         doc /*
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Draft. Current amendment: 2026-10-31.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-003](../../Specification/BmsIntegration.sysml). Sources:
             [selected-unit UART acceptance](../BatterySupervision.md#selected-unit-uart-read-acceptance-contract),
             [operating-limit qualification](CommonCurrentCapabilities.sysml). Verify: T-SW/T-SYS
-            startup and source loss/recovery. Retained fault effects remain governed by BATSUP-019.
+            startup and source loss/recovery. Current fault effects remain governed by BATSUP-019.
             Required-source criteria remain open under OI-041/061 and WS-OI-018/019.
         */
         subject supervision:BatterySupervision =
@@ -200,7 +201,8 @@ package X2CitySpecification_BatterySupervision_MeasurementQualification {
             doc /*
                 At controller startup or after loss of source qualification, BatterySupervision shall keep
                 affected information unqualified until newly accepted relevant source evidence satisfies its
-                qualification criteria.
+                qualification criteria. Once newly accepted relevant evidence satisfies those criteria, it shall
+                automatically requalify the affected information without a controller restart.
             */
         }
     }

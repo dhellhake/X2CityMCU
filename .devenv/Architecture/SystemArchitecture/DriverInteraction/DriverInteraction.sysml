@@ -35,7 +35,7 @@ package X2CityComponent_DriverInteraction {
         port acceleratorHealthOut:AcceleratorHealthOutputPort { doc /* Publishes only the accelerator Qualification projection to Platform health supervision. */ }
         port ridingSettingsOut:RiderSettingsRequestOutputPort { doc /* Forwards HMIControl's qualified riding-settings request to RidingControl, which retains requested, pending and active settings internally. */ }
         port runningLightStateOut:NormalLightRequestOutputPort { doc /* Forwards HMIControl's qualified normal-light request to LightControl, which retains lighting policy. */ }
-        port selectedFaultIn:SelectedFaultIndicationInputPort { doc /* Receives the Session-selected fault indication for HMI report encoding, without selecting or latching faults here. */ }
+        port reportableErrorCodesIn:ReportableErrorCodesInputPort { doc /* Forwards known currently reportable codes to HMIControl for cycling. */ }
         port stateOfChargeIn:BatteryStateOfChargeInputPort { doc /* Receives qualified battery SOC for HMI rider-information encoding. */ }
         port batteryCurrentIn:BatteryCurrentInputPort { doc /* Receives qualified signed pack current for HMI rider-information encoding. */ }
         port vehicleMotionIn:QualifiedVehicleMotionInputPort { doc /* Receives qualified Traction vehicle motion for HMI rider-information encoding. */ }
@@ -54,7 +54,7 @@ package X2CityComponent_DriverInteraction {
         flow acceleratorHealthFromFunction from accelerator.acceleratorHealthOut.qualification to acceleratorHealthOut.qualification;
         flow settingsFromHmi from hmiControl.ridingSettingsOut.payload to ridingSettingsOut.payload;
         flow lightRequestFromHmi from hmiControl.runningLightStateOut.normalLightRequest to runningLightStateOut.normalLightRequest;
-        flow selectedFaultToHmi from selectedFaultIn.selectedFaultIndication to hmiControl.selectedFaultIn.selectedFaultIndication;
+        flow reportableErrorCodesToHmi from reportableErrorCodesIn.reportableErrorCodes to hmiControl.reportableErrorCodesIn.reportableErrorCodes;
         flow stateOfChargeToHmi from stateOfChargeIn.actualStateOfChargePercent to hmiControl.stateOfChargeIn.actualStateOfChargePercent;
         flow batteryCurrentToHmi from batteryCurrentIn.signedPackCurrentAmperes to hmiControl.batteryCurrentIn.signedPackCurrentAmperes;
         flow vehicleMotionToHmi from vehicleMotionIn.payload to hmiControl.vehicleMotionIn.payload;

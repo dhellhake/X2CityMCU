@@ -24,7 +24,7 @@ flowchart LR
     SW -->|qualified ridingSettingsOut| RidingControl
 
     SW -->|qualified runningLightStateOut| Light[LightControl]
-    RidingControl -->|selectedFaultIndicationOut| SW
+    RidingControl -->|reportableErrorCodesOut| SW
     Battery -->|qualified SOC/current| SW
     Traction -->|qualified motion speed| SW
     Energy[LE-ENERGY-PATH] -->|display supply| HW
@@ -34,9 +34,9 @@ flowchart LR
 
 `HmiInformationProcessing` interprets the electrical observation into `VehicleOperationRequest` (`Request` plus `Qualification`) and publishes it through `HMIControl.vehicleOperationRequestOut` to `RidingControl.vehicleOperationRequestIn` only. RidingControl owns sleep eligibility and issues or revokes the sleep request using qualified explicit Off and qualified traction capability evidence. This interpretation is independent of UART framing and link health. Unknown, invalid or stale observation cannot become Off. The intended Inactive-to-Off mapping remains Draft pending selected-unit qualification; no confirmed pin-level behavior is asserted.
 
-HmiInformationProcessing also owns UART framing, protocol interpretation, timestamps and VD18MT encoding. It receives concrete selected fault, SOC, current and speed records, each with qualification, and produces outgoing bytes without claiming visible-display acknowledgement. It reuses `RiderSettingsRequest`; setting acceptance and active-policy state remain in `RidingControl`. Vehicle control uses a fixed nominal 16-inch basis independently of the configurable VD18MT display wheel-size setting. Changing that display setting can make shown speed inaccurate, but cannot change control speed, direction, standstill or regeneration.
+HmiInformationProcessing also owns UART framing, protocol interpretation, timestamps and VD18MT encoding. It receives the qualified set of known current reportable codes and qualified SOC, current and speed records. HmiInformationProcessing cycles distinct codes in ascending order with a common calibrated dwell and produces outgoing bytes without claiming visible-display acknowledgement. A qualified empty set reports 0x00 and does not establish that every fault source is healthy. It reuses `RiderSettingsRequest`; setting acceptance and active-policy state remain in `RidingControl`. Vehicle control uses a fixed nominal 16-inch basis independently of the configurable VD18MT display wheel-size setting. Changing that display setting can make shown speed inaccurate, but cannot change control speed, direction, standstill or regeneration.
 
-RidingControl owns lifecycle, Ready, fault-latch authority and riding permission. Runtime initialization readiness is a prerequisite, not Ready. The [Compute overview](../../Compute/Compute.md) describes startup and guarded sleep execution. This logical contract makes no physical disconnect/isolation claim. Transmission provides no display acknowledgement; selected-device presentation validation remains open.
+RidingControl owns lifecycle, Ready, current-fault inhibition and riding permission. Runtime initialization readiness is a prerequisite, not Ready. The [Compute overview](../../Compute/Compute.md) describes startup and guarded sleep execution. This logical contract makes no physical disconnect/isolation claim. Transmission provides no display acknowledgement; selected-device presentation validation remains open.
 
 Pins, wire colours, ground, connector topology, voltage classes and electrical limits are owned by the [VD18MT electrical refinement](HmiElectricalInterface/HmiElectricalInterface.sysml). The project-independent [VD18MT reference](#vd18mt-device-reference-vd18mt-tongsheng-uart-interface) remains the source for supplied-device evidence.
 
@@ -44,12 +44,12 @@ Pins, wire colours, ground, connector topology, voltage classes and electrical l
 
 **Type:** System Requirement. **Target:** `LE-HMI-CONTROL`. **Status:** Draft allocation of retained approved vehicle requirements.
 
-`LE-HMI-CONTROL` composes the supplied VD18MT electrical boundary and project information processing. Its electrical leaf conditions pin-5 for a compatible `LE-COMPUTE-HW` wake input and publishes the awake `HmiPowerLockObservation`; its information-processing leaf derives the qualified `VehicleOperationRequest` delivered to RidingControl. The wake path does not require UART or running application code and does not grant drive permission. This function does not own Session authority, sleep eligibility, RidingControl session fault/report retention, normal-light policy, or lamp actuation. Each information exchange carries its semantic value and its qualification in one record; invalidity is published as invalidity. Initial state, transport activity, or a transmitted report never establishes a received setting or display acknowledgement.
+`LE-HMI-CONTROL` composes the supplied VD18MT electrical boundary and project information processing. Its electrical leaf conditions pin-5 for a compatible `LE-COMPUTE-HW` wake input and publishes the awake `HmiPowerLockObservation`; its information-processing leaf derives the qualified `VehicleOperationRequest` delivered to RidingControl. The wake path does not require UART or running application code and does not grant drive permission. This function does not own Session authority, sleep eligibility, RidingControl current-fault response or report history, normal-light policy, or lamp actuation. Each information exchange carries its semantic value and its qualification in one record; invalidity is published as invalidity. Initial state, transport activity, or a transmitted report never establishes a received setting or display acknowledgement.
 
 
 ### Retained HMI presentation requirements
 
-These are System requirements targeted to `LE-HMI-CONTROL`. The information-processing leaf provides only the bounded software contribution; RidingControl retains session report lifetime, priority and low-charge selection.
+These are System requirements targeted to `LE-HMI-CONTROL`. The information-processing leaf provides only the bounded software contribution; RidingControl maps known current conditions to reportable codes; the information-processing leaf cycles those codes.
 
 
 The confirmed VD18MT device reference remains project-independent. Its historical implementation is evidence only. Selected-unit identity, connector electrical limits, timing, UART transport limits, display presentation, speed-status fallback and period remain open acceptance work under `WS-OI-008`/`009`. Pin-5 conditioning and wake-input compatibility are traced by [REQ-SYS-HMIE-002](HmiElectricalInterface/Specification/Requirements.sysml) and [REQ-SYS-CMPH-001](../../Compute/ComputeHardware/Specification/Requirements.sysml). The awake observation and operation-request derivation are allocated to [REQ-SYS-CMPH-002](HmiElectricalInterface/Specification/Requirements.sysml) and [REQ-SYS-PLT-004](HmiInformationProcessing/Specification/Requirements.sysml); raw physical Inactive-to-Off recognition remains Draft pending selected-unit qualification and is not a measured fact.
