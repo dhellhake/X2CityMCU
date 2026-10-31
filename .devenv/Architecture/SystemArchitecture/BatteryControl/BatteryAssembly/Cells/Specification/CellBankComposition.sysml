@@ -4,7 +4,9 @@ package X2CitySpecification_Cells_CellBankComposition {
 
     requirement <'REQ-SYS-CELL-001'> fixedCellBankComposition : AbstractHardwareRequirement {
         doc /*
-            Status: Draft successor allocation; historical R1.6 approval is provenance only. Allocation:
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31.
+            Historical approval provenance: R1.6 approval is provenance only. Allocation:
             LE-CELLS.
             Parent: REQ-SYS-BAT-002. Sources: DEC-BAT-002; BAT-001.
             Planned verification: I, A. Record the as-built 70-cell inventory and verify the series/parallel

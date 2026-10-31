@@ -4,7 +4,8 @@ package X2CitySpecification_BatteryControl_BmsIntegration {
 
     requirement <'REQ-SYS-BMS-002'> integratedBmsConfiguration : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-CONTROL. Acceptance criteria:
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-CONTROL. Acceptance criteria:
             [configuration baseline](../BatteryControl.md#configuration-acceptance-baseline) and
             [SOC source acceptance](../BatteryControl.md#soc-source-acceptance).
             Sources: PD OI-041/061 and CON-048–050;
@@ -31,7 +32,8 @@ package X2CitySpecification_BatteryControl_BmsIntegration {
 
     requirement <'REQ-SYS-BMS-003'> batteryInterfaceProvision : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-CONTROL.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-CONTROL.
             Sources: PD OI-041/047/061;
             [BAT-001 UART information contract](../BatteryAssembly/BatteryAssembly.md#fixed-inputs-and-provenance);
             [selected-unit read acceptance](../BatterySupervision/BatterySupervision.md#selected-unit-uart-read-acceptance-contract)

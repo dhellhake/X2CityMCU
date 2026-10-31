@@ -4,7 +4,8 @@ package X2CitySpecification_BatteryControl_OperatingPolicy {
 
     requirement <'REQ-SYS-BMS-008'> dischargePermissiveChargeRestriction : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-CONTROL.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-CONTROL.
             Sources: REQ-SYS-BMS-001; REQ-SYS-REG-001; DEC-TMP-003.
             Planned verification: A, T-SYS. With qualified cell temperatures that permit discharge but
             exclude charge, verify charge capability is zero and otherwise eligible discharge capability
@@ -26,7 +27,8 @@ package X2CitySpecification_BatteryControl_OperatingPolicy {
 
     requirement <'REQ-SYS-SOC-003'> dischargeVoltageCutoff : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-CONTROL.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-CONTROL.
             Sources: DEC-SOC-001; PD CON-048; OI-061.
             Planned verification: T-SYS with propulsion demand and auxiliary loads at and around the
             validated discharge-voltage endpoint.
@@ -49,7 +51,8 @@ package X2CitySpecification_BatteryControl_OperatingPolicy {
 
     requirement <'REQ-SYS-SOC-004'> currentBranchIndependence : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-CONTROL.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-CONTROL.
             Sources: DEC-SOC-001; DEC-REG-001/006; DEC-SPD-001.
             Planned verification: A, T-SYS. Vary required charge-only and discharge-only evidence
             independently and verify the unaffected branch retains its own qualified outcome, subject to
@@ -70,7 +73,8 @@ package X2CitySpecification_BatteryControl_OperatingPolicy {
 
     requirement <'REQ-SYS-SOC-005'> dischargeVoltageRecovery : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-CONTROL.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-CONTROL.
             Source: DEC-SOC-001.
             Planned verification: T-SYS at and just above the validated lowest-group discharge cutoff,
             including startup and concurrent restrictions.
@@ -93,7 +97,8 @@ package X2CitySpecification_BatteryControl_OperatingPolicy {
 
     requirement <'REQ-SYS-REG-002'> regenerativeVoltageCutoff : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-CONTROL.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-CONTROL.
             Sources: DEC-REG-001/004; PD CON-048; OI-061.
             Planned verification: A, T-SYS at and around the calibrated highest-group charge cutoff in each
             regenerative level, with other limits varied independently.
@@ -116,7 +121,8 @@ package X2CitySpecification_BatteryControl_OperatingPolicy {
 
     requirement <'REQ-SYS-REG-012'> regenerativeVoltageRecovery : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-CONTROL.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-CONTROL.
             Sources: DEC-REG-001/004; OI-061. This top-level System Requirement has no System Requirement
             parent.
             Planned verification: A, T-SYS. Approach the calibrated highest-group charge cutoff from above

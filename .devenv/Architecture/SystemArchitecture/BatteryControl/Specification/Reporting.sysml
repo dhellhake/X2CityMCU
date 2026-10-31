@@ -4,7 +4,8 @@ package X2CitySpecification_BatteryControl_Reporting {
 
     requirement <'REQ-SYS-BMS-010'> batteryStatusReporting : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-CONTROL.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-CONTROL.
             Parent: [REQ-SYS-BMS-003](BmsIntegration.sysml). Source:
             [REQ-SYS-BMS-005](../../Specification/BatteryControl.sysml), BAT-001 and DEC-FLT-005–009.
             Planned verification: I, T-SYS. Observe BatteryStatus at its BatteryControl-to-RidingControl

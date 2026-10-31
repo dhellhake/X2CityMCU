@@ -4,7 +4,8 @@ package X2CitySpecification_BatteryAssembly_AssemblyIntegration {
 
     requirement <'REQ-SYS-BATASM-001'> removablePackIntegration : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-ASSEMBLY.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-ASSEMBLY.
             Parent: REQ-SYS-BAT-002. Sources: REQ-SYS-CELL-001; BAT-001; modeled cell-bank power, group-tap,
             thermal-observation and protected pack-power interfaces.
             Planned verification: I, A. Inspect the as-built removable assembly and trace each named

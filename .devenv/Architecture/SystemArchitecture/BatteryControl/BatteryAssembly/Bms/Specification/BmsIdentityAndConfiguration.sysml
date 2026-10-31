@@ -4,7 +4,8 @@ package X2CitySpecification_Bms_BmsIdentityAndConfiguration {
 
     requirement <'REQ-SYS-BMSDEV-001'> selectedBmsIdentity : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BMS.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BMS.
             Parent: REQ-SYS-BAT-002. Source: owner-confirmed installed unit in BAT-001.
             Planned verification: I, A. Inspect the installed unit and record model, hardware revision and
             firmware identity against the owner-confirmed selection.
@@ -23,7 +24,8 @@ package X2CitySpecification_Bms_BmsIdentityAndConfiguration {
 
     requirement <'REQ-SYS-BMSDEV-002'> effectiveBmsConfiguration : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BMS.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BMS.
             Parent: REQ-SYS-BMS-002. Sources: BAT-001 BMS configuration derivation; Battery_Integration
             configuration/SOC acceptance criteria; qualified 14S5P35E operating envelope.
             Planned verification: I, A. Establish the installed configuration identity and effective
@@ -46,7 +48,8 @@ package X2CitySpecification_Bms_BmsIdentityAndConfiguration {
 
     requirement <'REQ-SYS-BMSDEV-004'> effectiveBmsCurrentProtection : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BMS.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BMS.
             Parent: REQ-SYS-BMS-002. Sources: BAT-001 BMS configuration derivation; Battery_Integration;
             qualified 14S5P35E cell-bank operating envelope.
             Planned verification: A, T-SYS. Exercise charge and discharge current trip, response and release
@@ -68,7 +71,8 @@ package X2CitySpecification_Bms_BmsIdentityAndConfiguration {
 
     requirement <'REQ-SYS-BMSDEV-005'> effectiveBmsTemperatureProtection : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BMS.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BMS.
             Parent: REQ-SYS-BMS-002. Sources: BAT-001 BMS configuration derivation; Battery_Integration;
             qualified 14S5P35E operating envelope; REQ-SYS-TMP-001/002.
             Planned verification: A, T-SYS. Exercise applicable hot and cold charge/discharge protection,

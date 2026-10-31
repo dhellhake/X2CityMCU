@@ -4,7 +4,8 @@ package X2CitySpecification_BatterySupervision_StartupAndRestart {
 
     requirement <'REQ-SYS-BATSUP-001'> bmsStartupChecks : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-006](../../Specification/StartupAndClassification.sysml).
             Sources: selected-unit UART acceptance (BatterySupervision.md).
             Verify: T-SW/T-SYS accepted, missing, invalid and mismatched startup evidence at normal and
@@ -26,7 +27,8 @@ package X2CitySpecification_BatterySupervision_StartupAndRestart {
 
     requirement <'REQ-SYS-BATSUP-007'> startupCapacityReference : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml).
             Sources: REQ-SYS-BMS-001 (../BatteryControl.md); owner-authorized pack capability
             decisions.
@@ -49,7 +51,8 @@ package X2CitySpecification_BatterySupervision_StartupAndRestart {
 
     requirement <'REQ-SYS-BATSUP-021'> batteryStatusRestart : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml);
             [REQ-SYS-BMS-010](../../Specification/Reporting.sysml).
             Sources: FLT-005/006 restart handling.
@@ -70,7 +73,8 @@ package X2CitySpecification_BatterySupervision_StartupAndRestart {
 
     requirement <'REQ-SYS-BATSUP-022'> startupRequiredEvidenceDeadline : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-006](../../Specification/StartupAndClassification.sysml). Sources: selected-unit UART acceptance and
             BATSUP-001 startup qualification.
             Verify: T-SW/T-SYS initial waiting and deadline boundaries. Open: OI-041/061 and WS-OI-018/019.
@@ -91,7 +95,8 @@ package X2CitySpecification_BatterySupervision_StartupAndRestart {
 
     requirement <'REQ-SYS-BATSUP-024'> capacityReferenceRetention : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml). Sources: owner-authorized regenerative and
             discharge pack capability decisions.
             Verify: T-SW/T-SYS later field changes, expiry and controller restart. Open: OI-041/061 and

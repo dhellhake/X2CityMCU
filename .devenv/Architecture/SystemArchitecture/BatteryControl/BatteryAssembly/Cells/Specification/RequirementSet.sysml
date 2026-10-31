@@ -4,8 +4,10 @@ package X2CitySpecification_Cells_RequirementSet {
 
     requirement cellsRequirements : AbstractHardwareRequirement {
         doc /*
-            Draft organizational conjunction of canonical obligations for the Cells architectural
+            Organizational conjunction of canonical obligations for the Cells architectural
             occurrence.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31.
         */
         subject fixedCells:Cells =
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batteryAssembly.cells;

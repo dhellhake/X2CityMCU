@@ -4,8 +4,10 @@ package X2CitySpecification_BatteryControl_RequirementSet {
 
     requirement batteryControlRequirements : SystemRequirement {
         doc /*
-            Draft organizational conjunction of canonical obligations for the BatteryControl architectural
+            Organizational conjunction of canonical obligations for the BatteryControl architectural
             occurrence.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31.
         */
         subject batteryControl:BatteryControl = X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl;
         require X2CitySpecification_BatteryControl_AssemblySelection::removableBatteryAssemblySelection;

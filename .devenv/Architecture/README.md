@@ -1,5 +1,7 @@
 # Architecture and requirements
 
+**Scoped requirement approval — 2026-10-31:** The 65 current canonical requirements allocated under BatteryControl, BatteryAssembly, Cells, Bms and BatterySupervision, with eight existing groupings, are Approved by Dominik. See the [BatteryControl approval record](SystemArchitecture/BatteryControl/BatteryControl.md#requirement-review-status); other requirements retain their recorded statuses.
+
 The current scope is the Draft E/E retrofit on a supplied BMW mechanical platform. The 2026-10-06 owner scope decision is not a release; software realization, electrical allocation and verification remain open.
 
 - [Project definition (PD-001)](../../README.md) controls project obligations.

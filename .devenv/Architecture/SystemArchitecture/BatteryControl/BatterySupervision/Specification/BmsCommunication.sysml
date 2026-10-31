@@ -4,7 +4,8 @@ package X2CitySpecification_BatterySupervision_BmsCommunication {
 
     requirement <'REQ-SYS-BMSIF-002'> bmsReadCommandRestriction : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-003](../../Specification/BmsIntegration.sysml). Sources:
             [selected-unit UART acceptance](../BatterySupervision.md#selected-unit-uart-read-acceptance-contract),
             [BAT-001](../../BatteryAssembly/BatteryAssembly.md#fixed-inputs-and-provenance). Verify: T-SW/T-SYS request
@@ -23,7 +24,8 @@ package X2CitySpecification_BatterySupervision_BmsCommunication {
 
     requirement <'REQ-SYS-BMSIF-003'> bmsResponseValidation : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-003](../../Specification/BmsIntegration.sysml). Source:
             [selected-unit UART acceptance](../BatterySupervision.md#selected-unit-uart-read-acceptance-contract).
             Verify: T-SW envelope vectors and T-SYS selected-unit captures. Transaction acceptance is
@@ -44,7 +46,8 @@ package X2CitySpecification_BatterySupervision_BmsCommunication {
 
     requirement <'REQ-SYS-BMSIF-014'> bmsTransactionAcceptance : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-003](../../Specification/BmsIntegration.sysml). Source:
             [selected-unit UART acceptance](../BatterySupervision.md#selected-unit-uart-read-acceptance-contract).
             Verify: T-SW/T-SYS matching, success/error status and deadline boundaries. Installed response
@@ -66,7 +69,8 @@ package X2CitySpecification_BatterySupervision_BmsCommunication {
 
     requirement <'REQ-SYS-BMSIF-013'> bmsReadServiceTiming : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-003](../../Specification/BmsIntegration.sysml). Sources:
             [selected-unit UART acceptance](../BatterySupervision.md#selected-unit-uart-read-acceptance-contract),
             [qualification and response budget](../../BatteryControl.md#qualification-evidence-and-response-budget).
@@ -88,7 +92,8 @@ package X2CitySpecification_BatterySupervision_BmsCommunication {
 
     requirement <'REQ-SYS-BMSIF-018'> bmsOutstandingRequestLimit : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): REQ-SYS-BMS-003 (../BatteryControl.sysml). Source:
             [selected-unit UART acceptance](../BatterySupervision.md#selected-unit-uart-read-acceptance-contract);
             [Battery Integration consumer acceptance](../../BatteryControl.md#per-consumer-information-acceptance).
@@ -108,7 +113,8 @@ package X2CitySpecification_BatterySupervision_BmsCommunication {
 
     requirement <'REQ-SYS-BMSIF-019'> bmsReadRetrySchedule : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): REQ-SYS-BMS-003 (../BatteryControl.sysml). Source:
             [selected-unit UART acceptance](../BatterySupervision.md#selected-unit-uart-read-acceptance-contract);
             [Battery Integration consumer acceptance](../../BatteryControl.md#per-consumer-information-acceptance).

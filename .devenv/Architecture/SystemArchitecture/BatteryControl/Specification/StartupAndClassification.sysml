@@ -4,7 +4,8 @@ package X2CitySpecification_BatteryControl_StartupAndClassification {
 
     requirement <'REQ-SYS-BMS-006'> batteryStartupQualification : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-CONTROL.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-CONTROL.
             Sources:
             [REQ-SYS-STA-006](../../Specification/PowerStartupAndFaults.sysml);
             BATSUP-001/002; BMSIF-005; BAT-001.
@@ -32,7 +33,8 @@ package X2CitySpecification_BatteryControl_StartupAndClassification {
 
     requirement <'REQ-SYS-BMS-007'> batteryOperatingClassification : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-CONTROL.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-CONTROL.
             Sources: REQ-SYS-BMS-005; BAT-001; DEC-FLT-005–009 and DEC-TMP-001–003.
             Planned verification: A, T-SYS, T-FI. Exercise qualified and unqualified branch inputs and
             ordinary restrictions; compare each published effective current limit with its applicable

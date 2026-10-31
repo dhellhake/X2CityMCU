@@ -4,8 +4,10 @@ package X2CitySpecification_BatterySupervision_RequirementSet {
 
     requirement batterySupervisionRequirements : AbstractSoftwareRequirement {
         doc /*
-            Draft organizational conjunction of canonical obligations for the BatterySupervision
+            Organizational conjunction of canonical obligations for the BatterySupervision
             architectural occurrence.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31.
         */
         subject supervision:BatterySupervision =
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;

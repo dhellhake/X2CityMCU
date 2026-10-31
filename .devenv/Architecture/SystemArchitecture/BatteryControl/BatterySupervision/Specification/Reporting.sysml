@@ -4,7 +4,8 @@ package X2CitySpecification_BatterySupervision_Reporting {
 
     requirement <'REQ-SYS-BATSUP-006'> bmsMosDisabledStatus : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-010](../../Specification/Reporting.sysml).
             Sources: qualified BMS charge/discharge path observation; BMSIF-009–011.
             Verify: T-SW/T-SYS all enabled, disabled and unqualified path combinations and recovery.
@@ -26,7 +27,8 @@ package X2CitySpecification_BatterySupervision_Reporting {
 
     requirement <'REQ-SYS-BATSUP-020'> batteryStatusPublication : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-010](../../Specification/Reporting.sysml).
             Sources: FLT-005/006, BMS-007, TMP-001/002 and BATSUP-001.
             Verify: T-SW/T-SYS concurrent conditions and BMSIF-020 component publication. Evidence / open:
@@ -47,7 +49,8 @@ package X2CitySpecification_BatterySupervision_Reporting {
 
     requirement <'REQ-SYS-BMSIF-020'> bmsOutputPublicationTiming : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): REQ-SYS-BMS-003 (../BatteryControl.sysml). Source:
             [selected-unit UART acceptance](../BatterySupervision.md#selected-unit-uart-read-acceptance-contract);
             [Battery Integration consumer acceptance](../../BatteryControl.md#per-consumer-information-acceptance).
@@ -69,7 +72,8 @@ package X2CitySpecification_BatterySupervision_Reporting {
 
     requirement <'REQ-SYS-BMSIF-022'> bmsPackCurrentPublication : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-003](../../Specification/BmsIntegration.sysml). Sources: original BMS-003 and
             [consumer acceptance](../../BatteryControl.md#per-consumer-information-acceptance); owner
             decision 2026-10-28 on pack-current consumption. Verify: T-SW/T-SYS signed current publication
@@ -91,7 +95,8 @@ package X2CitySpecification_BatterySupervision_Reporting {
 
     requirement <'REQ-SYS-BATSUP-025'> batteryFaultReportEvidence : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-010](../../Specification/Reporting.sysml). Sources: FLT-005/006, BMS-007 and
             TMP-001/002.
             Verify: T-SW/T-SYS brief, cleared, simultaneous and overlapping faults. Open: OI-041/061 and
@@ -112,7 +117,8 @@ package X2CitySpecification_BatterySupervision_Reporting {
 
     requirement <'REQ-SYS-BATSUP-026'> lowDischargeVoltageStatus : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-010](../../Specification/Reporting.sysml). Sources: BMS-007 and owner-authorized
             discharge pack capability decision.
             Verify: T-SW/T-SYS voltage boundaries and missing evidence. Open: OI-041/061 and WS-OI-018/019.
@@ -133,7 +139,8 @@ package X2CitySpecification_BatterySupervision_Reporting {
 
     requirement <'REQ-SYS-BATSUP-027'> batteryStatusNotFunctionalInput : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml). Source: AG-001 operational and reporting
             interfaces.
             Verify: T-SW/T-SYS independently vary reporting status and qualified functional evidence.

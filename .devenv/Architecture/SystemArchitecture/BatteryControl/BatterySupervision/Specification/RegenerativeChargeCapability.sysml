@@ -4,7 +4,8 @@ package X2CitySpecification_BatterySupervision_RegenerativeChargeCapability {
 
     requirement <'REQ-SYS-BATSUP-004'> chargePathCapability : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml).
             Sources: owner-authorized current-path capability; BAT-001; selected-unit UART facts.
             Verify: T-SW/T-SYS qualified disabled path and independently varied remaining charge evidence.
@@ -25,7 +26,8 @@ package X2CitySpecification_BatterySupervision_RegenerativeChargeCapability {
 
     requirement <'REQ-SYS-BATSUP-008'> regenerativeBaseCurrent : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml).
             Sources: REQ-SYS-BMS-001; owner-authorized regenerative capability.
             Verify: T-SW/T-SYS multiple qualified capacities including 17 Ah. Evidence / open: 17 Ah
@@ -45,7 +47,8 @@ package X2CitySpecification_BatterySupervision_RegenerativeChargeCapability {
 
     requirement <'REQ-SYS-BATSUP-009'> regenerativeTemperatureCeiling : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml).
             Sources: REQ-SYS-BMS-001; owner-authorized regenerative capability; T2 mapping BMSIF-008.
             Verify: T-SW/T-SYS breakpoints and interpolation. Evidence / open: OI-041/061 T2 accuracy,
@@ -67,7 +70,8 @@ package X2CitySpecification_BatterySupervision_RegenerativeChargeCapability {
 
     requirement <'REQ-SYS-BATSUP-010'> regenerativeVoltageCeiling : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml);
             [REQ-SYS-REG-002](../../Specification/OperatingPolicy.sysml); [REQ-SYS-REG-012](../../Specification/OperatingPolicy.sysml).
             Sources: REQ-SYS-BMS-001; owner-authorized regenerative capability.
@@ -90,7 +94,8 @@ package X2CitySpecification_BatterySupervision_RegenerativeChargeCapability {
 
     requirement <'REQ-SYS-BATSUP-011'> regenerativePackCeiling : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml);
             [REQ-SYS-REG-002](../../Specification/OperatingPolicy.sysml); [REQ-SYS-REG-012](../../Specification/OperatingPolicy.sysml).
             Sources: REQ-SYS-BMS-001; owner-authorized regenerative capability.

@@ -4,7 +4,8 @@ package X2CitySpecification_BatterySupervision_CommonCurrentCapabilities {
 
     requirement <'REQ-SYS-BMSPOL-001'> batteryCapabilityPolicy : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): REQ-SYS-BMS-006, REQ-SYS-BMS-007, REQ-SYS-BMS-008, REQ-SYS-SOC-003, REQ-SYS-SOC-004,
             REQ-SYS-SOC-005, REQ-SYS-REG-002 and REQ-SYS-REG-012 (../BatteryControl.sysml).
             Source: [REQ-SYS-BMS-001](../../../Specification/BatteryControl.sysml).
@@ -26,7 +27,8 @@ package X2CitySpecification_BatterySupervision_CommonCurrentCapabilities {
 
     requirement <'REQ-SYS-BATSUP-002'> operatingLimitQualification : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-006](../../Specification/StartupAndClassification.sysml).
             Sources: BAT-001; Battery Integration per-consumer acceptance; owner decision 2026-10-28.
             Verify: I/A/T-SW/T-SYS/T-FI startup and independent shared/branch loss, including immediate
@@ -51,7 +53,8 @@ package X2CitySpecification_BatterySupervision_CommonCurrentCapabilities {
 
     requirement <'REQ-SYS-BATSUP-016'> voltageDeratingCalibrationQualification : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml).
             Sources: controlled compiled calibration and applicable pack/cell envelopes.
             Verify: T-SW/T-SYS missing, nonfinite, nonpositive, reversed or equal endpoints, configuration

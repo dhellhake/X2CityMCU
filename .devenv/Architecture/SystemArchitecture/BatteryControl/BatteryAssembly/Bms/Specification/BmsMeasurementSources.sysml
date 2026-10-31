@@ -4,7 +4,8 @@ package X2CitySpecification_Bms_BmsMeasurementSources {
 
     requirement <'REQ-SYS-BMSDEV-003'> bmsMeasurementSources : SystemRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BMS.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BMS.
             Parent: REQ-SYS-BMS-003. Sources: BAT-001 UART information contract; selected-unit read
             acceptance contract; modeled telemetry record.
             Planned verification: I, T-SYS. Characterize each provided quantity against suitable independent

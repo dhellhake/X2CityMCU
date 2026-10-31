@@ -4,7 +4,8 @@ package X2CitySpecification_BatterySupervision_FaultHandling {
 
     requirement <'REQ-SYS-BATSUP-017'> batteryFaultRecognition : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml);
             [REQ-SYS-BMS-010](../../Specification/Reporting.sysml).
             Sources: FLT-005/006, BMS-007 and startup mismatch.
@@ -26,7 +27,8 @@ package X2CitySpecification_BatterySupervision_FaultHandling {
 
     requirement <'REQ-SYS-BATSUP-019'> batteryFaultRetainedEffect : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent(s): [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml).
             Sources: FLT-005/006, BMS-007 and TMP-001/002.
             Verify: T-SW/T-SYS source and path recovery, valid unrelated measurements, normal and unexpected
@@ -48,7 +50,8 @@ package X2CitySpecification_BatterySupervision_FaultHandling {
 
     requirement <'REQ-SYS-BATSUP-023'> cyclicRequiredEvidenceFault : AbstractSoftwareRequirement {
         doc /*
-            Status: Draft. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Approved.
+            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-007](../../Specification/StartupAndClassification.sysml). Sources: FLT-005/006 and BMSIF-010 field
             expiry.
             Verify: T-SW/T-SYS qualified field expiry, rejected frames and optional-field loss. Open:

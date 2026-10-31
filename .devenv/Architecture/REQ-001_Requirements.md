@@ -1,5 +1,7 @@
 # REQ-001 — Requirements
 
+**Scoped approval note — 2026-10-31:** The 65 current canonical requirements allocated under BatteryControl, BatteryAssembly, Cells, Bms and BatterySupervision, with eight existing groupings, are Approved by Dominik. See the [BatteryControl approval record](SystemArchitecture/BatteryControl/BatteryControl.md#requirement-review-status). Other requirements retain their recorded statuses; verification and acceptance gates remain open.
+
 **Working Draft successor — 2026-10-06.** REQ-001-R2.0 (2026-09-14) remains the historical released baseline. The current catalogue removes mechanical-platform design/qualification and updates mixed rows for E/E scope; no prior review or release approves this scope change. Full electrical allocation, verification and acceptance remain open. [Release history](README.md#release-and-history).
 
 Canonical product obligations are the SysML requirement records; this document supplies methodology, index, upstream disposition and verification guidance. Owner decisions and item context retain their upstream authority and qualifications.
