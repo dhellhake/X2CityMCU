@@ -107,7 +107,6 @@ package X2CityContract_BatteryControl {
             Battery current sign is not a wheel-torque sign; BatterySupervision assesses each electrical
             current branch independently.
         */
-        attribute sourceContext:SourceContext;
         attribute dischargeBranchQualified:Boolean {
             doc /*
                 True only while applicable shared and discharge-required current
