@@ -14,9 +14,9 @@ package X2CitySpecification_BatterySupervision_RegenerativeChargeCapability {
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                With all other applicable charge evidence qualified and no retained restart-required fault,
-                BatterySupervision shall publish a qualified zero regenerative current limit when the charge
-                path is qualified disabled.
+                With all other applicable charge evidence qualified and no retained fault effect under
+                REQ-SYS-BATSUP-019, BatterySupervision shall publish a qualified zero regenerative current
+                limit when the charge path is qualified disabled.
             */
         }
     }
@@ -101,9 +101,9 @@ package X2CitySpecification_BatterySupervision_RegenerativeChargeCapability {
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                With required regenerative evidence qualified, charge path enabled and no retained
-                restart-required fault, BatterySupervision shall publish a qualified regenerative current
-                limit exactly equal to min(IT, IV).
+                With required regenerative evidence qualified, charge path enabled and no retained fault
+                effect under REQ-SYS-BATSUP-019, BatterySupervision shall publish a qualified regenerative
+                current limit exactly equal to min(IT, IV).
             */
         }
     }

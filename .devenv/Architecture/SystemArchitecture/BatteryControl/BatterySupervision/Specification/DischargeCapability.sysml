@@ -14,9 +14,9 @@ package X2CitySpecification_BatterySupervision_DischargeCapability {
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                With all other applicable discharge evidence qualified and no retained restart-required
-                fault, BatterySupervision shall publish a qualified zero discharge current limit when the
-                discharge path is qualified disabled.
+                With all other applicable discharge evidence qualified and no retained fault effect under
+                REQ-SYS-BATSUP-019, BatterySupervision shall publish a qualified zero discharge current
+                limit when the discharge path is qualified disabled.
             */
         }
     }
@@ -101,9 +101,9 @@ package X2CitySpecification_BatterySupervision_DischargeCapability {
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                With required discharge evidence qualified, discharge path enabled and no retained
-                restart-required fault, BatterySupervision shall publish a qualified discharge current limit
-                exactly equal to min(ITD, IVD).
+                With required discharge evidence qualified, discharge path enabled and no retained fault
+                effect under REQ-SYS-BATSUP-019, BatterySupervision shall publish a qualified discharge
+                current limit exactly equal to min(ITD, IVD).
             */
         }
     }

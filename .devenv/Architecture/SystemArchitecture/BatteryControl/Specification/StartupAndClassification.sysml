@@ -59,7 +59,8 @@ package X2CitySpecification_BatteryControl_StartupAndClassification {
         require constraint {
             doc /*
                 BatteryControl shall publish independently qualified effective current limits for
-                regenerative charge and discharge based on their applicable battery operating assessments.
+                regenerative charge and discharge based on their applicable battery operating assessments and
+                the retained fault effect under REQ-SYS-BATSUP-019.
             */
         }
         require X2CitySpecification_BatterySupervision_FaultHandling::cyclicRequiredEvidenceFault;

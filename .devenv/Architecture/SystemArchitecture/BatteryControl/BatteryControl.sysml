@@ -85,7 +85,7 @@ package X2CityContract_BatteryControl {
             lowDischargeVoltageWarning are independent, simultaneous conditions. Each has meaningful
             known/unknown state; unknown is not absence. Battery fault includes BMS faults (including BMS
             thermal faults), recognized startup mismatch and recognized required battery-information
-            failure. Recognition order is comparable with other RidingControl fault evidence for its
+            failure under REQ-SYS-BATSUP-017, REQ-SYS-BATSUP-022 and REQ-SYS-BATSUP-023. Recognition order is comparable with other RidingControl fault evidence for its
             first-recognized rule. Diagnostic evidence remains available independently of operating-limit
             qualification. This item carries reporting information only; detailed representation is deferred
             to software realization.

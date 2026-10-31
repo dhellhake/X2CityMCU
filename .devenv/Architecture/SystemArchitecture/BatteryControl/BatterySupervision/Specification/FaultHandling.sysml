@@ -36,10 +36,10 @@ package X2CitySpecification_BatterySupervision_FaultHandling {
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                Upon recognition of a restart-required battery-side fault, BatterySupervision shall retain
-                both operating branches unqualified with effective current limits zero until the next normal
-                or unexpected controller restart, regardless of source or path recovery, live condition
-                clearing or requalification.
+                Upon recognition of any fault under REQ-SYS-BATSUP-017, REQ-SYS-BATSUP-022 or
+                REQ-SYS-BATSUP-023, BatterySupervision shall retain both operating branches unqualified
+                with effective current limits zero until the next normal or unexpected controller restart,
+                regardless of source or path recovery, live condition clearing or requalification.
             */
         }
     }
