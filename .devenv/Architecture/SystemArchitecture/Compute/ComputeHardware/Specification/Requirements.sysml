@@ -84,7 +84,7 @@ package X2CitySpecification_ComputeHardware_Requirements {
             [REQ-SYS-HSI-002](../../../Specification/SystemHardwareSoftwareInterface.sysml);
             `ComputeSleepRequest`, `HW-I-001`.
             Planned verification / remaining gate: `T-HW`, `T-FI`, `T-SYS`: verify true, false, absent,
-            invalid, expired, context-mismatched, superseded and cancelled handoffs against actual sleep
+            invalid, expired, invalidated, superseded and cancelled handoffs against actual sleep
             entry; verify rejection/clearing of stale pending handoff and conditioned wake acceptance. Mode,
             wake input, entry mechanism, electrical limits, lifetime value and timing remain derivation and
             qualification gates.
@@ -94,8 +94,8 @@ package X2CitySpecification_ComputeHardware_Requirements {
         require constraint {
             doc /*
                 `LE-COMPUTE-HW` shall initiate its selected sleep behavior only for a current qualified
-                Platform handoff preserving the latest Session `ComputeSleepRequest` qualification, source
-                context and unexpired `expiry`. A false, absent, invalid, expired, context-mismatched,
+                Platform handoff preserving the latest Session `ComputeSleepRequest` qualification and
+                unexpired `expiry`. A false, absent, invalid, expired, invalidated,
                 superseded or cancelled handoff shall not initiate sleep. The conditioned controller wake
                 input shall remain available in the selected sleep state.
             */

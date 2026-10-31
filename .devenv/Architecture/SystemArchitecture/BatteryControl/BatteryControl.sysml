@@ -120,8 +120,6 @@ package X2CityContract_BatteryControl {
                 Finite, nonnegative effective discharge-current ceiling in A.
             */
         }
-        attribute dischargeRestrictionActive:Boolean;
-        attribute dischargeRestrictionReason:Integer;
         attribute regenerativeChargeBranchQualified:Boolean {
             doc /*
                 True only while applicable shared and charge-required current
@@ -136,8 +134,6 @@ package X2CityContract_BatteryControl {
                 Finite, nonnegative effective regenerative-charge-current ceiling in A.
             */
         }
-        attribute regenerativeChargeRestrictionActive:Boolean;
-        attribute regenerativeChargeRestrictionReason:Integer;
     }
 
     item def BatteryStateOfCharge:>QualifiedInformationRecord {

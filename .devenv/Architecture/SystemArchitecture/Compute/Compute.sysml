@@ -6,7 +6,7 @@ package X2CityContract_Compute {
         attribute requiredRuntimeReady:Boolean;
     }
     item def ComputeSleepRequest:>QualifiedInformationRecord {
-        doc /* RidingControl is the sole sleep-eligibility owner and originates this qualified current request and its lifetime. It publishes enterSleep=true only while qualified explicit HMI Off and current qualified TractionConditionEvidence.computeSleepPermitted evidence both support eligibility. A false request revokes/cancels the grant. Consumers require valid, present, current-context, unexpired qualification; forwarding or copying preserves expiry and source context and cannot renew permission. */
+        doc /* RidingControl is the sole sleep-eligibility owner and originates this qualified current request and its lifetime. It publishes enterSleep=true only while qualified explicit HMI Off and current qualified TractionConditionEvidence.computeSleepPermitted evidence both support eligibility. A false request revokes/cancels the grant. Consumers require valid, present, current, unexpired qualification; forwarding or copying preserves expiry and cannot renew permission. */
         attribute enterSleep:Boolean;
         attribute expiry:Expiry;
     }
@@ -14,7 +14,7 @@ package X2CityContract_Compute {
     port def ComputeRuntimeInitializationOutputPort { doc /* Publishes Platform runtime initialization availability to RidingControl. */ out item initialization:ComputeRuntimeInitialization; }
     port def ComputeRuntimeInitializationInputPort { doc /* Receives Platform runtime initialization availability for session qualification. */ in item initialization:ComputeRuntimeInitialization; }
     port def ComputeSleepRequestOutputPort { doc /* Carries RidingControl's qualified sleep request or explicit cancellation through Platform to ComputeHardware. */ out item request:ComputeSleepRequest; }
-    port def ComputeSleepRequestInputPort { doc /* Receives the current qualified sleep request. False, absent, invalid, expired, context-mismatched, superseded or cancelled requests clear any older pending true request; it cannot be replayed or renewed downstream. */ in item request:ComputeSleepRequest; }
+    port def ComputeSleepRequestInputPort { doc /* Receives the current qualified sleep request. False, absent, invalid, expired, invalidated, superseded or cancelled requests clear any older pending true request; it cannot be replayed or renewed downstream. */ in item request:ComputeSleepRequest; }
 
     interface def IfA006ComputeRuntimeInitialization { end platform:ComputeRuntimeInitializationOutputPort; end session:ComputeRuntimeInitializationInputPort; flow platform.initialization to session.initialization; }
     interface def IfA006ComputeSleepRequest { end session:ComputeSleepRequestOutputPort; end compute:ComputeSleepRequestInputPort; flow session.request to compute.request; }

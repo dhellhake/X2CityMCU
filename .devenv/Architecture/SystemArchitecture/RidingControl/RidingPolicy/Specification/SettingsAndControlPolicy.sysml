@@ -356,7 +356,7 @@ package X2CitySpecification_RidingPolicy_SettingsAndControlPolicy {
                 RidingPolicy is the sole sleep-eligibility owner. It shall grant sleep only while the
                 current qualified `VehicleOperationRequest` explicitly requests Off and current qualified
                 `TractionConditionEvidence.computeSleepPermitted` is true. It shall publish a
-                `ComputeSleepRequest` carrying the qualification, source context, and an `expiry: Expiry`
+                `ComputeSleepRequest` carrying the qualification and an `expiry: Expiry`
                 lifetime; it shall revoke the grant and publish `enterSleep=false` when either current
                 condition ceases to qualify. An absent, invalid, stale, expired, mismatched, or superseded
                 grant shall not authorize sleep execution.

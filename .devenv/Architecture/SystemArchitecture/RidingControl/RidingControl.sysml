@@ -36,14 +36,13 @@ package X2CityContract_RidingControl {
     }
     item def TractionCurrentBudget {
         doc /* Coordinator-issued traction inverter DC-current magnitude budgets in amperes, based on independently qualified pack capability and the validated fixed auxiliary reserve; the reserved auxiliary draw is excluded from the traction discharge budget. Discharge is battery-to-load; charge is load-to-battery, independent of torque sign. Branches are independently qualified and finite nonnegative; unqualified branches carry conservative zero, while qualified zero is known zero capability. Regenerative allocation never credits auxiliary draw. */
-        attribute sourceContext:SourceContext;
         attribute dischargeBudgetQualified:Boolean;
         attribute maximumDischargeCurrentAmperes:Real;
         attribute regenerativeChargeBudgetQualified:Boolean;
         attribute maximumRegenerativeChargeCurrentAmperes:Real;
         attribute expiry:Expiry;
     }
-    port def TractionCurrentBudgetOutputPort { doc /* Publishes the coordinator’s independently qualified discharge and regenerative-charge traction budgets with source context and expiry. */ out item payload:TractionCurrentBudget; }
+    port def TractionCurrentBudgetOutputPort { doc /* Publishes the coordinator’s independently qualified discharge and regenerative-charge traction budgets with expiry. */ out item payload:TractionCurrentBudget; }
     port def TractionCurrentBudgetInputPort { doc /* Receives the coordinator’s independently qualified traction budgets for demand arbitration and command publication. */ in item payload:TractionCurrentBudget; }
     interface def IfRidingTractionCurrentBudget { end producer:TractionCurrentBudgetOutputPort; end consumer:TractionCurrentBudgetInputPort; flow producer.payload to consumer.payload; }
     port def RidingAuthorityOutputPort {

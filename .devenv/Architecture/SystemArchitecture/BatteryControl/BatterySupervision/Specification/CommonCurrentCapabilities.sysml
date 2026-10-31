@@ -10,15 +10,15 @@ package X2CitySpecification_BatterySupervision_CommonCurrentCapabilities {
             REQ-SYS-SOC-005, REQ-SYS-REG-002 and REQ-SYS-REG-012 (../BatteryControl.sysml).
             Source: [REQ-SYS-BMS-001](../../../Specification/BatteryControl.sysml).
             Sources: Battery Integration qualification and response budget; event/recovery matrix.
-            Verify: A, T-SW/T-SYS/T-FI independent branch outputs and restriction reasons. Evidence / open:
+            Verify: A, T-SW/T-SYS/T-FI independent branch qualifications and effective current limits. Evidence / open:
             IF-A-003/009; OI-041/045/048/049/061; physical protection remains separate.
         */
         subject supervision:BatterySupervision =
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                BatterySupervision shall publish the independent charge and discharge branch qualifications,
-                effective current limits and restriction reasons on BatteryOperatingLimits.
+                BatterySupervision shall publish the independent charge and discharge branch qualifications
+                and effective current limits on BatteryOperatingLimits.
             */
         }
     }

@@ -52,10 +52,10 @@ package X2CitySpecification_Platform_Requirements {
             [REQ-SYS-CTL-006](../../../RidingControl/RidingPolicy/Specification/SettingsAndControlPolicy.sysml),
             [REQ-SYS-PWR-003](../../../Specification/PowerStartupAndFaults.sysml); `ComputeSleepRequest`.
             Planned verification / remaining gate: `T-SW`, `T-FI`, `T-SYS`: validate qualified latest
-            grants; attempt entry for absent, invalid, expired, context-mismatched, false, cancelled and
-            superseded requests; verify handoff preserves Session qualification, source context and expiry
+            grants; attempt entry for absent, invalid, expired, invalidated, false, cancelled and
+            superseded requests; verify handoff preserves Session qualification and expiry
             without renewal, and no invalidated grant can initiate sleep. Revoke/expiry during a pending
-            handoff must be tested against actual entry. Numeric lifetime and finite race/order/transport
+            handoff and controller restart must be tested against actual entry. Numeric lifetime and finite race/order/transport
             behavior remain downstream derivation and qualification gates. Physical inhibition,
             residual/generated energy and component acceptance remain under `REQ-SYS-ENE-002/003`.
         */
@@ -64,11 +64,11 @@ package X2CitySpecification_Platform_Requirements {
         require constraint {
             doc /*
                 At actual sleep entry, Platform shall validate that the Session `ComputeSleepRequest` with
-                `enterSleep=true` is the latest current qualified grant, its source context is valid for the
-                current Session context, and its `expiry` has not elapsed. The true handoff shall preserve
-                the grant's qualification, source context and `expiry` without renewal. An absent, invalid,
-                expired, context-mismatched, false, cancelled or superseded request shall not initiate
-                sleep; Platform shall clear any pending true handoff and keep the controller awake.
+                `enterSleep=true` is the latest current qualified grant and its `expiry` has not elapsed.
+                The true handoff shall preserve the grant's qualification and `expiry` without renewal.
+                An absent, invalid, expired, invalidated, false, cancelled or superseded request shall not
+                initiate sleep; Platform shall clear any pending true handoff and keep the controller awake.
+                A controller restart shall invalidate any pending grant; an invalidated grant shall not be replayed.
             */
         }
     }

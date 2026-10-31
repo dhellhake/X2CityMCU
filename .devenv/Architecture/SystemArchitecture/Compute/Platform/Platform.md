@@ -3,7 +3,7 @@
 
 **Type:** Abstract Software Requirement. **Target:** `LE-PLATFORM`. **Status:** Draft.
 
-These obligations allocate compute runtime initialization and validation/execution of RidingControl's sleep handoff to Platform. RidingControl alone determines sleep eligibility from current qualified Off and traction sleep-permission evidence. Platform does not consume or recheck those source records; it validates the current request's qualification, source context, lifetime and cancellation before execution. RidingControl also owns operation lifecycle, Ready, fault lifetime and riding authority.
+These obligations allocate compute runtime initialization and validation/execution of RidingControl's sleep handoff to Platform. RidingControl alone determines sleep eligibility from current qualified Off and traction sleep-permission evidence. Platform does not consume or recheck those source records; it validates the current request's qualification, lifetime and cancellation before execution. RidingControl also owns operation lifecycle, Ready, fault lifetime and riding authority.
 
 
 This file contains only the new lifecycle-adjacent Platform allocation. Unrelated Platform acquisition and static binding records remain in [System Interface Allocations](Platform.md), including `REQ-SYS-INP-002` and existing `REQ-SYS-PLT-001/002`.

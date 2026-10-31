@@ -39,8 +39,7 @@ package X2CitySystemArchitecture {
     private import X2CityComponent_Platform::*;
 
     alias ValidityStatus for X2CitySharedContracts::ValidityStatus;
-    alias SourceContext for X2CitySharedContracts::SourceContext;
-    alias Expiry for X2CitySharedContracts::Expiry;
+        alias Expiry for X2CitySharedContracts::Expiry;
     alias QualifiedInformationRecord for X2CitySharedContracts::QualifiedInformationRecord;
 
     alias BrakeElectricalSignalInputPort for X2CityContract_BrakeSignalMeasurement::BrakeElectricalSignalInputPort;

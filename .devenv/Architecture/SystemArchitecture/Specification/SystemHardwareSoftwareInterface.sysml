@@ -65,7 +65,7 @@ package X2CitySpecification_X2CityMCU_SystemHardwareSoftwareInterface {
             [LE-COMPUTE-HW](../X2CityMCU.md#le-compute-hw) provides the direct wake input;
             [LE-PLATFORM](../X2CityMCU.md#le-platform) initializes runtime clocks/peripherals/timebase after
             wake and validates and executes the current qualified Session sleep grant by checking
-            qualification, source context, lifetime and cancellation. Platform does not consume or recheck
+            qualification, lifetime and cancellation. Platform does not consume or recheck
             HMI or traction eligibility evidence. RidingControl alone owns sleep eligibility and operation
             lifecycle, Ready and authority decisions under
             [REQ-SYS-CTL-005](../RidingControl/RidingPolicy/Specification/SettingsAndControlPolicy.sysml)–007.
