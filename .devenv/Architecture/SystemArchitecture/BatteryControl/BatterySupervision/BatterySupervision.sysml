@@ -58,8 +58,7 @@ package X2CityComponent_BatterySupervision {
         }
         port batteryOperatingLimitsOut:BatteryOperatingLimitsOutputPort {
             doc /*
-                Publishes independent charge/discharge assessments for RidingControl budgeting and
-                EnergyPath enforcement of total battery bounds.
+                Publishes independent charge/discharge assessments for RidingControl budgeting.
             */
         }
         port stateOfChargeOut:BatteryStateOfChargeOutputPort {

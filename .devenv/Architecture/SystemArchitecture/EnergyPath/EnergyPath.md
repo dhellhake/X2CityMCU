@@ -1,16 +1,10 @@
 # EnergyPath
-## EnergyPath hardware allocation
+## Physical power distribution
 
-**Type:** Abstract Hardware Requirement. **Target:** `LE-ENERGY-PATH`. **Status:** Draft. **Derived from:** [REQ-SYS-ENE-001](../Specification/EnergyAndProtection.sysml), [REQ-SYS-SOC-003](../BatteryControl/Specification/OperatingPolicy.sysml). This logical allocation selects no circuit or BMS command.
-
-
-The requirement actuates an externally supplied bound; EnergyPath makes no SOC decision. Unqualified capability does not authorize a numerical limit, and startup/retention behavior remains a physical derivation and verification gate. Unknown capability is not a known voltage cutoff; derive fallback or retention consistent with the independent auxiliary fault-continuity obligations and any known qualified bound. This allocation is not evidence of implementation or validation.
+`LE-ENERGY-PATH` distributes and couples physical electrical power between the battery and vehicle loads. It has no numerical current-control input or assigned current-regulation function. Physical distribution, protection and energy-handling acceptance remain subject to the governing [energy and protection requirements](../Specification/EnergyAndProtection.sysml). This allocation is not evidence of implementation or validation.
 
 <a id="context-energy-and-protection-specification"></a>
 <a id="context-energy-safety-functions-specification"></a>
-## Specification
-
-- [Requirements](Specification/Requirements.sysml)
 
 <a id="context-energy-and-protection-energy-and-protection"></a>
 ## Energy and protection
@@ -21,9 +15,9 @@ Draft successor dated **2026-10-06**; current scope is the E/E retrofit and its 
 
 Apply [battery integration](../BatteryControl/BatteryControl.md) to the fixed 14S5P 35E bank and selected BMS. [BAT-001](../BatteryControl/BatteryAssembly/BatteryAssembly.md#fixed-inputs-and-provenance) derives voltage/current and BMS-only storage references; qualify actual configured protection, UART return paths, trip/recovery and generated-energy effects. The BMS is not a selected current regulator or proof of complete independent protection.
 
-RidingControl's [CurrentConsumptionCoordination](../RidingControl/CurrentConsumptionCoordination/CurrentConsumptionCoordination.sysml) owns the single shared traction-current budget: it subtracts a validated fixed worst-case auxiliary reserve from qualified discharge capability and allocates regenerative charge no greater than charge capability. BatterySupervision pack-current qualification feeds only central excess-budget supervision; its absence alone does not invalidate other qualified battery outputs or reserve-based budgets. MotorControl applies allocations using its own qualified average inverter DC-current estimate, not pack-current feedback. If auxiliary demand alone exceeds battery discharge capability, zero traction cannot resolve it; EnergyPath must enforce the qualified discharge bound across all supplied loads, including auxiliaries; zero traction alone is insufficient.
+RidingControl's [CurrentConsumptionCoordination](../RidingControl/CurrentConsumptionCoordination/CurrentConsumptionCoordination.sysml) owns the single shared traction-current budget: it subtracts a validated fixed worst-case auxiliary reserve from qualified discharge capability and allocates regenerative charge no greater than charge capability. BatterySupervision pack-current qualification feeds only central excess-budget supervision; its absence alone does not invalidate other qualified battery outputs or reserve-based budgets. MotorControl applies allocations using its own qualified average inverter DC-current estimate, not pack-current feedback. Qualified lighting availability remains a budget-derived operating constraint. If auxiliary demand alone exceeds discharge capability, zero traction cannot resolve it. Remaining unavoidable controller, display and residual consumption is protected against over-discharge by the supplied BMS undervoltage cutoff, subject to accepted configuration and physical verification.
 
-The governing requirements retain the PD all-load, fault, auxiliary and electrical energy-handling boundaries; planned acceptance does not establish qualified limits, realized protection or passed tests. At the qualified lowest-group-voltage endpoint, normal discharge capability is zero, so the total battery discharge-current ceiling is zero; this is separate from physical protection and residual/parasitic consumption. The currently assigned endpoint is 3.10 V per group, subject to product validation, with an approximate expected relationship to around 10% actual SOC. Zero commanded torque does not imply zero stored or electrically generated energy.
+The governing requirements retain the PD all-load, fault, auxiliary and electrical energy-handling boundaries; planned acceptance does not establish qualified limits, realized protection or passed tests. At the qualified lowest-group-voltage endpoint, normal discharge capability is zero. The currently assigned normal operating endpoint is 3.10 V per group, subject to product validation, with an approximate expected relationship to around 10% actual SOC. The BMS protective undervoltage threshold remains to be derived and accepted independently; neither endpoint implies immediate zero residual or parasitic current. Zero commanded torque does not imply zero stored or electrically generated energy.
 
 <a id="context-energy-and-protection-energy-and-protection-requirements"></a>
 
@@ -31,7 +25,7 @@ The governing requirements retain the PD all-load, fault, auxiliary and electric
 <a id="context-energy-and-protection-energy-state-configuration-and-protection-acceptance"></a>
 ### Energy-state configuration and protection acceptance
 
-This table organizes acceptance of the existing energy obligations; it creates no additional requirement, protection topology or universal fault-detection claim. Measurements establish the observed response of the selected assembly under derived cases. They do not make an unobserved condition detectable or establish that zero commanded torque eliminates stored, passive or wheel-generated energy. The qualified lowest-group-voltage discharge-current cutoff is governed by [Battery SOC](../BatteryControl/BatteryControl.sysml) and the existing battery envelope policy `REQ-SYS-BMSPOL-001`, with EnergyPath actuation allocated by [REQ-AHW-ENEPATH-001](Specification/Requirements.sysml); physical protection remains governed by `REQ-SYS-ENE-001`–`003`.
+This table organizes acceptance of the existing energy obligations; it creates no additional requirement, protection topology or universal fault-detection claim. Measurements establish the observed response of the selected assembly under derived cases. They do not make an unobserved condition detectable or establish that zero commanded torque eliminates stored, passive or wheel-generated energy. The qualified lowest-group-voltage discharge-current cutoff is governed by [Battery SOC](../BatteryControl/BatteryControl.sysml) and the existing battery envelope policy `REQ-SYS-BMSPOL-001`, and RidingControl's current coordination. BMS over-discharge protection is subject to accepted settings and independent physical verification; physical protection remains governed by `REQ-SYS-ENE-001`–`003`.
 
 | Configuration / acceptance case | Applicable obligations | Necessary observations and acceptance focus | Implementing responsibility still to resolve |
 | --- | --- | --- | --- |

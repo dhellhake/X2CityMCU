@@ -33,8 +33,9 @@ package X2CityComponent_Bms {
     part def Bms { // LE-BMS
         doc /*
             Supplied JBD BMS assembly, including opaque vendor firmware. It monitors the cell bank, balances
-            fourteen groups, and performs its own protective switching; project software only reads selected
-            information and cannot replace or override that protection.
+            fourteen groups, and performs its own protective switching. Its over-discharge protection disconnects
+            the discharge path according to the accepted BMS configuration independently of the host; project
+            software only reads selected information and cannot replace or override that protection.
         */
         port cellPower:CellBankPowerPort {
             doc /*

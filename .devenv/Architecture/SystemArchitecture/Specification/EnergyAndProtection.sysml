@@ -20,9 +20,10 @@ package X2CitySpecification_X2CityMCU_EnergyAndProtection {
             [PD §8.2](../../../../README.md#82-ambient-parking-and-weather-exposure)
             Open dependencies / qualifications: `OI-045`, `OI-061`, `OI-063`, `WS-OI-017`, `WS-OI-018`:
             derive battery limits, auxiliary/residual load budget, self-discharge, uncertainty and
-            DEC-STO-002 normal-full entry tolerance. The cutoff applies to total operating discharge;
-            physical enforcement, startup, residual and storage consumption remain to be derived and
-            verified.
+            DEC-STO-002 normal-full entry tolerance. Normal operating current budgets are distinct from the
+            separately derived BMS protective undervoltage cutoff. Controller, display and residual
+            consumption at zero normal capability remain within qualified protection and storage budgets;
+            the BMS is responsible for over-discharge cutoff.
         */
         subject owner:X2CityMCU =
             X2CitySystemArchitecture::x2CityVehicle.epcs;

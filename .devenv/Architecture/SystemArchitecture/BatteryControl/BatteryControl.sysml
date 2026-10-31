@@ -214,7 +214,7 @@ package X2CityContract_BatteryControl {
     port def BatteryOperatingLimitsOutputPort {
         doc /*
             Publishes independently qualified total discharge and regenerative-charge current bounds to
-            RidingControl and EnergyPath.
+            RidingControl.
         */
         out item operatingLimits:BatteryOperatingLimits;
     }
@@ -222,7 +222,7 @@ package X2CityContract_BatteryControl {
     port def BatteryOperatingLimitsInputPort {
         doc /*
             Receives independently qualified total discharge and regenerative-charge current bounds at
-            RidingControl or EnergyPath.
+            RidingControl.
         */
         in item operatingLimits:BatteryOperatingLimits;
     }
@@ -335,8 +335,8 @@ package X2CityComponent_BatteryControl {
         }
         port batteryOperatingLimitsOut:BatteryOperatingLimitsOutputPort {
             doc /*
-                External total battery operating limits for RidingControl budgeting and EnergyPath
-                enforcement across both current-sign branches.
+                External total battery operating limits for RidingControl budgeting across both current-sign
+                branches.
             */
         }
         port stateOfChargeOut:BatteryStateOfChargeOutputPort {

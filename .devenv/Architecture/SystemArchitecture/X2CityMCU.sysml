@@ -400,8 +400,6 @@ package X2CityComponent_X2CityMCU {
         part energyPath:EnergyPath { doc /* General vehicle electrical-power distribution sibling of BatteryControl. */ }
         part lightControl:LightControl;
         part compute:Compute;
-        interface batteryLimitsToEnergyPath : IfA003BatteryOperatingLimits
-            connect batteryControl.batteryOperatingLimitsOut to energyPath.batteryOperatingLimitsIn;
         interface batteryPowerToEnergyPath : IfA010BatteryPower
             connect batteryControl.batteryPower to energyPath.batteryPower;
         interface vehicleElectricalPowerToLightControl : IfA010VehicleElectricalPower
