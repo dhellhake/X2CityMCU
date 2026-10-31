@@ -45,6 +45,24 @@ Qualification means suitable for the stated use and distinguishes a known qualif
 
 Existing contracts require staged alignment in future revisions; this introduction does not implement that alignment.
 
+<a id="ag-002-qualified-operational-values"></a>
+### AG-002 — Qualified operational values
+
+**Owner guideline.** Applies to new or revised operational data interfaces at System, realization and Detailed Design, and to later reviews. Existing models await migration; this guideline does not itself change requirements.
+
+Review operational quantities that require qualification against these rules:
+
+- Represent each independently qualified quantity as literal lowerCamelCase children `value` and `qualification`. Name the enclosing quantity for its meaning and unit, such as `signedPackCurrentAmperes`, `actualStateOfChargePercent` or `dischargeCurrentLimitAmperes`. Structured values may share one qualification only when one scope applies to all their contents; independently qualified quantities need separate pairs.
+- Use common states `Qualified` and `Unqualified`, starting `Unqualified`. Qualify only when that quantity’s required checks hold; withdrawal, timeout and recovery follow applicable requirements. This guideline adds no fault reaction or timing.
+- Update each value and qualification together as one coherent pair; do not prescribe an implementation or synchronization mechanism.
+- Qualify quantities independently, except for dependencies explicitly specified by requirements. Do not add a port-wide qualification flag.
+- A qualified `0 A` means known zero capability. Unqualified data is not usable as established information. Current-limit requirements retain their conservative zero behavior.
+- Keep fault and status conditions reporting-only on status interfaces, as required by AG-001.
+- Expose named pairs directly on ports and group related quantities. During migration, remove redundant single-payload wrappers; this does not prescribe port merging or allocation changes.
+- Reuse the name `qualification` (not `validity` or branch-specific synonyms) and reusable semantic pair types, such as `QualifiedCurrent` (value in amperes) and `QualifiedPercentage` (value in percent), with common `Qualification`.
+
+For example, consumers read `signedPackCurrentAmperes.value` with its `signedPackCurrentAmperes.qualification`, and likewise `dischargeCurrentLimitAmperes.value` with its `dischargeCurrentLimitAmperes.qualification`.
+
 ## Logical composition
 
 Edges below mean **composed of**, not communication or power flow. The table gives every immediate parent, including children omitted from the overview.
