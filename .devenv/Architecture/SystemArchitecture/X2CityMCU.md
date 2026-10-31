@@ -48,7 +48,7 @@ Existing contracts require staged alignment in future revisions; this introducti
 <a id="ag-002-qualified-operational-values"></a>
 ### AG-002 — Qualified operational values
 
-**Owner guideline.** Applies to new or revised operational data interfaces at System, realization and Detailed Design, and to later reviews. Existing models await migration; this guideline does not itself change requirements.
+**Owner guideline.** Applies to new or revised operational data interfaces at System, realization and Detailed Design, and to later reviews. BatteryControl current, SOC and operating-limit outputs are migrated in this revision; other existing interfaces await migration. This guideline does not itself change requirements.
 
 Review operational quantities that require qualification against these rules:
 

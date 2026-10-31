@@ -55,8 +55,8 @@ package X2CityComponent_DriverInteraction {
         flow settingsFromHmi from hmiControl.ridingSettingsOut.payload to ridingSettingsOut.payload;
         flow lightRequestFromHmi from hmiControl.runningLightStateOut.normalLightRequest to runningLightStateOut.normalLightRequest;
         flow selectedFaultToHmi from selectedFaultIn.selectedFaultIndication to hmiControl.selectedFaultIn.selectedFaultIndication;
-        flow stateOfChargeToHmi from stateOfChargeIn.stateOfCharge to hmiControl.stateOfChargeIn.stateOfCharge;
-        flow batteryCurrentToHmi from batteryCurrentIn.batteryCurrent to hmiControl.batteryCurrentIn.batteryCurrent;
+        flow stateOfChargeToHmi from stateOfChargeIn.actualStateOfChargePercent to hmiControl.stateOfChargeIn.actualStateOfChargePercent;
+        flow batteryCurrentToHmi from batteryCurrentIn.signedPackCurrentAmperes to hmiControl.batteryCurrentIn.signedPackCurrentAmperes;
         flow vehicleMotionToHmi from vehicleMotionIn.payload to hmiControl.vehicleMotionIn.payload;
         flow operationRequestFromHmi from hmiControl.vehicleOperationRequestOut.request to vehicleOperationRequestOut.request;
         flow powerToHmi from vehicleElectricalPowerIn.vehicleElectricalPower to hmiControl.vehicleElectricalPowerIn.vehicleElectricalPower;

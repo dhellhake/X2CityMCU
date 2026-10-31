@@ -92,68 +92,6 @@ package X2CityContract_BatteryControl {
         */
     }
 
-    item def BatteryOperatingLimits {
-        doc /*
-            Independent discharge and regenerative-charge operating branches under BMSPOL-001. Shared
-            assessment is internal to BatterySupervision: each branchQualified field includes its own
-            applicable shared required checks together with operation-specific checks. Shared assessment is
-            not published as a separate validity flag. Effective limits are finite, nonnegative ordinary
-            operating ceilings calculated from the selected temperature and voltage curves, subject to path
-            status, qualification and retained faults. Physical current protection is configured in the
-            supplied BMS and is distinct from these operating ceilings. A qualified zero limit means known
-            zero capability; it is not missing information or a fault. Qualification remains authoritative:
-            when required current-envelope information is unqualified, the affected effective current limit
-            is zero and dependent operation is unavailable. A numeric zero alone never qualifies the limit.
-            Battery current sign is not a wheel-torque sign; BatterySupervision assesses each electrical
-            current branch independently.
-        */
-        attribute dischargeBranchQualified:Boolean {
-            doc /*
-                True only while applicable shared and discharge-required current
-                evidence/configuration/protection/path assessment supports this branch. It describes
-                assessment completeness, not available magnitude; a qualified zero effective current limit
-                means known zero discharge capability.
-            */
-        }
-        attribute dischargeCurrentLimitAmperes:Real {
-            doc /*
-                Finite, nonnegative effective discharge-current ceiling in A.
-            */
-        }
-        attribute regenerativeChargeBranchQualified:Boolean {
-            doc /*
-                True only while applicable shared and charge-required current
-                evidence/configuration/protection/path assessment supports this branch. Missing charge-only
-                evidence does not invalidate an otherwise current discharge branch. It describes assessment
-                completeness, not available magnitude; a qualified zero effective current limit means known
-                zero charge acceptance.
-            */
-        }
-        attribute regenerativeChargeCurrentLimitAmperes:Real {
-            doc /*
-                Finite, nonnegative effective regenerative-charge-current ceiling in A.
-            */
-        }
-    }
-
-    item def BatteryStateOfCharge:>QualifiedInformationRecord {
-        doc /*
-            BatterySupervision's qualified actual SOC for display and range reporting. It is distinct from
-            the supplied BMS candidate SOC.
-        */
-        attribute actualStateOfChargePercent:Real;
-    }
-
-    item def BatteryCurrent:>QualifiedInformationRecord {
-        doc /*
-            BatterySupervision's independently qualified signed pack current in amperes, consumed by
-            RidingControl.CurrentConsumptionCoordination for shared-budget supervision and by HMIControl for
-            HMI-020. Positive means charging and negative means discharging; this is not a torque value.
-            Unavailability is represented by this value's inherited qualification only.
-        */
-        attribute signedPackCurrentAmperes:Real;
-    }
-
     port def BatteryPowerPort {
         doc /*
             Physical bidirectional battery-power connection between BatteryControl and EnergyPath.
@@ -193,7 +131,7 @@ package X2CityContract_BatteryControl {
     port def BatteryStatusOutputPort {
         doc /*
             Publishes independent battery reporting conditions including lowDischargeVoltageWarning;
-            operating qualification and effective limits travel on BatteryOperatingLimits.
+            operating qualification and effective limits travel as independent current pairs.
         */
         out item status:BatteryStatus;
     }
@@ -209,9 +147,28 @@ package X2CityContract_BatteryControl {
     port def BatteryOperatingLimitsOutputPort {
         doc /*
             Publishes independently qualified total discharge and regenerative-charge current bounds to
-            RidingControl.
+            RidingControl under BMSPOL-001. Each assessment includes applicable shared and branch-specific
+            checks. Effective limits are ordinary operating ceilings calculated from selected temperature
+            and voltage curves, subject to path status, qualification and retained faults. Physical current
+            protection remains configured in the supplied BMS. Unqualified limits are zero and dependent
+            operation is unavailable; zero alone does not qualify a limit. Battery current sign is not a
+            wheel-torque sign.
         */
-        out item operatingLimits:BatteryOperatingLimits;
+        out item dischargeCurrentLimitAmperes:QualifiedCurrent {
+            doc /*
+                Finite nonnegative effective discharge ceiling. Qualification includes applicable shared
+                and discharge-specific evidence, configuration, protection and path checks. When
+                unqualified, value is zero. Qualified zero means known zero discharge capability.
+            */
+        }
+        out item regenerativeChargeCurrentLimitAmperes:QualifiedCurrent {
+            doc /*
+                Finite nonnegative effective regenerative charge ceiling. Qualification includes
+                applicable shared and charge-specific evidence, configuration, protection and path checks;
+                missing charge-only evidence does not invalidate discharge. When unqualified, value is zero.
+                Qualified zero means known zero charge acceptance.
+            */
+        }
     }
 
     port def BatteryOperatingLimitsInputPort {
@@ -219,29 +176,32 @@ package X2CityContract_BatteryControl {
             Receives independently qualified total discharge and regenerative-charge current bounds at
             RidingControl.
         */
-        in item operatingLimits:BatteryOperatingLimits;
+        in item dischargeCurrentLimitAmperes:QualifiedCurrent;
+        in item regenerativeChargeCurrentLimitAmperes:QualifiedCurrent;
     }
 
     port def BatteryStateOfChargeOutputPort {
         doc /*
-            Publishes qualified actual SOC to HMIControl.
+            Publishes independently qualified actual SOC to HMIControl, distinct from the supplied BMS
+            candidate. Unavailable measurements are not fabricated.
         */
-        out item stateOfCharge:BatteryStateOfCharge;
+        out item actualStateOfChargePercent:QualifiedPercentage;
     }
 
     port def BatteryStateOfChargeInputPort {
         doc /*
             Receives qualified actual SOC at HMIControl.
         */
-        in item stateOfCharge:BatteryStateOfCharge;
+        in item actualStateOfChargePercent:QualifiedPercentage;
     }
 
     port def BatteryCurrentOutputPort {
         doc /*
             Publishes independently qualified signed pack current to
-            RidingControl.CurrentConsumptionCoordination and HMIControl.
+            RidingControl.CurrentConsumptionCoordination and HMIControl. Positive means charging and
+            negative means discharging. Unavailable measurements are not fabricated.
         */
-        out item batteryCurrent:BatteryCurrent;
+        out item signedPackCurrentAmperes:QualifiedCurrent;
     }
 
     port def BatteryCurrentInputPort {
@@ -249,7 +209,7 @@ package X2CityContract_BatteryControl {
             Receives qualified signed pack current at RidingControl.CurrentConsumptionCoordination or
             HMIControl.
         */
-        in item batteryCurrent:BatteryCurrent;
+        in item signedPackCurrentAmperes:QualifiedCurrent;
     }
 
     interface def IfA003BatteryStatus {
@@ -261,19 +221,20 @@ package X2CityContract_BatteryControl {
     interface def IfA003BatteryOperatingLimits {
         end producer:BatteryOperatingLimitsOutputPort;
         end consumer:BatteryOperatingLimitsInputPort;
-        flow producer.operatingLimits to consumer.operatingLimits;
+        flow producer.dischargeCurrentLimitAmperes to consumer.dischargeCurrentLimitAmperes;
+        flow producer.regenerativeChargeCurrentLimitAmperes to consumer.regenerativeChargeCurrentLimitAmperes;
     }
 
     interface def IfA003BatteryStateOfCharge {
         end producer:BatteryStateOfChargeOutputPort;
         end consumer:BatteryStateOfChargeInputPort;
-        flow producer.stateOfCharge to consumer.stateOfCharge;
+        flow producer.actualStateOfChargePercent to consumer.actualStateOfChargePercent;
     }
 
     interface def IfA003BatteryCurrent {
         end producer:BatteryCurrentOutputPort;
         end consumer:BatteryCurrentInputPort;
-        flow producer.batteryCurrent to consumer.batteryCurrent;
+        flow producer.signedPackCurrentAmperes to consumer.signedPackCurrentAmperes;
     }
 
     interface def IfA009BmsReadRequest {
@@ -354,12 +315,14 @@ package X2CityComponent_BatteryControl {
         interface bmsTelemetryFromAssembly : IfA009BmsTelemetry
         connect batteryAssembly.bms.bmsTelemetryOut to batterySupervision.bmsTelemetryIn;
         flow statusFromSupervision from batterySupervision.batteryStatusOut.status to batteryStatusOut.status;
-        flow limitsFromSupervision from batterySupervision.batteryOperatingLimitsOut.operatingLimits to
-            batteryOperatingLimitsOut.operatingLimits;
-        flow socFromSupervision from batterySupervision.stateOfChargeOut.stateOfCharge to
-            stateOfChargeOut.stateOfCharge;
-        flow currentFromSupervision from batterySupervision.batteryCurrentOut.batteryCurrent to
-            batteryCurrentOut.batteryCurrent;
+        flow dischargeLimitFromSupervision from batterySupervision.batteryOperatingLimitsOut.dischargeCurrentLimitAmperes to
+            batteryOperatingLimitsOut.dischargeCurrentLimitAmperes;
+        flow regenerativeChargeLimitFromSupervision from batterySupervision.batteryOperatingLimitsOut.regenerativeChargeCurrentLimitAmperes to
+            batteryOperatingLimitsOut.regenerativeChargeCurrentLimitAmperes;
+        flow socFromSupervision from batterySupervision.stateOfChargeOut.actualStateOfChargePercent to
+            stateOfChargeOut.actualStateOfChargePercent;
+        flow currentFromSupervision from batterySupervision.batteryCurrentOut.signedPackCurrentAmperes to
+            batteryCurrentOut.signedPackCurrentAmperes;
     }
 
     doc /*

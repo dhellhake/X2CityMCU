@@ -53,7 +53,7 @@ package X2CityComponent_BatterySupervision {
         port batteryStatusOut:BatteryStatusOutputPort {
             doc /*
                 Publishes independent battery reporting conditions including lowDischargeVoltageWarning;
-                operating qualification and effective limits travel on BatteryOperatingLimits.
+                operating qualification and effective limits travel as independent current pairs.
             */
         }
         port batteryOperatingLimitsOut:BatteryOperatingLimitsOutputPort {

@@ -17,8 +17,9 @@ package X2CitySpecification_BatterySupervision_CommonCurrentCapabilities {
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                BatterySupervision shall publish the independent charge and discharge branch qualifications
-                and effective current limits on BatteryOperatingLimits.
+                BatterySupervision shall publish `dischargeCurrentLimitAmperes` and
+                `regenerativeChargeCurrentLimitAmperes` on `batteryOperatingLimitsOut`, each as a
+                coherent pair of its effective current-limit `value` and independent `qualification`.
             */
         }
     }

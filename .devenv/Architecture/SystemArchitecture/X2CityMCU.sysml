@@ -38,6 +38,9 @@ package X2CitySystemArchitecture {
     private import X2CityComponent_ComputeHardware::*;
     private import X2CityComponent_Platform::*;
 
+    alias Qualification for X2CitySharedContracts::Qualification;
+    alias QualifiedCurrent for X2CitySharedContracts::QualifiedCurrent;
+    alias QualifiedPercentage for X2CitySharedContracts::QualifiedPercentage;
     alias ValidityStatus for X2CitySharedContracts::ValidityStatus;
         alias Expiry for X2CitySharedContracts::Expiry;
     alias QualifiedInformationRecord for X2CitySharedContracts::QualifiedInformationRecord;
@@ -115,13 +118,10 @@ package X2CitySystemArchitecture {
     alias BatteryStatus for X2CityContract_BatteryControl::BatteryStatus;
     alias BatteryStatusOutputPort for X2CityContract_BatteryControl::BatteryStatusOutputPort;
     alias BatteryStatusInputPort for X2CityContract_BatteryControl::BatteryStatusInputPort;
-    alias BatteryOperatingLimits for X2CityContract_BatteryControl::BatteryOperatingLimits;
     alias BatteryOperatingLimitsOutputPort for X2CityContract_BatteryControl::BatteryOperatingLimitsOutputPort;
     alias BatteryOperatingLimitsInputPort for X2CityContract_BatteryControl::BatteryOperatingLimitsInputPort;
-    alias BatteryStateOfCharge for X2CityContract_BatteryControl::BatteryStateOfCharge;
     alias BatteryStateOfChargeOutputPort for X2CityContract_BatteryControl::BatteryStateOfChargeOutputPort;
     alias BatteryStateOfChargeInputPort for X2CityContract_BatteryControl::BatteryStateOfChargeInputPort;
-    alias BatteryCurrent for X2CityContract_BatteryControl::BatteryCurrent;
     alias BatteryCurrentOutputPort for X2CityContract_BatteryControl::BatteryCurrentOutputPort;
     alias BatteryCurrentInputPort for X2CityContract_BatteryControl::BatteryCurrentInputPort;
     alias IfA003BatteryStatus for X2CityContract_BatteryControl::IfA003BatteryStatus;

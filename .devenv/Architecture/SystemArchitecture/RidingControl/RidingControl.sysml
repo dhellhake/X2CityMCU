@@ -125,13 +125,15 @@ package X2CityComponent_RidingControl {
         flow hmiRiderSettingsRequestInToPolicy from hmiRiderSettingsRequestIn.payload to ridingPolicy.hmiRiderSettingsRequestIn.payload;
         flow batteryStatusInToPolicy from batteryStatusIn.status to ridingPolicy.batteryStatusIn.status;
         flow actualTractionOutputInToPolicy from actualTractionOutputIn.payload to ridingPolicy.actualTractionOutputIn.payload;
-        flow batteryOperatingLimitsInToPolicy from batteryOperatingLimitsIn.operatingLimits to ridingPolicy.batteryOperatingLimitsIn.operatingLimits;
+        flow batteryOperatingLimitsInToPolicyDischarge from batteryOperatingLimitsIn.dischargeCurrentLimitAmperes to ridingPolicy.batteryOperatingLimitsIn.dischargeCurrentLimitAmperes;
+        flow batteryOperatingLimitsInToPolicyRegenerativeCharge from batteryOperatingLimitsIn.regenerativeChargeCurrentLimitAmperes to ridingPolicy.batteryOperatingLimitsIn.regenerativeChargeCurrentLimitAmperes;
         flow ridingAuthorityOutFromPolicy from ridingPolicy.ridingAuthorityOut.payload to ridingAuthorityOut.payload;
         flow wheelTorqueCommandOutFromPolicy from ridingPolicy.wheelTorqueCommandOut.payload to wheelTorqueCommandOut.payload;
         flow selectedFaultIndicationOutFromPolicy from ridingPolicy.selectedFaultIndicationOut.selectedFaultIndication to selectedFaultIndicationOut.selectedFaultIndication;
         flow sleepRequestOutFromPolicy from ridingPolicy.sleepRequestOut.request to sleepRequestOut.request;
-        flow operatingLimitsToCoordinator from batteryOperatingLimitsIn.operatingLimits to currentConsumptionCoordination.batteryOperatingLimitsIn.operatingLimits;
+        flow operatingLimitsToCoordinatorDischarge from batteryOperatingLimitsIn.dischargeCurrentLimitAmperes to currentConsumptionCoordination.batteryOperatingLimitsIn.dischargeCurrentLimitAmperes;
+        flow operatingLimitsToCoordinatorRegenerativeCharge from batteryOperatingLimitsIn.regenerativeChargeCurrentLimitAmperes to currentConsumptionCoordination.batteryOperatingLimitsIn.regenerativeChargeCurrentLimitAmperes;
         flow lightingAvailabilityOutFromCoordinator from currentConsumptionCoordination.lightingAvailabilityOut.lightingAvailability to lightingAvailabilityOut.lightingAvailability;
-        flow packCurrentToCoordinator from batteryCurrentIn.batteryCurrent to currentConsumptionCoordination.batteryCurrentIn.batteryCurrent;
+        flow packCurrentToCoordinator from batteryCurrentIn.signedPackCurrentAmperes to currentConsumptionCoordination.batteryCurrentIn.signedPackCurrentAmperes;
     }
 }
