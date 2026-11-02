@@ -110,12 +110,11 @@ package X2CitySystemArchitecture {
     alias RearIllumination for X2CityContract_LightControl::RearIllumination;
     alias BatteryPower for X2CityContract_BatteryControl::BatteryPower;
     alias BatteryPowerPort for X2CityContract_BatteryControl::BatteryPowerPort;
-    alias BmsReadRequest for X2CityContract_BatteryControl::BmsReadRequest;
-    alias BmsTelemetry for X2CityContract_BatteryControl::BmsTelemetry;
-    alias BmsReadRequestOutputPort for X2CityContract_BatteryControl::BmsReadRequestOutputPort;
-    alias BmsReadRequestInputPort for X2CityContract_BatteryControl::BmsReadRequestInputPort;
-    alias BmsTelemetryOutputPort for X2CityContract_BatteryControl::BmsTelemetryOutputPort;
-    alias BmsTelemetryInputPort for X2CityContract_BatteryControl::BmsTelemetryInputPort;
+    alias Octet for X2CityContract_BatteryControl::Octet;
+    alias BmsRequestBytesOutputPort for X2CityContract_BatteryControl::BmsRequestBytesOutputPort;
+    alias BmsRequestBytesInputPort for X2CityContract_BatteryControl::BmsRequestBytesInputPort;
+    alias BmsResponseBytesOutputPort for X2CityContract_BatteryControl::BmsResponseBytesOutputPort;
+    alias BmsResponseBytesInputPort for X2CityContract_BatteryControl::BmsResponseBytesInputPort;
     alias BatteryStatusOutputPort for X2CityContract_BatteryControl::BatteryStatusOutputPort;
     alias BatteryStatusInputPort for X2CityContract_BatteryControl::BatteryStatusInputPort;
     alias BatteryOperatingLimitsOutputPort for X2CityContract_BatteryControl::BatteryOperatingLimitsOutputPort;

@@ -24,20 +24,25 @@ package X2CitySpecification_BatterySupervision_BmsCommunication {
 
     requirement <'REQ-SYS-BMSIF-003'> bmsResponseValidation : AbstractSoftwareRequirement {
         doc /*
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
+            Status: Draft.
+            Historical approval: Dominik (project owner), 2026-10-31; the byte-stream assembly amendment
+            is not covered by that approval. Allocation: LE-BATTERY-SUPERVISION; software realization pending.
             Parent: [REQ-SYS-BMS-003](../../Specification/BmsIntegration.sysml). Source:
             [selected-unit UART acceptance](../BatterySupervision.md#selected-unit-uart-read-acceptance-contract).
-            Verify: T-SW envelope vectors and T-SYS selected-unit captures. Transaction acceptance is
-            BMSIF-014. Installed framing evidence remains open under OI-041/061 and WS-OI-018/019.
+            Verify: T-SW delivery-split/coalescing and envelope vectors, plus T-SYS selected-unit captures.
+            Transaction acceptance is BMSIF-014. Installed framing evidence remains open under OI-041/061
+            and WS-OI-018/019.
         */
         subject supervision:BatterySupervision =
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batterySupervision;
         require constraint {
             doc /*
-                BatterySupervision shall accept a response envelope only when its boundaries are complete
-                and unambiguous, its start and end markers are valid, its declared length is within protocol
-                bounds and matches the received bytes, and its checksum is valid.
+                BatterySupervision shall assemble candidate response frames from the ordered received byte
+                stream independently of delivery boundaries, retaining incomplete candidates across deliveries
+                and recognizing one or more complete candidates in a coalesced delivery. It shall accept a
+                response envelope only when its boundaries are complete and unambiguous, its start and end
+                markers are valid, its declared length is within protocol bounds and matches the frame bytes,
+                and its checksum is valid.
             */
         }
     }

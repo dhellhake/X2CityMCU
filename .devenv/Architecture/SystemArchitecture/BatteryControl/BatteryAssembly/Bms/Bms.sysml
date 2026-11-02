@@ -57,14 +57,16 @@ package X2CityComponent_Bms {
                 Available physical pack-temperature observations for vendor monitoring/protection.
             */
         }
-        port bmsTelemetryOut:BmsTelemetryOutputPort {
+        port bmsResponseBytesOut:BmsResponseBytesOutputPort {
             doc /*
-                Read-only UART response carrying the selected BMS-003 source fields.
+                Raw ordered UART response octets. A delivery may be a fragment, frame, or multiple frames;
+                byte order and duplicates are preserved, and delivery boundaries do not establish validity.
             */
         }
-        port bmsReadRequestIn:BmsReadRequestInputPort {
+        port bmsRequestBytesIn:BmsRequestBytesInputPort {
             doc /*
-                Read-only UART request endpoint; it accepts no BMS write, override, or charger command.
+                UART request octets from the host. The host selects read-only 0x03/0x04 records; this endpoint
+                models request data and does not assert that the BMS physically cannot accept writes.
             */
         }
     }

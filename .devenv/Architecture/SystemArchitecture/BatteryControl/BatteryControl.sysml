@@ -9,74 +9,9 @@ package X2CityContract_BatteryControl {
         */
     }
 
-    enum def BmsReadRecordKind {
-        enum Basic;
-        enum FourteenGroup;
-    }
-
-    item def BmsReadRequest {
-        doc /*
-            A selected UART request for one BMSIF-001 record: Basic or FourteenGroup. It is
-            read-only: it cannot write configuration, override protection, or command charging.
-        */
-        attribute recordKind:BmsReadRecordKind;
-    }
-
-    item def TemperatureObservation {
-        doc /*
-            One available BMS temperature reading. probeIdentifier is its 1-based Basic (0x03) source
-            ordinal: 1=MOS, 2=T1, 3=T2 (physical probe at the centre of the cell pack). Availability does
-            not imply seventy cell sensors.
-        */
-        attribute probeIdentifier:Integer;
-        attribute temperatureCelsius:Real;
-    }
-
-    item def ProtectionPathState {
-        doc /*
-            Supplied BMS protection flags and the independent discharge/charge path states. It is source
-            evidence, not a project protection decision.
-        */
-        attribute protectionFlags:Integer;
-        attribute dischargePathEnabled:Boolean;
-        attribute chargePathEnabled:Boolean;
-    }
-
-    item def BmsSocSourceEvidence {
-        doc /*
-            Reported BMS identity/configuration evidence needed by BMSIF-001 to qualify source SOC against
-            the fixed compiled configuration. Remaining capacity, standard nominal capacity, series-group
-            count, and version are Basic (0x03) evidence; nominal capacity is not optional learned FCC and
-            requires scale and profile calibration qualification. A response carries only its applicable
-            evidence and does not establish
-            calibration, capacity acceptance, or a BMS write/configuration action.
-        */
-        attribute reportedRemainingCapacityAmpereHours:Real[0..1];
-        attribute reportedNominalCapacityAmpereHours:Real[0..1];
-        attribute reportedSeriesGroupCount:Integer[0..1];
-        attribute reportedBmsVersion:String[0..1];
-    }
-
-    item def BmsTelemetry {
-        doc /*
-            Discriminated supplied BMS source response. Basic (0x03) carries its pack voltage/current,
-            candidate SOC, available temperatures, protection/path state, capacity/group-count, and version
-            evidence; FourteenGroup (0x04) carries exactly the fourteen group voltages. Fields outside
-            the selected recordKind are absent/unavailable,
-            never fabricated or treated as current.
-        */
-        attribute recordKind:BmsReadRecordKind;
-        attribute packVoltageVolts:Real[0..1];
-        attribute packCurrentAmperes:Real[0..1];
-        attribute stateOfChargeCandidatePercent:Real[0..1];
-        attribute cellGroupVoltagesVolts:Real[0..14] {
-            doc /*
-                Present only for FourteenGroup (0x04), which carries all fourteen group voltages.
-            */
-        }
-        item availableTemperatures:TemperatureObservation[0..*];
-        item protectionPathState:ProtectionPathState[0..1];
-        item socSourceEvidence:BmsSocSourceEvidence[0..1];
+    attribute def Octet :> Integer {
+        attribute octet : Octet :>> self;
+        assert constraint octetRange { octet >= 0 and octet <= 255 }
     }
 
     port def BatteryPowerPort {
@@ -86,33 +21,24 @@ package X2CityContract_BatteryControl {
         inout item batteryPower:BatteryPower;
     }
 
-    port def BmsReadRequestOutputPort {
-        doc /*
-            Sends a read-only UART information request from BatterySupervision to the supplied BMS.
-        */
-        out item request:BmsReadRequest;
+    port def BmsRequestBytesOutputPort {
+        doc /* Sends ordered UART request octets from BatterySupervision to the supplied BMS. */
+        out attribute octets:Octet[1..*] ordered nonunique;
     }
 
-    port def BmsReadRequestInputPort {
-        doc /*
-            Receives a read-only UART information request at the supplied BMS.
-        */
-        in item request:BmsReadRequest;
+    port def BmsRequestBytesInputPort {
+        doc /* Receives ordered UART request octets at the supplied BMS. */
+        in attribute octets:Octet[1..*] ordered nonunique;
     }
 
-    port def BmsTelemetryOutputPort {
-        doc /*
-            Sends selected BMS source fields from the supplied BMS to BatterySupervision over the read-only
-            UART route.
-        */
-        out item telemetry:BmsTelemetry;
+    port def BmsResponseBytesOutputPort {
+        doc /* Sends ordered UART response octets from the supplied BMS to BatterySupervision. */
+        out attribute octets:Octet[1..*] ordered nonunique;
     }
 
-    port def BmsTelemetryInputPort {
-        doc /*
-            Receives selected BMS source fields at BatterySupervision for qualification.
-        */
-        in item telemetry:BmsTelemetry;
+    port def BmsResponseBytesInputPort {
+        doc /* Receives ordered UART response octets at BatterySupervision. */
+        in attribute octets:Octet[1..*] ordered nonunique;
     }
 
     port def BatteryStatusOutputPort {
@@ -244,16 +170,16 @@ package X2CityContract_BatteryControl {
         flow producer.signedPackCurrentAmperes to consumer.signedPackCurrentAmperes;
     }
 
-    interface def IfA009BmsReadRequest {
-        end producer:BmsReadRequestOutputPort;
-        end consumer:BmsReadRequestInputPort;
-        flow producer.request to consumer.request;
+    interface def IfA009BmsRequestBytes {
+        end producer:BmsRequestBytesOutputPort;
+        end consumer:BmsRequestBytesInputPort;
+        flow producer.octets to consumer.octets;
     }
 
-    interface def IfA009BmsTelemetry {
-        end producer:BmsTelemetryOutputPort;
-        end consumer:BmsTelemetryInputPort;
-        flow producer.telemetry to consumer.telemetry;
+    interface def IfA009BmsResponseBytes {
+        end producer:BmsResponseBytesOutputPort;
+        end consumer:BmsResponseBytesInputPort;
+        flow producer.octets to consumer.octets;
     }
 
     interface def IfA010BatteryPower {
@@ -318,10 +244,10 @@ package X2CityComponent_BatteryControl {
             batteryPower.batteryPower;
         flow boundaryPowerToAssembly from batteryPower.batteryPower to
             batteryAssembly.batteryPower.batteryPower;
-        interface bmsReadRequestToAssembly : IfA009BmsReadRequest
-        connect batterySupervision.bmsReadRequestOut to batteryAssembly.bms.bmsReadRequestIn;
-        interface bmsTelemetryFromAssembly : IfA009BmsTelemetry
-        connect batteryAssembly.bms.bmsTelemetryOut to batterySupervision.bmsTelemetryIn;
+        interface bmsRequestBytesToAssembly : IfA009BmsRequestBytes
+        connect batterySupervision.bmsRequestBytesOut to batteryAssembly.bms.bmsRequestBytesIn;
+        interface bmsResponseBytesFromAssembly : IfA009BmsResponseBytes
+        connect batteryAssembly.bms.bmsResponseBytesOut to batterySupervision.bmsResponseBytesIn;
         flow batteryFaultFromSupervision from batterySupervision.batteryStatusOut.batteryFault to batteryStatusOut.batteryFault;
         flow mosDisabledWarningFromSupervision from batterySupervision.batteryStatusOut.mosDisabledWarning to batteryStatusOut.mosDisabledWarning;
         flow lowDischargeVoltageWarningFromSupervision from batterySupervision.batteryStatusOut.lowDischargeVoltageWarning to batteryStatusOut.lowDischargeVoltageWarning;
