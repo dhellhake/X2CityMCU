@@ -6,12 +6,14 @@ package X2CitySpecification_BatteryAssembly_RequirementSet {
         doc /*
             Organizational conjunction of canonical obligations for the BatteryAssembly architectural
             occurrence.
-            Status: Approved.
-            Approved by Dominik (project owner), 2026-10-31.
+            Status: Draft. Current amendment: 2026-11-02.
+            Historical status: Approved.
+            Historical approval: Approved by Dominik (project owner), 2026-10-31.
         */
         subject assembly:BatteryAssembly =
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batteryAssembly;
         require X2CitySpecification_BatteryAssembly_AssemblyIntegration::removablePackIntegration;
+        require X2CitySpecification_BatteryAssembly_AssemblyIntegration::protectedPackPowerConnection;
         require X2CitySpecification_Cells_CellBankComposition::fixedCellBankComposition;
         require X2CitySpecification_Bms_BmsIdentityAndConfiguration::selectedBmsIdentity;
     }
@@ -51,13 +53,14 @@ package X2CitySpecification_BatteryAssembly_RequirementSet {
         doc /*
             Organizational conjunction of canonical obligations for the BatteryAssembly architectural
             occurrence.
-            Status: Draft. Current amendment: 2026-10-31.
+            Status: Draft. Current amendment: 2026-11-02.
             Historical status: Approved.
             Historical approval: Approved by Dominik (project owner), 2026-10-31.
         */
         subject assembly:BatteryAssembly =
             X2CitySystemArchitecture::x2CityVehicle.epcs.batteryControl.batteryAssembly;
         require X2CitySpecification_BatteryAssembly_AssemblyIntegration::removablePackIntegration;
+        require X2CitySpecification_BatteryAssembly_AssemblyIntegration::protectedPackPowerConnection;
         require X2CitySpecification_Cells_RequirementSet::cellsRequirements;
         require X2CitySpecification_Bms_RequirementSet::bmsRequirements;
     }

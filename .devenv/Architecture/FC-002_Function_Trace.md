@@ -22,14 +22,15 @@ The released 188-record snapshot and its five traction-control allocation record
 | [REQ-AS-TRQDC-001](SystemArchitecture/Traction/TractionControl/MotorControl/Specification/Requirements.sysml) | Draft Abstract Software / F | [F-005](FC-001_Functional_Concept.md#f-005), [F-009](FC-001_Functional_Concept.md#f-009) |
 | [REQ-AS-TRQDC-002](SystemArchitecture/Traction/TractionControl/MotorControl/Specification/Requirements.sysml) | Draft Abstract Software / F | [F-005](FC-001_Functional_Concept.md#f-005), [F-009](FC-001_Functional_Concept.md#f-009) |
 
-**Historical partial approval — 2026-10-31:** The 65 then-current canonical requirements allocated under BatteryControl, BatteryAssembly, Cells, Bms and BatterySupervision were Approved. The current BatteryControl collection contains 65 canonical requirements (47 Approved, 18 Draft); this status reconciliation does not extend the historical approval. See the [BatteryControl approval record](SystemArchitecture/BatteryControl/BatteryControl.md#requirement-review-status). Other rows and the overall EPCS trace retain their recorded statuses.
+**Historical partial approval — 2026-10-31:** The 65 then-current canonical requirements allocated under BatteryControl, BatteryAssembly, Cells, Bms and BatterySupervision were Approved. The current BatteryControl collection contains 66 canonical requirements (45 Approved, 21 Draft); this status reconciliation does not extend the historical approval. See the [BatteryControl approval record](SystemArchitecture/BatteryControl/BatteryControl.md#requirement-review-status). Other rows and the overall EPCS trace retain their recorded statuses.
 
 ## Catalogue record mapping
 
 | Requirement / canonical source | Status / role | Contributing functionAs) |
 |---|---|---|
 | [REQ-SYS-CELL-001](SystemArchitecture/BatteryControl/BatteryAssembly/Cells/Specification/CellBankComposition.sysml) | Approved / C | [F-008](FC-001_Functional_Concept.md#f-008) |
-| [REQ-SYS-BATASM-001](SystemArchitecture/BatteryControl/BatteryAssembly/Specification/AssemblyIntegration.sysml) | Approved / F | [F-008](FC-001_Functional_Concept.md#f-008), [F-009](FC-001_Functional_Concept.md#f-009) |
+| [REQ-SYS-BATASM-001](SystemArchitecture/BatteryControl/BatteryAssembly/Specification/AssemblyIntegration.sysml) | Draft / F | [F-008](FC-001_Functional_Concept.md#f-008), [F-009](FC-001_Functional_Concept.md#f-009) |
+| [REQ-SYS-BATASM-002](SystemArchitecture/BatteryControl/BatteryAssembly/Specification/AssemblyIntegration.sysml) | Draft / F | [F-008](FC-001_Functional_Concept.md#f-008), [F-009](FC-001_Functional_Concept.md#f-009) |
 | [REQ-SYS-BMSDEV-001](SystemArchitecture/BatteryControl/BatteryAssembly/Bms/Specification/BmsIdentityAndConfiguration.sysml) | Approved / C | [F-006](FC-001_Functional_Concept.md#f-006), [F-008](FC-001_Functional_Concept.md#f-008) |
 | [REQ-SYS-BMSDEV-002](SystemArchitecture/BatteryControl/BatteryAssembly/Bms/Specification/BmsIdentityAndConfiguration.sysml) | Approved / C | [F-006](FC-001_Functional_Concept.md#f-006), [F-008](FC-001_Functional_Concept.md#f-008) |
 | [REQ-SYS-BMSDEV-003](SystemArchitecture/BatteryControl/BatteryAssembly/Bms/Specification/BmsMeasurementSources.sysml) | Approved / F | [F-006](FC-001_Functional_Concept.md#f-006), [F-007](FC-001_Functional_Concept.md#f-007) |

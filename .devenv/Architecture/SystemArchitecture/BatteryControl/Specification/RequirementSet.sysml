@@ -106,6 +106,7 @@ package X2CitySpecification_BatteryControl_RequirementSet {
         end #original original : Requirements::RequirementCheck;
         end #derive cellBankComposition : Requirements::RequirementCheck;
         end #derive packIntegration : Requirements::RequirementCheck;
+        end #derive protectedPackPowerConnection : Requirements::RequirementCheck;
         end #derive bmsIdentity : Requirements::RequirementCheck;
     }
 
@@ -113,6 +114,7 @@ package X2CitySpecification_BatteryControl_RequirementSet {
         end original ::> X2CitySpecification_BatteryControl_AssemblySelection::removableBatteryAssemblySelection;
         end cellBankComposition ::> X2CitySpecification_Cells_CellBankComposition::fixedCellBankComposition;
         end packIntegration ::> X2CitySpecification_BatteryAssembly_AssemblyIntegration::removablePackIntegration;
+        end protectedPackPowerConnection ::> X2CitySpecification_BatteryAssembly_AssemblyIntegration::protectedPackPowerConnection;
         end bmsIdentity ::> X2CitySpecification_Bms_BmsIdentityAndConfiguration::selectedBmsIdentity;
     }
 

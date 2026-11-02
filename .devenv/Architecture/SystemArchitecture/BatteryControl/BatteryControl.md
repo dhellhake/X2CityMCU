@@ -4,7 +4,7 @@
 
 ## Requirement review status
 
-Dominik (project owner) approved the 65 then-current canonical requirements and eight groupings on 2026-10-31 (Europe/Berlin). The current BatteryControl collection has 65 canonical requirements: 46 Approved and 19 Draft. Its eight collections comprise three Approved and five Draft groupings. Current Draft amendments are not covered by the historical approval. Requirement records are indexed in the [BatteryControl specification](Specification/RequirementSet.sysml). Verification, calibration, integration and realization gates remain open. Historical R1.6/R2.0 release provenance is unchanged.
+Dominik (project owner) approved the 65 then-current canonical requirements and eight groupings on 2026-10-31 (Europe/Berlin). The current BatteryControl collection has 66 canonical requirements: 45 Approved and 21 Draft. Its eight collections comprise two Approved and six Draft groupings. Current Draft amendments are not covered by the historical approval. Requirement records are indexed in the [BatteryControl specification](Specification/RequirementSet.sysml). Verification, calibration, integration and realization gates remain open. Historical R1.6/R2.0 release provenance is unchanged.
 
 ## Decomposition and required information contracts
 
@@ -66,7 +66,7 @@ The canonical requirements are held in their owning elements’ Specification pa
 
 ```mermaid
 flowchart TB
-  BC[BatteryControl collection<br/>own ten canonical requirements] --> BA[BatteryAssembly collection<br/>own BATASM-001]
+  BC[BatteryControl collection<br/>own ten canonical requirements] --> BA[BatteryAssembly collection<br/>own BATASM-001–002]
   BC --> BS[BatterySupervision collection<br/>own BMSIF-001–006, 008–020 and 022, BMSPOL-001, BATSUP-001–017 and 019–027]
   BA --> Cells[Cells collection<br/>own CELL-001]
   BA --> Bms[Bms collection<br/>own BMSDEV-001–005]
@@ -80,7 +80,7 @@ The existing parent-to-child `#derivation` connections in [BatteryControl.sysml]
 
 | Parent | Same-target refinement edges | Allocated assembly/BMS/software children |
 |---|---|---|
-| `REQ-SYS-BAT-002` | — | Physical: `REQ-SYS-CELL-001` (Cells), `REQ-SYS-BATASM-001` (BatteryAssembly), `REQ-SYS-BMSDEV-001` (Bms selected identity). |
+| `REQ-SYS-BAT-002` | — | Physical: `REQ-SYS-CELL-001` (Cells), `REQ-SYS-BATASM-001/002` (BatteryAssembly internal connections and protected pack power), `REQ-SYS-BMSDEV-001` (Bms selected identity). |
 | `REQ-SYS-BMS-002` | `REQ-SYS-BMS-006` | Physical: `REQ-SYS-BMSDEV-002` (configuration acceptance), `REQ-SYS-BMSDEV-004/005` (physical current and thermal protection). Software: `REQ-SYS-BMSIF-005/016` (Basic decoding and reported group-count qualification). |
 | `REQ-SYS-BMS-003` | `REQ-SYS-BMS-006`, `REQ-SYS-BMS-007` | Physical: `REQ-SYS-BMSDEV-003` (Bms source measurements), `REQ-SYS-BMSDEV-004/005` (physical current and thermal protection). Software: `REQ-SYS-BMSIF-001`–003, `REQ-SYS-BMSIF-005`–006, `REQ-SYS-BMSIF-008`–020, `REQ-SYS-BMSIF-022` (request, frame-envelope and transaction/status acceptance, schema, field and observation qualification), `REQ-SYS-BATSUP-003` (actual-SOC qualification). |
 | `REQ-SYS-BMS-006` | — | Software: `REQ-SYS-BMSPOL-001` (battery envelope policy), `REQ-SYS-BATSUP-001/002` (startup checks and operating-required qualification), `REQ-SYS-BATSUP-022` (startup evidence deadline), `REQ-SYS-BMSIF-005` (Basic field decoding). |

@@ -1,7 +1,7 @@
 # BatteryAssembly
 ## Battery assembly
 
-`LE-BATTERY-ASSEMBLY` is the removable pack composite containing the fixed Cells bank and supplied Bms. [BatteryAssembly.sysml](BatteryAssembly.sysml) defines their power, fourteen-series-group tap, thermal-observation, and protected pack-power connections.
+`LE-BATTERY-ASSEMBLY` is the removable pack composite containing the fixed Cells bank and supplied Bms. [BatteryAssembly.sysml](BatteryAssembly.sysml) defines internal Cells-to-Bms connections for cell-bank power, all fourteen series-group taps and available pack thermal observations. Separately, external `batteryPower` connects to the protected pack-power path provided by the contained Bms. The existing UART route remains direct to the Bms child and is covered by BMS requirements.
 
 The modeled boundary provides battery power to BatteryControl. The assembly integration and child composition requirements are held in the Specification packages of BatteryAssembly, Cells and Bms. BatteryControl and BatterySupervision own their respective additional integration and protocol documentation.
 
