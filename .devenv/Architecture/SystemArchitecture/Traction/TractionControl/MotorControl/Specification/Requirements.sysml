@@ -260,7 +260,7 @@ package X2CitySpecification_MotorControl_Requirements {
             ID: <a id="req-sys-trqact-003"></a>`REQ-SYS-TRQACT-003` **Draft — 2026-10-05**
             Original obligation column: Requirement
             Derived from: `REQ-SYS-TRQACT-002`,
-            [REQ-SYS-TRQHW-004](../../TractionHardware/Specification/Requirements.sysml),
+            [REQ-SYS-TRQHW-004](../../../../ControlUnit/MotorDriver/Specification/Requirements.sysml),
             [REQ-SYS-PWR-003](../../../../Specification/PowerStartupAndFaults.sysml); consumed by
             RidingControl sleep-eligibility contract
             [REQ-SYS-CTL-006](../../../../RidingControl/RidingPolicy/Specification/SettingsAndControlPolicy.sysml).
@@ -295,7 +295,7 @@ package X2CitySpecification_MotorControl_Requirements {
             Original obligation column: Requirement
             Derived from: `REQ-SYS-HSI-009`.
             Planned verification and remaining gate: Interface dependency:
-            [REQ-SYS-TRQDC-003](../../TractionHardware/Specification/Requirements.sysml). `T-SW`, `A`,
+            [REQ-SYS-TRQDC-003](../../../../ControlUnit/MotorDriver/Specification/Requirements.sysml). `T-SW`, `A`,
             `T-FI`: polarity, offset, skew, reconstruction, permit transitions, stale and unobservable
             windows; validate average and response against independent reference. Accuracy, finite averaging
             and response envelope remain gates; PWM-off or inhibition alone does not establish zero current

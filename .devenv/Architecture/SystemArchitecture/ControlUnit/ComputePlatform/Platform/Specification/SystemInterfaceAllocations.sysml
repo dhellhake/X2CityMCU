@@ -12,10 +12,10 @@ package X2CitySpecification_Platform_SystemInterfaceAllocations {
             Status: Draft.
             ID: <a id="req-sys-inp-002"></a>`REQ-SYS-INP-002` **Draft successor allocation**
             Type / logical target: Abstract Software Requirement;
-            [LE-PLATFORM](../../../X2CityMCU.md#le-platform)
+            [LE-PLATFORM](../../../../X2CityMCU.md#le-platform)
             Original obligation column: Requirement
             Derived from: REQ-SYS-HSI-001, REQ-SYS-HSI-007, REQ-SYS-HSI-009,
-            [REQ-SYS-TRQIO-001](../../../Specification/SystemHardwareSoftwareInterface.sysml);
+            [REQ-SYS-TRQIO-001](../../../../Specification/SystemHardwareSoftwareInterface.sysml);
             REQ-SYS-INP-001 is limited to temperature/supply qualification.
             Planned verification and remaining gate: `T-SW`, `A`, `T-FI`: completion/error/overwrite,
             acquisition-time preservation, cache attributes, reset/configuration rollover, partial scans,
@@ -23,7 +23,7 @@ package X2CitySpecification_Platform_SystemInterfaceAllocations {
             electrical acceptance remain qualification work.
         */
         subject owner:Platform =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
         require constraint {
             doc /*
                 Vehicle acquisition responsibility shall maintain separate regular completed-record and
@@ -40,7 +40,7 @@ package X2CitySpecification_Platform_SystemInterfaceAllocations {
             */
         }
     }
-    satisfy acquisitionRecordSeparation by X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+    satisfy acquisitionRecordSeparation by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
 
     requirement <'REQ-SYS-PLT-002'> platformDispatchAndFastAccess : AbstractSoftwareRequirement {
         doc /*
@@ -63,7 +63,7 @@ package X2CitySpecification_Platform_SystemInterfaceAllocations {
             physical-protection evidence remain gates.
         */
         subject owner:Platform =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
         require constraint {
             doc /*
                 Platform responsibility shall configure the selected startup, resource, vector, priority and
@@ -86,7 +86,7 @@ package X2CitySpecification_Platform_SystemInterfaceAllocations {
             */
         }
     }
-    satisfy platformDispatchAndFastAccess by X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+    satisfy platformDispatchAndFastAccess by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
 
     requirement <'REQ-SYS-PLT-001'> platformContextInvalidation : AbstractSoftwareRequirement {
         doc /*
@@ -105,7 +105,7 @@ package X2CitySpecification_Platform_SystemInterfaceAllocations {
             gates.
         */
         subject owner:Platform =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
         require constraint {
             doc /*
                 Platform responsibility shall invalidate observations, commands and acknowledgements
@@ -114,7 +114,7 @@ package X2CitySpecification_Platform_SystemInterfaceAllocations {
             */
         }
     }
-    satisfy platformContextInvalidation by X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+    satisfy platformContextInvalidation by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
 
     requirement <'REQ-SYS-PLT-CAL-001'> compiledCalibrationValidation : AbstractSoftwareRequirement {
         doc /*
@@ -135,7 +135,7 @@ package X2CitySpecification_Platform_SystemInterfaceAllocations {
             producer-context rollover.
         */
         subject owner:Platform =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
         require constraint {
             doc /*
                 Each logical responsibility shall use immutable compiled calibration/configuration
@@ -149,6 +149,6 @@ package X2CitySpecification_Platform_SystemInterfaceAllocations {
             */
         }
     }
-    satisfy compiledCalibrationValidation by X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+    satisfy compiledCalibrationValidation by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
 
 }

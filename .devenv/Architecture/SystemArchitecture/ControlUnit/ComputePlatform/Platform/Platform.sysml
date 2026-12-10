@@ -4,7 +4,7 @@ package X2CityComponent_Platform {
     private import X2CityContract_MotorPositionProcessing::*;
     private import X2CityContract_TractionControl::*;
     private import X2CityContract_BrakeStateIdentification::*;
-    private import X2CityContract_Compute::*;
+    private import X2CityContract_ComputePlatform::*;
     part def Platform { // LE-PLATFORM
         /* Provides runtime Platform services and owns platform-level health aggregation. It validates the latest Session-issued ComputeSleepRequest contract, current validity, lifetime and cancellation at actual sleep entry, then forwards the unchanged grant qualification and expiry to ComputeHardware. This is request validity checking at execution; sleep eligibility remains owned by RidingControl, and Platform does not recompute HMI or traction conditions. After wake it initializes clocks, peripherals and runtime monotonic timebase independently of vehicle startup/Ready. Wake mode/pin compatibility and sleep-entry mechanism remain characterization/derivation gates. */
         port acceleratorHealthIn:AcceleratorHealthInputPort;

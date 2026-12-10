@@ -39,49 +39,43 @@ package X2CityContract_TractionControl {
 
 package X2CityComponent_TractionControl {
     private import X2CityComponent_MotorControl::*;
-    private import X2CityComponent_TractionHardware::*;
+    private import X2CityComponent_MotorDriver::*;
     private import X2CityContract_MotorControl::*;
     private import X2CityContract_RidingControl::*;
     private import X2CityContract_TractionControl::*;
-    private import X2CityContract_EnergyPath::*;
+    private import X2CityContract_ControlUnit::*;
     private import X2CityContract_MotorPositionProcessing::*;
 
     part def TractionControl { // LE-TRACTION-CONTROL
-        /* Logical composite for software motor control and traction hardware. It owns local temperature/supply conversion and qualification with values, delegates energy routing to hardware, and forwards local condition evidence to Session without latching it. */
+        /* Logical composite for software motor control and a reference to the ControlUnit motor driver. It owns local temperature/supply conversion and qualification with values, forwards local condition evidence to Session without latching it. */
         part motorControl:MotorControl;
-        part tractionHardware:TractionHardware;
+        ref part motorDriver:MotorDriver;
         port ridingAuthorityIn:RidingAuthorityInputPort { doc /* Delegated RidingControl authorization. */ }
         port wheelTorqueCommandIn:WheelTorqueCommandInputPort { doc /* Delegated signed wheel-torque demand. */ }
         port motorPositionIn:MotorPositionInputPort { doc /* Qualified electrical rotor position from sibling MotorPositionEstimation. */ }
         port phaseCurrentIn:PhaseCurrentMeasurementsInputPort { doc /* Qualified phase-current feedback from sibling MotorPositionEstimation. */ }
-        port tractionElectricalPower:TractionElectricalPowerPort { doc /* Bidirectional traction-energy boundary delegated to TractionHardware. */ }
         port qualifiedTemperatureOut:QualifiedTemperatureOutputPort { doc /* Delegated value-carrying qualified temperature. */ }
         port fastDcLinkVoltageOut:FastDcLinkVoltageOutputPort { doc /* Delegated value-carrying qualified PVDD. */ }
         port tractionConditionEvidenceOut:TractionConditionEvidenceOutputPort { doc /* Delegated local condition evidence for Session. */ }
         port qualifiedVehicleMotionOut:QualifiedVehicleMotionOutputPort { doc /* Delegated qualified physical-motion evidence. */ }
         port actualTractionOutputOut:ActualTractionOutputPort { doc /* Delegated actual output-stage evidence. */ }
         port electricalBrakingStateOut:ElectricalBrakingStateOutputPort { doc /* Delegated actual electrical-braking projection. */ }
-        port physicalMotorActuation:PhysicalMotorActuationPort { doc /* Physical motor-actuation boundary delegated to TractionHardware. */ }
         flow ridingAuthorityToMotorControl from ridingAuthorityIn.payload to motorControl.ridingAuthorityIn.payload;
         flow wheelTorqueCommandToMotorControl from wheelTorqueCommandIn.payload to motorControl.wheelTorqueCommandIn.payload;
         flow motorPositionToMotorControl from motorPositionIn.motorPosition to motorControl.motorPositionIn.motorPosition;
         flow phaseCurrentToMotorControl from phaseCurrentIn.phaseCurrentMeasurements to motorControl.phaseCurrentIn.phaseCurrentMeasurements;
         interface phaseExcitationToHardware : IfA005PhaseExcitationCommand
-            connect motorControl.phaseExcitationCommandOut to tractionHardware.phaseExcitationCommandIn;
+            connect motorControl.phaseExcitationCommandOut to motorDriver.phaseExcitationCommandIn;
         interface stageEvidenceToMotorControl : IfA005TractionStageEvidence
-            connect tractionHardware.tractionStageEvidenceOut to motorControl.tractionStageEvidenceIn;
+            connect motorDriver.tractionStageEvidenceOut to motorControl.tractionStageEvidenceIn;
         interface appliedModulationToMotorControl : IfA005AppliedTractionModulationEvidence
-            connect tractionHardware.appliedTractionModulationEvidenceOut to motorControl.appliedTractionModulationEvidenceIn;
+            connect motorDriver.appliedTractionModulationEvidenceOut to motorControl.appliedTractionModulationEvidenceIn;
         interface protectionEvidenceToMotorControl : IfA005TractionHardwareProtectionEvidence
-            connect tractionHardware.tractionHardwareProtectionEvidenceOut to motorControl.tractionHardwareProtectionEvidenceIn;
-        interface energyToHardware : IfA010TractionElectricalPower
-            connect tractionElectricalPower to tractionHardware.tractionElectricalPower;
-        interface motorActuationBoundary : IfA005PhysicalMotorActuation
-            connect tractionHardware.physicalMotorActuation to physicalMotorActuation;
+            connect motorDriver.tractionHardwareProtectionEvidenceOut to motorControl.tractionHardwareProtectionEvidenceIn;
         interface temperatureMeasurementToMotorControl : IfA007TemperatureMeasurement
-            connect tractionHardware.temperatureMeasurementOut to motorControl.temperatureMeasurementIn;
+            connect motorDriver.temperatureMeasurementOut to motorControl.temperatureMeasurementIn;
         interface supplyMeasurementToMotorControl : IfA007SupplyVoltageMeasurement
-            connect tractionHardware.supplyVoltageMeasurementOut to motorControl.supplyVoltageMeasurementIn;
+            connect motorDriver.supplyVoltageMeasurementOut to motorControl.supplyVoltageMeasurementIn;
         flow qualifiedTemperatureFromMotorControl from motorControl.qualifiedTemperatureOut.payload to qualifiedTemperatureOut.payload;
         flow fastDcLinkVoltageFromMotorControl from motorControl.fastDcLinkVoltageOut.payload to fastDcLinkVoltageOut.payload;
         flow localConditionFromMotorControl from motorControl.tractionConditionEvidenceOut.payload to tractionConditionEvidenceOut.payload;

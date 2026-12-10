@@ -16,9 +16,14 @@ package X2CityContract_BatteryControl {
 
     port def BatteryPowerPort {
         doc /*
-            Physical bidirectional battery-power connection between BatteryControl and EnergyPath.
+            Physical bidirectional battery-power connection between BatteryControl and ControlUnit, plus protected pack-power source for direct battery-powered consumers.
         */
         inout item batteryPower:BatteryPower;
+    }
+
+    port def BatteryPowerInputPort {
+        doc /* Receives protected battery power for a direct battery-powered load. */
+        in item batteryPower:BatteryPower;
     }
 
     port def BmsRequestBytesOutputPort {
@@ -184,9 +189,16 @@ package X2CityContract_BatteryControl {
 
     interface def IfA010BatteryPower {
         end batteryControl:BatteryPowerPort;
-        end energyPath:BatteryPowerPort;
-        flow batteryControl.batteryPower to energyPath.batteryPower;
-        flow energyPath.batteryPower to batteryControl.batteryPower;
+        end controlUnit:BatteryPowerPort;
+        flow batteryControl.batteryPower to controlUnit.batteryPower;
+        flow controlUnit.batteryPower to batteryControl.batteryPower;
+    }
+
+    interface def IfA010BatteryPowerSupply {
+        doc /* Supplies a direct protected-battery load from the BatteryControl pack-power boundary. */
+        end producer:BatteryPowerPort;
+        end consumer:BatteryPowerInputPort;
+        flow producer.batteryPower to consumer.batteryPower;
     }
 }
 
@@ -213,7 +225,7 @@ package X2CityComponent_BatteryControl {
         }
         port batteryPower:BatteryPowerPort {
             doc /*
-                External physical bidirectional pack-to-EnergyPath boundary for discharge and regeneration.
+                External physical bidirectional pack-to-ControlUnit boundary for discharge and regeneration; the protected pack-power boundary also supplies direct battery-powered consumers.
             */
         }
         port batteryStatusOut:BatteryStatusOutputPort {

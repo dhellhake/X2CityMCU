@@ -1,4 +1,4 @@
-package X2CityContract_Compute {
+package X2CityContract_ComputePlatform {
     private import X2CitySharedContracts::*;
 
     item def ComputeRuntimeInitialization:>QualifiedInformationRecord {
@@ -21,24 +21,24 @@ package X2CityContract_Compute {
     interface def IfA006PlatformSleepHandoff { end platform:ComputeSleepRequestOutputPort; end hardware:ComputeSleepRequestInputPort; flow platform.request to hardware.request; }
 }
 
-package X2CityComponent_Compute {
+package X2CityComponent_ComputePlatform {
     private import X2CitySharedContracts::*;
     private import X2CityComponent_ComputeHardware::*;
     private import X2CityComponent_Platform::*;
-    private import X2CityContract_Compute::*;
+    private import X2CityContract_ComputePlatform::*;
     private import X2CityContract_ComputeHardware::*;
-    private import X2CityContract_EnergyPath::*;
+    private import X2CityContract_ControlUnit::*;
 
-    part def Compute { // LE-COMPUTE
-        /* Composes compute hardware and runtime Platform. Vehicle function blocks remain sibling allocations hosted by this MCU. The conditioned HMI wake is delegated directly to hardware; RidingControl owns sleep eligibility, and Platform checks request validity at execution before carrying out the selected handoff. */
+    part def ComputePlatform { // LE-COMPUTE
+        /* Composes WeAct STM32H723VGT6 compute hardware and runtime Platform. Vehicle function blocks remain sibling allocations hosted by this MCU. The conditioned HMI wake is delegated directly to hardware; RidingControl owns sleep eligibility, and Platform checks request validity at execution before carrying out the selected handoff. */
         part computeHardware:ComputeHardware;
         part platform:Platform;
         port controllerWakeIn:ControllerWakeInputPort { doc /* Receives conditioned HMI hardware wake and delegates it to the compute hardware while the CPU is asleep. */ }
-        port vehicleElectricalPowerIn:VehicleElectricalPowerInputPort { doc /* Receives general distributed EnergyPath supply at the compute boundary; no voltage, conversion, protection, or switching realization is selected. */ }
+        port controllerSupplyPowerIn:ControllerSupplyPowerInputPort { doc /* Receives nominal 5 V from ControlUnit AuxiliaryPowerSupply for ComputePlatform; rail input range, tolerances and current capacity await hardware acceptance. */ }
         port runtimeInitializationOut:ComputeRuntimeInitializationOutputPort;
         port sleepRequestIn:ComputeSleepRequestInputPort;
         flow controllerWakeToHardware from controllerWakeIn.controllerWake to computeHardware.controllerWakeIn.controllerWake;
-        flow vehicleElectricalPowerToHardware from vehicleElectricalPowerIn.vehicleElectricalPower to computeHardware.vehicleElectricalPowerIn.vehicleElectricalPower;
+        flow controllerSupplyPowerToHardware from controllerSupplyPowerIn.controllerSupplyPower to computeHardware.controllerSupplyPowerIn.controllerSupplyPower;
         flow runtimeInitializationFromPlatform from platform.runtimeInitializationOut.initialization to runtimeInitializationOut.initialization;
         flow sleepRequestToPlatform from sleepRequestIn.request to platform.sleepRequestIn.request;
         interface sleepRequestToHardware : IfA006PlatformSleepHandoff

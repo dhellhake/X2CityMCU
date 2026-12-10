@@ -3,6 +3,6 @@
 /README.md text eol=lf
 /.devenv/Architecture/**/*.md text eol=lf
 /.devenv/Architecture/**/*.sysml text eol=lf
-/.devenv/Architecture/SystemArchitecture/Traction/TractionControl/TractionHardware/References/*.PDF -text
-/.devenv/Architecture/SystemArchitecture/Traction/TractionControl/TractionHardware/References/*.xls -text
+/.devenv/Architecture/SystemArchitecture/ControlUnit/MotorDriver/References/*.PDF -text
+/.devenv/Architecture/SystemArchitecture/ControlUnit/MotorDriver/References/*.xls -text
 /.devenv/Safety/*.md text eol=lf

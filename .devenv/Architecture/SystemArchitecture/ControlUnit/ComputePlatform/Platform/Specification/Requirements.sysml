@@ -12,9 +12,9 @@ package X2CitySpecification_Platform_Requirements {
             ID: <a id="req-sys-plt-003"></a>`REQ-SYS-PLT-003` **Draft — 2026-10-05**
             Original obligation column: Requirement
             Derived from / governing contract:
-            [REQ-SYS-STA-001](../../../Specification/PowerStartupAndFaults.sysml),
-            [REQ-SYS-STA-006](../../../Specification/PowerStartupAndFaults.sysml),
-            [REQ-SYS-HSI-002](../../../Specification/SystemHardwareSoftwareInterface.sysml),
+            [REQ-SYS-STA-001](../../../../Specification/PowerStartupAndFaults.sysml),
+            [REQ-SYS-STA-006](../../../../Specification/PowerStartupAndFaults.sysml),
+            [REQ-SYS-HSI-002](../../../../Specification/SystemHardwareSoftwareInterface.sysml),
             [REQ-SYS-PLT-002](SystemInterfaceAllocations.sysml).
             Planned verification / remaining gate: `T-SW`, `T-FI`, `T-SYS`: after each wake, verify
             `requiredRuntimeReady` is true only with current qualified evidence for each required runtime
@@ -24,7 +24,7 @@ package X2CitySpecification_Platform_Requirements {
             Ready guard remain separately verified.
         */
         subject owner:Platform =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
         require constraint {
             doc /*
                 After each controller wake, Platform shall publish a current `ComputeRuntimeInitialization`
@@ -37,7 +37,7 @@ package X2CitySpecification_Platform_Requirements {
             */
         }
     }
-    satisfy runtimeInitializationQualification by X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+    satisfy runtimeInitializationQualification by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
 
     requirement <'REQ-SYS-PLT-005'> sleepEntryGrantValidation : AbstractSoftwareRequirement {
         doc /*
@@ -49,8 +49,8 @@ package X2CitySpecification_Platform_Requirements {
             ID: <a id="req-sys-plt-005"></a>`REQ-SYS-PLT-005` **Draft — 2026-10-05**
             Original obligation column: Requirement
             Derived from / governing contract:
-            [REQ-SYS-CTL-006](../../../RidingControl/RidingPolicy/Specification/SettingsAndControlPolicy.sysml),
-            [REQ-SYS-PWR-003](../../../Specification/PowerStartupAndFaults.sysml); `ComputeSleepRequest`.
+            [REQ-SYS-CTL-006](../../../../RidingControl/RidingPolicy/Specification/SettingsAndControlPolicy.sysml),
+            [REQ-SYS-PWR-003](../../../../Specification/PowerStartupAndFaults.sysml); `ComputeSleepRequest`.
             Planned verification / remaining gate: `T-SW`, `T-FI`, `T-SYS`: validate qualified latest
             grants; attempt entry for absent, invalid, expired, invalidated, false, cancelled and
             superseded requests; verify handoff preserves Session qualification and expiry
@@ -60,7 +60,7 @@ package X2CitySpecification_Platform_Requirements {
             residual/generated energy and component acceptance remain under `REQ-SYS-ENE-002/003`.
         */
         subject owner:Platform =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
         require constraint {
             doc /*
                 At actual sleep entry, Platform shall validate that the Session `ComputeSleepRequest` with
@@ -72,6 +72,6 @@ package X2CitySpecification_Platform_Requirements {
             */
         }
     }
-    satisfy sleepEntryGrantValidation by X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+    satisfy sleepEntryGrantValidation by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
 
 }

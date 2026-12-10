@@ -101,7 +101,7 @@ package X2CitySpecification_HmiInformationProcessing_Requirements {
     requirement <'REQ-SYS-HMIP-003'> currentErrorCodeCycling : AbstractSoftwareRequirement {
         doc /* ID: <a id="req-sys-hmip-003"></a>`REQ-SYS-HMIP-003` **Draft**.
             Governing contract: [REQ-VEH-HMI-007](../../Specification/Requirements.sysml),
-            [REQ-SYS-PLT-CAL-001](../../../../Compute/Platform/Specification/SystemInterfaceAllocations.sysml).
+            [REQ-SYS-PLT-CAL-001](../../../../ControlUnit/ComputePlatform/Platform/Specification/SystemInterfaceAllocations.sysml).
             Verification: `T-SW`, `T-SYS`, `T-FI` as applicable for this behavior. */
         subject owner:HmiInformationProcessing =
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl.hmiInformationProcessing;
@@ -119,8 +119,8 @@ package X2CitySpecification_HmiInformationProcessing_Requirements {
     requirement <'REQ-SYS-HMIP-004'> errorCodeDwellCalibration : AbstractSoftwareRequirement {
         doc /* ID: <a id="req-sys-hmip-004"></a>`REQ-SYS-HMIP-004` **Draft**.
             Governing contract: [REQ-VEH-HMI-007](../../Specification/Requirements.sysml),
-            [REQ-SYS-PLT-CAL-001](../../../../Compute/Platform/Specification/SystemInterfaceAllocations.sysml),
-            [REQ-SYS-PLT-002](../../../../Compute/Platform/Specification/SystemInterfaceAllocations.sysml).
+            [REQ-SYS-PLT-CAL-001](../../../../ControlUnit/ComputePlatform/Platform/Specification/SystemInterfaceAllocations.sysml),
+            [REQ-SYS-PLT-002](../../../../ControlUnit/ComputePlatform/Platform/Specification/SystemInterfaceAllocations.sysml).
             Verification: `T-SW`, `T-SYS`, `T-FI` as applicable for this behavior. */
         subject owner:HmiInformationProcessing =
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl.hmiInformationProcessing;
@@ -139,7 +139,7 @@ package X2CitySpecification_HmiInformationProcessing_Requirements {
     requirement <'REQ-SYS-HMIP-005'> errorCodeMembershipChanges : AbstractSoftwareRequirement {
         doc /* ID: <a id="req-sys-hmip-005"></a>`REQ-SYS-HMIP-005` **Draft**.
             Governing contract: [REQ-VEH-HMI-007](../../Specification/Requirements.sysml),
-            [REQ-SYS-PLT-CAL-001](../../../../Compute/Platform/Specification/SystemInterfaceAllocations.sysml).
+            [REQ-SYS-PLT-CAL-001](../../../../ControlUnit/ComputePlatform/Platform/Specification/SystemInterfaceAllocations.sysml).
             Verification: `T-SW`, `T-SYS`, `T-FI` as applicable for this behavior. */
         subject owner:HmiInformationProcessing =
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl.hmiInformationProcessing;
@@ -158,7 +158,7 @@ package X2CitySpecification_HmiInformationProcessing_Requirements {
     requirement <'REQ-SYS-HMIP-006'> errorCodeFrameCadence : AbstractSoftwareRequirement {
         doc /* ID: <a id="req-sys-hmip-006"></a>`REQ-SYS-HMIP-006` **Draft**.
             Governing contract: [REQ-VEH-HMI-007](../../Specification/Requirements.sysml),
-            [REQ-SYS-PLT-CAL-001](../../../../Compute/Platform/Specification/SystemInterfaceAllocations.sysml).
+            [REQ-SYS-PLT-CAL-001](../../../../ControlUnit/ComputePlatform/Platform/Specification/SystemInterfaceAllocations.sysml).
             Verification: `T-SW`, `T-SYS`, `T-FI` as applicable for this behavior. */
         subject owner:HmiInformationProcessing =
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl.hmiInformationProcessing;
@@ -174,7 +174,7 @@ package X2CitySpecification_HmiInformationProcessing_Requirements {
     requirement <'REQ-SYS-HMIP-007'> unqualifiedErrorCodeFallback : AbstractSoftwareRequirement {
         doc /* ID: <a id="req-sys-hmip-007"></a>`REQ-SYS-HMIP-007` **Draft**.
             Governing contract: [REQ-VEH-HMI-007](../../Specification/Requirements.sysml),
-            [REQ-SYS-PLT-CAL-001](../../../../Compute/Platform/Specification/SystemInterfaceAllocations.sysml).
+            [REQ-SYS-PLT-CAL-001](../../../../ControlUnit/ComputePlatform/Platform/Specification/SystemInterfaceAllocations.sysml).
             Verification: `T-SW`, `T-SYS`, `T-FI` as applicable for this behavior. */
         subject owner:HmiInformationProcessing =
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl.hmiInformationProcessing;
@@ -192,7 +192,7 @@ package X2CitySpecification_HmiInformationProcessing_Requirements {
     requirement <'REQ-SYS-HMIP-008'> errorCodeCycleRecovery : AbstractSoftwareRequirement {
         doc /* ID: <a id="req-sys-hmip-008"></a>`REQ-SYS-HMIP-008` **Draft**.
             Governing contract: [REQ-VEH-HMI-007](../../Specification/Requirements.sysml),
-            [REQ-SYS-PLT-CAL-001](../../../../Compute/Platform/Specification/SystemInterfaceAllocations.sysml).
+            [REQ-SYS-PLT-CAL-001](../../../../ControlUnit/ComputePlatform/Platform/Specification/SystemInterfaceAllocations.sysml).
             Verification: `T-SW`, `T-SYS`, `T-FI` as applicable for this behavior. */
         subject owner:HmiInformationProcessing =
             X2CitySystemArchitecture::x2CityVehicle.epcs.driverInteraction.hmiControl.hmiInformationProcessing;

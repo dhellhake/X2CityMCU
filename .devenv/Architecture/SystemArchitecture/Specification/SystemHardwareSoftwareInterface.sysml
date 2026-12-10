@@ -72,8 +72,8 @@ package X2CitySpecification_X2CityMCU_SystemHardwareSoftwareInterface {
             Draft requirement elaborations are
             [REQ-SYS-CMP-001](../DriverInteraction/HMIControl/Specification/Requirements.sysml),
             [REQ-SYS-CMPH-002](../DriverInteraction/HMIControl/HmiElectricalInterface/Specification/Requirements.sysml),
-            [REQ-SYS-PLT-003](../Compute/Platform/Specification/Requirements.sysml),
-            [REQ-SYS-PLT-005](../Compute/Platform/Specification/Requirements.sysml) and
+            [REQ-SYS-PLT-003](../ControlUnit/ComputePlatform/Platform/Specification/Requirements.sysml),
+            [REQ-SYS-PLT-005](../ControlUnit/ComputePlatform/Platform/Specification/Requirements.sysml) and
             [REQ-SYS-PLT-004](../DriverInteraction/HMIControl/HmiInformationProcessing/Specification/Requirements.sysml).
             Wake does not grant drive permission; UART loss alone does not create Off.
             Derived from / interfaces:
@@ -192,7 +192,7 @@ package X2CitySpecification_X2CityMCU_SystemHardwareSoftwareInterface {
             Hall/current conversion, final position and observer-voltage qualification. Physical realization
             includes HC-TRACTION-POWER/HC-CONTROLLER/HC-INPUT-FE; software realization remains pending.
             Derived from / interfaces: REQ-SYS-HSI-001, REQ-SYS-HSI-004, REQ-SYS-HSI-007; HW-I-003;
-            [allocated traction HSI](../Traction/TractionControl/TractionHardware/TractionHardware.md#drv8300drge-evm--weact-stm32h723vgt6-traction-hsi),
+            [allocated traction HSI](../ControlUnit/MotorDriver/MotorDriver.md#drv8300drge-evm--weact-stm32h723vgt6-traction-hsi),
             software realization remains pending under DEC-ARCH-004.
             Planned verification and open acceptance: `I`, `A`, `T-FI`, `T-SYS`: continuity and unpowered
             states, reset/permit/BKIN behavior, ADC/DMA/timer loss, actual edge/acquisition-time and

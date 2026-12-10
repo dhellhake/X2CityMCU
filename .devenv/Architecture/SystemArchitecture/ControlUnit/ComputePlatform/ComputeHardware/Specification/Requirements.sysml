@@ -13,13 +13,13 @@ package X2CitySpecification_ComputeHardware_Requirements {
             ID: <a id="req-sys-cmph-001"></a>`REQ-SYS-CMPH-001` **Draft**
             Original obligation column: Requirement
             Derived from / governing contract:
-            [REQ-SYS-PWR-001](../../../Specification/PowerStartupAndFaults.sysml),
-            [REQ-SYS-STA-001](../../../Specification/PowerStartupAndFaults.sysml),
-            [REQ-SYS-HSI-002](../../../Specification/SystemHardwareSoftwareInterface.sysml),
-            [REQ-SYS-HMIE-002](../../../DriverInteraction/HMIControl/HmiElectricalInterface/Specification/Requirements.sysml),
-            [DEC-PWR-001](../../../../DEC-001_Decisions_and_Open_Issues.md#dec-pwr-001);
+            [REQ-SYS-PWR-001](../../../../Specification/PowerStartupAndFaults.sysml),
+            [REQ-SYS-STA-001](../../../../Specification/PowerStartupAndFaults.sysml),
+            [REQ-SYS-HSI-002](../../../../Specification/SystemHardwareSoftwareInterface.sysml),
+            [REQ-SYS-HMIE-002](../../../../DriverInteraction/HMIControl/HmiElectricalInterface/Specification/Requirements.sysml),
+            [DEC-PWR-001](../../../../../DEC-001_Decisions_and_Open_Issues.md#dec-pwr-001);
             `IF-EPCS-006`, `HW-I-001`; selected
-            [HC-CONTROLLER](../../../../ARCH-002_Hardware_Architecture.md#hc-controller);
+            [HC-CONTROLLER](../../../../../ARCH-002_Hardware_Architecture.md#hc-controller);
             [STM32H723 reference manual](https://www.st.com/resource/en/reference_manual/dm00603761.pdf)
             §§6.7.4–6.7.7, 8.5.7 and [datasheet](https://www.st.com/resource/en/datasheet/stm32h723vg.pdf).
             Planned verification / remaining gate: `T-HW`, `T-FI`, `T-SYS`: wake acceptance at the selected
@@ -28,7 +28,7 @@ package X2CitySpecification_ComputeHardware_Requirements {
             clock/context restoration, wake acceptance and finite timing.
         */
         subject owner:ComputeHardware =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.compute.computeHardware;
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.computeHardware;
         require constraint {
             doc /*
                 `LE-COMPUTE-HW` shall provide a compatible input for the conditioned VD18MT on/wake signal
@@ -37,7 +37,7 @@ package X2CitySpecification_ComputeHardware_Requirements {
             */
         }
     }
-    satisfy controllerPowerLockWakeInput by X2CitySystemArchitecture::x2CityVehicle.epcs.compute.computeHardware;
+    satisfy controllerPowerLockWakeInput by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.computeHardware;
 
     requirement <'REQ-SYS-CMPH-003'> controllerElectricalPowerInput : AbstractHardwareRequirement {
         doc /*
@@ -50,22 +50,24 @@ package X2CitySpecification_ComputeHardware_Requirements {
             ID: <a id="req-sys-cmph-003"></a>`REQ-SYS-CMPH-003` **Draft — 2026-10-05**
             Original obligation column: Requirement
             Derived from / governing contract: [REQ-SYS-CMP-002](../../Specification/Requirements.sysml),
-            `IfA010VehicleElectricalPower`, selected
-            [HC-CONTROLLER](../../../../ARCH-002_Hardware_Architecture.md#hc-controller).
+            [REQ-SYS-APS-001](../../../AuxiliaryPowerSupply/Specification/Requirements.sysml),
+            selected [HC-CONTROLLER](../../../../../ARCH-002_Hardware_Architecture.md#hc-controller).
             Planned verification / remaining gate: `I`, `A`, `T-HW`, `T-FI`: inspect and characterize the
-            selected controller supply connection, compatibility and powered/unpowered states. Rail
-            selection, limits, protection, reset behavior and acceptance remain open.
+            nominal 5 V controller supply connection from AuxiliaryPowerSupply through ComputePlatform,
+            compatibility and powered/unpowered states. Rail tolerance, capacity, protection, reset behavior
+            and acceptance remain open.
         */
         subject owner:ComputeHardware =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.compute.computeHardware;
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.computeHardware;
         require constraint {
             doc /*
-                `LE-COMPUTE-HW` shall accept electrical power supplied from the EPCS `EnergyPath` through
-                Compute's `vehicleElectricalPowerIn` for operation of the selected controller.
+                `LE-COMPUTE-HW` shall accept the nominal 5 V controller supply from
+                `ComputePlatform.controllerSupplyPowerIn` for operation of the selected controller, as
+                allocated by REQ-SYS-APS-001 and delivered through ControlUnit.
             */
         }
     }
-    satisfy controllerElectricalPowerInput by X2CitySystemArchitecture::x2CityVehicle.epcs.compute.computeHardware;
+    satisfy controllerElectricalPowerInput by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.computeHardware;
 
     requirement <'REQ-SYS-CMPH-004'> qualifiedControllerSleepHandoff : AbstractHardwareRequirement {
         doc /*
@@ -79,9 +81,9 @@ package X2CitySpecification_ComputeHardware_Requirements {
             Original obligation column: Requirement
             Derived from / governing contract:
             [REQ-SYS-PLT-005](../../Platform/Specification/Requirements.sysml),
-            [REQ-SYS-PWR-001](../../../Specification/PowerStartupAndFaults.sysml),
-            [REQ-SYS-STA-001](../../../Specification/PowerStartupAndFaults.sysml),
-            [REQ-SYS-HSI-002](../../../Specification/SystemHardwareSoftwareInterface.sysml);
+            [REQ-SYS-PWR-001](../../../../Specification/PowerStartupAndFaults.sysml),
+            [REQ-SYS-STA-001](../../../../Specification/PowerStartupAndFaults.sysml),
+            [REQ-SYS-HSI-002](../../../../Specification/SystemHardwareSoftwareInterface.sysml);
             `ComputeSleepRequest`, `HW-I-001`.
             Planned verification / remaining gate: `T-HW`, `T-FI`, `T-SYS`: verify true, false, absent,
             invalid, expired, invalidated, superseded and cancelled handoffs against actual sleep
@@ -90,7 +92,7 @@ package X2CitySpecification_ComputeHardware_Requirements {
             qualification gates.
         */
         subject owner:ComputeHardware =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.compute.computeHardware;
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.computeHardware;
         require constraint {
             doc /*
                 `LE-COMPUTE-HW` shall initiate its selected sleep behavior only for a current qualified
@@ -101,6 +103,6 @@ package X2CitySpecification_ComputeHardware_Requirements {
             */
         }
     }
-    satisfy qualifiedControllerSleepHandoff by X2CitySystemArchitecture::x2CityVehicle.epcs.compute.computeHardware;
+    satisfy qualifiedControllerSleepHandoff by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.computeHardware;
 
 }

@@ -20,7 +20,7 @@ package X2CityComponent_BatteryAssembly {
         }
         port batteryPower:BatteryPowerPort {
             doc /*
-                Physical bidirectional pack terminal to BatteryControl's EnergyPath boundary.
+                Physical bidirectional pack terminal to BatteryControl's ControlUnit boundary.
             */
         }
         flow cellsPowerToBms from cells.cellPower.cellPower to bms.cellPower.cellPower;

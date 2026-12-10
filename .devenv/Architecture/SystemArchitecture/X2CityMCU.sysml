@@ -11,7 +11,7 @@ package X2CitySystemArchitecture {
     private import X2CityContract_MotorSignalMeasurement::*;
     private import X2CityContract_MotorPositionProcessing::*;
     private import X2CityComponent_MotorControl::*;
-    private import X2CityComponent_TractionHardware::*;
+    private import X2CityComponent_MotorDriver::*;
     private import X2CityComponent_TractionControl::*;
     private import X2CityComponent_MotorPositionEstimation::*;
     private import X2CityComponent_AcceleratorPositionIdentification::*;
@@ -22,7 +22,8 @@ package X2CitySystemArchitecture {
     private import X2CityComponent_BrakeStateIdentification::*;
     private import X2CityContract_LightControl::*;
     private import X2CityComponent_LightControl::*;
-    private import X2CityContract_EnergyPath::*;
+    private import X2CityContract_ControlUnit::*;
+    private import X2CityComponent_ControlUnit::*;
     private import X2CityContract_LightPower::*;
     private import X2CityComponent_LightPower::*;
     private import X2CityContract_BatteryControl::*;
@@ -33,8 +34,8 @@ package X2CitySystemArchitecture {
     private import X2CityContract_HmiElectricalInterface::*;
     private import X2CityComponent_HmiControl::*;
     private import X2CityContract_ComputeHardware::*;
-    private import X2CityContract_Compute::*;
-    private import X2CityComponent_Compute::*;
+    private import X2CityContract_ComputePlatform::*;
+    private import X2CityComponent_ComputePlatform::*;
     private import X2CityComponent_ComputeHardware::*;
     private import X2CityComponent_Platform::*;
 
@@ -83,7 +84,7 @@ package X2CitySystemArchitecture {
     alias MotorPhaseElectricalInputPort for X2CityContract_MotorSignalMeasurement::MotorPhaseElectricalInputPort;
     alias MotorPositionEstimation for X2CityComponent_MotorPositionEstimation::MotorPositionEstimation;
     alias MotorControl for X2CityComponent_MotorControl::MotorControl;
-    alias TractionHardware for X2CityComponent_TractionHardware::TractionHardware;
+    alias MotorDriver for X2CityComponent_MotorDriver::MotorDriver;
     alias TractionControl for X2CityComponent_TractionControl::TractionControl;
     alias RiderSettingsRequest for X2CityContract_RidingControl::RiderSettingsRequest;
     alias RidingControl for X2CityComponent_RidingControl::RidingControl;
@@ -104,12 +105,12 @@ package X2CitySystemArchitecture {
     alias FrontLightMode for X2CityContract_LightControl::FrontLightMode;
     alias RearLightMode for X2CityContract_LightControl::RearLightMode;
     alias LightModes for X2CityContract_LightControl::LightModes;
-    alias VehicleElectricalPower for X2CityContract_EnergyPath::VehicleElectricalPower;
     alias LightingPower for X2CityContract_LightPower::LightingPower;
     alias FrontIllumination for X2CityContract_LightControl::FrontIllumination;
     alias RearIllumination for X2CityContract_LightControl::RearIllumination;
     alias BatteryPower for X2CityContract_BatteryControl::BatteryPower;
     alias BatteryPowerPort for X2CityContract_BatteryControl::BatteryPowerPort;
+    alias BatteryPowerInputPort for X2CityContract_BatteryControl::BatteryPowerInputPort;
     alias Octet for X2CityContract_BatteryControl::Octet;
     alias BmsRequestBytesOutputPort for X2CityContract_BatteryControl::BmsRequestBytesOutputPort;
     alias BmsRequestBytesInputPort for X2CityContract_BatteryControl::BmsRequestBytesInputPort;
@@ -128,6 +129,7 @@ package X2CitySystemArchitecture {
     alias IfA003BatteryStateOfCharge for X2CityContract_BatteryControl::IfA003BatteryStateOfCharge;
     alias IfA003BatteryCurrent for X2CityContract_BatteryControl::IfA003BatteryCurrent;
     alias IfA010BatteryPower for X2CityContract_BatteryControl::IfA010BatteryPower;
+    alias IfA010BatteryPowerSupply for X2CityContract_BatteryControl::IfA010BatteryPowerSupply;
     alias BatteryControl for X2CityComponent_BatteryControl::BatteryControl;
     alias BatteryAssembly for X2CityComponent_BatteryAssembly::BatteryAssembly;
     alias BatterySupervision for X2CityComponent_BatterySupervision::BatterySupervision;
@@ -158,8 +160,6 @@ package X2CitySystemArchitecture {
     alias NormalLightRequestInputPort for X2CityContract_LightControl::NormalLightRequestInputPort;
     alias LightModesOutputPort for X2CityContract_LightControl::LightModesOutputPort;
     alias LightModesInputPort for X2CityContract_LightControl::LightModesInputPort;
-    alias VehicleElectricalPowerOutputPort for X2CityContract_EnergyPath::VehicleElectricalPowerOutputPort;
-    alias VehicleElectricalPowerInputPort for X2CityContract_EnergyPath::VehicleElectricalPowerInputPort;
     alias LightingPowerOutputPort for X2CityContract_LightPower::LightingPowerOutputPort;
     alias LightingPowerInputPort for X2CityContract_LightPower::LightingPowerInputPort;
     alias FrontIlluminationOutputPort for X2CityContract_LightControl::FrontIlluminationOutputPort;
@@ -185,15 +185,15 @@ package X2CitySystemArchitecture {
     alias VehicleOperationRequestOutputPort for X2CityContract_HmiControl::VehicleOperationRequestOutputPort;
     alias VehicleOperationRequestInputPort for X2CityContract_HmiControl::VehicleOperationRequestInputPort;
     alias IfA006HmiPowerLockObservation for X2CityContract_HmiControl::IfA006HmiPowerLockObservation;
-    alias ComputeRuntimeInitialization for X2CityContract_Compute::ComputeRuntimeInitialization;
-    alias ComputeRuntimeInitializationOutputPort for X2CityContract_Compute::ComputeRuntimeInitializationOutputPort;
-    alias ComputeRuntimeInitializationInputPort for X2CityContract_Compute::ComputeRuntimeInitializationInputPort;
-    alias ComputeSleepRequest for X2CityContract_Compute::ComputeSleepRequest;
-    alias ComputeSleepRequestOutputPort for X2CityContract_Compute::ComputeSleepRequestOutputPort;
-    alias ComputeSleepRequestInputPort for X2CityContract_Compute::ComputeSleepRequestInputPort;
+    alias ComputeRuntimeInitialization for X2CityContract_ComputePlatform::ComputeRuntimeInitialization;
+    alias ComputeRuntimeInitializationOutputPort for X2CityContract_ComputePlatform::ComputeRuntimeInitializationOutputPort;
+    alias ComputeRuntimeInitializationInputPort for X2CityContract_ComputePlatform::ComputeRuntimeInitializationInputPort;
+    alias ComputeSleepRequest for X2CityContract_ComputePlatform::ComputeSleepRequest;
+    alias ComputeSleepRequestOutputPort for X2CityContract_ComputePlatform::ComputeSleepRequestOutputPort;
+    alias ComputeSleepRequestInputPort for X2CityContract_ComputePlatform::ComputeSleepRequestInputPort;
     alias IfA006VehicleOperationRequest for X2CityContract_HmiControl::IfA006VehicleOperationRequest;
-    alias IfA006ComputeRuntimeInitialization for X2CityContract_Compute::IfA006ComputeRuntimeInitialization;
-    alias IfA006ComputeSleepRequest for X2CityContract_Compute::IfA006ComputeSleepRequest;
+    alias IfA006ComputeRuntimeInitialization for X2CityContract_ComputePlatform::IfA006ComputeRuntimeInitialization;
+    alias IfA006ComputeSleepRequest for X2CityContract_ComputePlatform::IfA006ComputeSleepRequest;
 
     interface def IfA005ActualTractionOutput {
         end producer:ActualTractionOutputPort;
@@ -212,8 +212,6 @@ package X2CitySystemArchitecture {
         part motorPositionEstimation:MotorPositionEstimation;
         port ridingAuthorityIn:RidingAuthorityInputPort;
         port wheelTorqueCommandIn:WheelTorqueCommandInputPort;
-        port tractionElectricalPower:TractionElectricalPowerPort { doc /* Physical bidirectional EnergyPath connection for propulsion and regenerative return. */ }
-        port physicalMotorActuation:PhysicalMotorActuationPort;
         port qualifiedVehicleMotionOut:QualifiedVehicleMotionOutputPort;
         port actualTractionOutputOut:ActualTractionOutputPort;
         port electricalBrakingStateOut:ElectricalBrakingStateOutputPort;
@@ -225,10 +223,6 @@ package X2CitySystemArchitecture {
         port tractionConditionEvidenceOut:TractionConditionEvidenceOutputPort;
         flow ridingAuthorityToTractionControl from ridingAuthorityIn.payload to tractionControl.ridingAuthorityIn.payload;
         flow wheelTorqueCommandToTractionControl from wheelTorqueCommandIn.payload to tractionControl.wheelTorqueCommandIn.payload;
-        interface energyToTractionControl : X2CityContract_EnergyPath::IfA010TractionElectricalPower
-            connect tractionElectricalPower to tractionControl.tractionElectricalPower;
-        interface motorActuationFromTractionControl : X2CityContract_MotorControl::IfA005PhysicalMotorActuation
-            connect tractionControl.physicalMotorActuation to physicalMotorActuation;
         flow hallSignalsToMotorPositionEstimation from hallSignalsIn.hallSignals to motorPositionEstimation.hallSignalsIn.hallSignals;
         flow motorPhaseElectricalToMotorPositionEstimation from motorPhaseElectricalIn.motorPhaseElectrical to motorPositionEstimation.motorPhaseElectricalIn.motorPhaseElectrical;
         interface motorPositionToTractionControl : X2CityContract_MotorPositionProcessing::IfA005MotorPosition
@@ -244,16 +238,11 @@ package X2CitySystemArchitecture {
         flow electricalBrakingFromTractionControl from tractionControl.electricalBrakingStateOut.payload to electricalBrakingStateOut.payload;
     }
 
-    part def EnergyPath { // LE-ENERGY-PATH
-        port batteryPower:BatteryPowerPort { doc /* Physical bidirectional pack-energy connection to BatteryControl. */ }
-        port vehicleElectricalPowerOut:VehicleElectricalPowerOutputPort { doc /* Supplies general distributed vehicle electrical power to a vehicle load. */ }
-        port tractionElectricalPower:TractionElectricalPowerPort { doc /* Physical bidirectional traction-power branch. */ }
-    }
 
 
 
 
-    alias Compute for X2CityComponent_Compute::Compute;
+    alias ComputePlatform for X2CityComponent_ComputePlatform::ComputePlatform;
     alias ComputeHardware for X2CityComponent_ComputeHardware::ComputeHardware;
     alias Platform for X2CityComponent_Platform::Platform;
 
@@ -262,29 +251,37 @@ package X2CitySystemArchitecture {
         part driverInteraction:DriverInteraction;
         part traction:Traction;
         part batteryControl:BatteryControl { doc /* Removable BatteryAssembly and vehicle-host BatterySupervision composite. */ }
-        part energyPath:EnergyPath { doc /* General vehicle electrical-power distribution sibling. */ }
+        part controlUnit:ControlUnit;
         part lightControl:LightControl;
-        part compute:Compute;
-        interface batteryPowerToEnergyPath : IfA010BatteryPower
-            connect batteryControl.batteryPower to energyPath.batteryPower;
-        interface vehicleElectricalPowerToLightControl : IfA010VehicleElectricalPower
-            connect energyPath.vehicleElectricalPowerOut to lightControl.vehicleElectricalPowerIn;
-        interface vehicleElectricalPowerToDriverInteraction : IfA010VehicleElectricalPower
-            connect energyPath.vehicleElectricalPowerOut to driverInteraction.vehicleElectricalPowerIn;
-        interface vehicleElectricalPowerToCompute : IfA010VehicleElectricalPower
-            connect energyPath.vehicleElectricalPowerOut to compute.vehicleElectricalPowerIn;
+        bind traction.tractionControl.motorDriver = controlUnit.motorDriver;
+        allocate batteryControl.batterySupervision to controlUnit.computePlatform;
+        allocate ridingControl.ridingPolicy to controlUnit.computePlatform;
+        allocate ridingControl.currentConsumptionCoordination to controlUnit.computePlatform;
+        allocate driverInteraction.hmiControl.hmiInformationProcessing to controlUnit.computePlatform;
+        allocate driverInteraction.accelerator.positionProcessing to controlUnit.computePlatform;
+        allocate driverInteraction.mechanicalBrakeDetection.stateIdentification to controlUnit.computePlatform;
+        allocate traction.motorPositionEstimation.positionProcessing to controlUnit.computePlatform;
+        allocate traction.motorPositionEstimation.signalMeasurement to controlUnit.motorDriver { doc /* The motor-driver board contributes physical Hall capture; this is a partial hardware contribution, not sole hosting or ownership of the signal-measurement function. */ }
+        allocate traction.motorPositionEstimation.signalMeasurement to controlUnit.computePlatform { doc /* MCU ADC and Hall-capture resources contribute to signal measurement; this is a partial hardware contribution, not sole hosting or ownership of the function. */ }
+        allocate traction.tractionControl.motorControl to controlUnit.computePlatform;
+        allocate lightControl.lightModeSelection to controlUnit.computePlatform;
+        allocate controlUnit.computePlatform.platform to controlUnit.computePlatform;
+        interface batteryPowerToControlUnit : IfA010BatteryPower
+            connect batteryControl.batteryPower to controlUnit.batteryPower;
+        interface lightingSupplyToLightControl : IfA010LightingSupplyPower
+            connect controlUnit.lightingSupplyPowerOut to lightControl.lightingSupplyPowerIn;
+        interface displayPowerFromBattery : IfA010BatteryPowerSupply
+            connect batteryControl.batteryPower to driverInteraction.displayPowerIn;
         interface controllerWakeToCompute : IfA006ControllerWake
-            connect driverInteraction.controllerWakeOut to compute.controllerWakeIn;
+            connect driverInteraction.controllerWakeOut to controlUnit.computePlatform.controllerWakeIn;
         interface vehicleOperationRequestToRidingControl : IfA006VehicleOperationRequest
             connect driverInteraction.vehicleOperationRequestOut to ridingControl.vehicleOperationRequestIn;
         interface computeRuntimeInitializationToRidingControl : IfA006ComputeRuntimeInitialization
-            connect compute.runtimeInitializationOut to ridingControl.runtimeInitializationIn;
+            connect controlUnit.computePlatform.runtimeInitializationOut to ridingControl.runtimeInitializationIn;
         interface ridingControlSleepRequestToCompute : IfA006ComputeSleepRequest
-            connect ridingControl.sleepRequestOut to compute.sleepRequestIn;
-        interface tractionPowerToTraction : IfA010TractionElectricalPower
-            connect energyPath.tractionElectricalPower to traction.tractionElectricalPower;
+            connect ridingControl.sleepRequestOut to controlUnit.computePlatform.sleepRequestIn;
         interface motorPositionToPlatform : X2CityContract_MotorPositionProcessing::IfA005MotorPosition
-            connect traction.motorPositionOut to compute.platform.motorPositionIn;
+            connect traction.motorPositionOut to controlUnit.computePlatform.platform.motorPositionIn;
         interface motorPositionToRidingControl : X2CityContract_MotorPositionProcessing::IfA005MotorPosition
             connect traction.motorPositionOut to ridingControl.motorPositionIn;
         interface brakeToRidingControl : X2CityContract_BrakeStateIdentification::IfA001BrakeLeverState
@@ -292,13 +289,13 @@ package X2CitySystemArchitecture {
         interface brakeToLightControl : X2CityContract_BrakeStateIdentification::IfA001BrakeLeverState
             connect driverInteraction.brakeLeverStateOut to lightControl.brakeLeverStateIn;
         interface brakeHealthToPlatform : X2CityContract_BrakeStateIdentification::IfA008BrakeHealth
-            connect driverInteraction.brakeHealthOut to compute.platform.brakeHealthIn;
+            connect driverInteraction.brakeHealthOut to controlUnit.computePlatform.platform.brakeHealthIn;
         interface temperatureToRidingControl : X2CityContract_TractionControl::IfA008QualifiedTemperature
             connect traction.qualifiedTemperatureOut to ridingControl.qualifiedTemperatureIn;
         interface temperatureToPlatform : X2CityContract_TractionControl::IfA008QualifiedTemperature
-            connect traction.qualifiedTemperatureOut to compute.platform.qualifiedTemperatureIn;
+            connect traction.qualifiedTemperatureOut to controlUnit.computePlatform.platform.qualifiedTemperatureIn;
         interface fastDcLinkVoltageToPlatform : X2CityContract_TractionControl::IfA008FastDcLinkVoltage
-            connect traction.fastDcLinkVoltageOut to compute.platform.fastDcLinkVoltageIn;
+            connect traction.fastDcLinkVoltageOut to controlUnit.computePlatform.platform.fastDcLinkVoltageIn;
         interface tractionConditionToRidingControl : X2CityContract_MotorControl::IfA005TractionConditionEvidence
             connect traction.tractionConditionEvidenceOut to ridingControl.tractionConditionEvidenceIn;
         interface ridingAuthorityToTraction : X2CityContract_RidingControl::IfA004RidingAuthority
@@ -315,7 +312,6 @@ package X2CitySystemArchitecture {
             connect batteryControl.batteryStatusOut to ridingControl.batteryStatusIn;
         interface batteryLimitsToRidingControl : X2CityContract_BatteryControl::IfA003BatteryOperatingLimits
             connect batteryControl.batteryOperatingLimitsOut to ridingControl.batteryOperatingLimitsIn;
-        interface stateOfChargeToRidingControl : X2CityContract_BatteryControl::IfA003BatteryStateOfCharge
         interface actualTractionOutputToRidingControl : X2CityContract_MotorControl::IfA005ActualTractionOutput
             connect traction.actualTractionOutputOut to ridingControl.actualTractionOutputIn;
     }
@@ -332,7 +328,7 @@ package X2CitySystemArchitecture {
     // IF-A-001: qualified rider inputs and traction-owned motion feed RidingControl once.
     flow ifA001AcceleratorToRidingControl from x2CityVehicle.epcs.driverInteraction.acceleratorPositionOut.acceleratorPosition to x2CityVehicle.epcs.ridingControl.acceleratorPositionIn.acceleratorPosition;
     flow ifA001VehicleMotionToRidingControl from x2CityVehicle.epcs.traction.qualifiedVehicleMotionOut.payload to x2CityVehicle.epcs.ridingControl.qualifiedVehicleMotionIn.payload;
-    flow ifA001AcceleratorToPlatform from x2CityVehicle.epcs.driverInteraction.acceleratorHealthOut.qualification to x2CityVehicle.epcs.compute.platform.acceleratorHealthIn.qualification;
+    flow ifA001AcceleratorToPlatform from x2CityVehicle.epcs.driverInteraction.acceleratorHealthOut.qualification to x2CityVehicle.epcs.controlUnit.computePlatform.platform.acceleratorHealthIn.qualification;
 
     // IF-A-002: HMI settings request remains qualified; active settings are internal RidingControl state.
     interface ifA002HmiToRidingControl : X2CityContract_RidingControl::IfA002RiderSettingsRequest
@@ -375,16 +371,16 @@ package X2CityComponent_X2CityMCU {
     private import X2CityComponent_DriverInteraction::*;
     private import X2CityComponent_Traction::*;
     private import X2CityComponent_BatteryControl::*;
-    private import X2CityComponent_EnergyPath::*;
+    private import X2CityComponent_ControlUnit::*;
     private import X2CityContract_BatteryControl::*;
     private import X2CityComponent_LightControl::*;
-    private import X2CityContract_EnergyPath::*;
+    private import X2CityContract_ControlUnit::*;
     private import X2CityContract_MotorControl::*;
     private import X2CityContract_MotorPositionProcessing::*;
     private import X2CityContract_TractionControl::*;
     private import X2CityContract_BrakeStateIdentification::*;
-    private import X2CityComponent_Compute::*;
-    private import X2CityContract_Compute::*;
+    private import X2CityComponent_ComputePlatform::*;
+    private import X2CityContract_ComputePlatform::*;
     private import X2CityContract_ComputeHardware::*;
     private import X2CityContract_RidingControl::*;
     private import X2CityContract_LightControl::*;
@@ -395,29 +391,37 @@ package X2CityComponent_X2CityMCU {
         part driverInteraction:DriverInteraction;
         part traction:Traction;
         part batteryControl:BatteryControl { doc /* Removable pack and vehicle-host battery supervision composite. */ }
-        part energyPath:EnergyPath { doc /* General vehicle electrical-power distribution sibling of BatteryControl. */ }
+        part controlUnit:ControlUnit;
         part lightControl:LightControl;
-        part compute:Compute;
-        interface batteryPowerToEnergyPath : IfA010BatteryPower
-            connect batteryControl.batteryPower to energyPath.batteryPower;
-        interface vehicleElectricalPowerToLightControl : IfA010VehicleElectricalPower
-            connect energyPath.vehicleElectricalPowerOut to lightControl.vehicleElectricalPowerIn;
-        interface vehicleElectricalPowerToDriverInteraction : IfA010VehicleElectricalPower
-            connect energyPath.vehicleElectricalPowerOut to driverInteraction.vehicleElectricalPowerIn;
-        interface vehicleElectricalPowerToCompute : IfA010VehicleElectricalPower
-            connect energyPath.vehicleElectricalPowerOut to compute.vehicleElectricalPowerIn;
+        bind traction.tractionControl.motorDriver = controlUnit.motorDriver;
+        allocate batteryControl.batterySupervision to controlUnit.computePlatform;
+        allocate ridingControl.ridingPolicy to controlUnit.computePlatform;
+        allocate ridingControl.currentConsumptionCoordination to controlUnit.computePlatform;
+        allocate driverInteraction.hmiControl.hmiInformationProcessing to controlUnit.computePlatform;
+        allocate driverInteraction.accelerator.positionProcessing to controlUnit.computePlatform;
+        allocate driverInteraction.mechanicalBrakeDetection.stateIdentification to controlUnit.computePlatform;
+        allocate traction.motorPositionEstimation.positionProcessing to controlUnit.computePlatform;
+        allocate traction.motorPositionEstimation.signalMeasurement to controlUnit.motorDriver { doc /* The motor-driver board contributes physical Hall capture; this is a partial hardware contribution, not sole hosting or ownership of the signal-measurement function. */ }
+        allocate traction.motorPositionEstimation.signalMeasurement to controlUnit.computePlatform { doc /* MCU ADC and Hall-capture resources contribute to signal measurement; this is a partial hardware contribution, not sole hosting or ownership of the function. */ }
+        allocate traction.tractionControl.motorControl to controlUnit.computePlatform;
+        allocate lightControl.lightModeSelection to controlUnit.computePlatform;
+        allocate controlUnit.computePlatform.platform to controlUnit.computePlatform;
+        interface batteryPowerToControlUnit : IfA010BatteryPower
+            connect batteryControl.batteryPower to controlUnit.batteryPower;
+        interface lightingSupplyToLightControl : IfA010LightingSupplyPower
+            connect controlUnit.lightingSupplyPowerOut to lightControl.lightingSupplyPowerIn;
+        interface displayPowerFromBattery : IfA010BatteryPowerSupply
+            connect batteryControl.batteryPower to driverInteraction.displayPowerIn;
         interface controllerWakeToCompute : IfA006ControllerWake
-            connect driverInteraction.controllerWakeOut to compute.controllerWakeIn;
+            connect driverInteraction.controllerWakeOut to controlUnit.computePlatform.controllerWakeIn;
         interface vehicleOperationRequestToRidingControl : IfA006VehicleOperationRequest
             connect driverInteraction.vehicleOperationRequestOut to ridingControl.vehicleOperationRequestIn;
         interface computeRuntimeInitializationToRidingControl : IfA006ComputeRuntimeInitialization
-            connect compute.runtimeInitializationOut to ridingControl.runtimeInitializationIn;
+            connect controlUnit.computePlatform.runtimeInitializationOut to ridingControl.runtimeInitializationIn;
         interface ridingControlSleepRequestToCompute : IfA006ComputeSleepRequest
-            connect ridingControl.sleepRequestOut to compute.sleepRequestIn;
-        interface tractionPowerToTraction : IfA010TractionElectricalPower
-            connect energyPath.tractionElectricalPower to traction.tractionElectricalPower;
+            connect ridingControl.sleepRequestOut to controlUnit.computePlatform.sleepRequestIn;
         interface motorPositionToPlatform : IfA005MotorPosition
-            connect traction.motorPositionOut to compute.platform.motorPositionIn;
+            connect traction.motorPositionOut to controlUnit.computePlatform.platform.motorPositionIn;
         interface motorPositionToRidingControl : IfA005MotorPosition
             connect traction.motorPositionOut to ridingControl.motorPositionIn;
         interface brakeToRidingControl : IfA001BrakeLeverState
@@ -425,11 +429,11 @@ package X2CityComponent_X2CityMCU {
         interface brakeToLightControl : IfA001BrakeLeverState
             connect driverInteraction.brakeLeverStateOut to lightControl.brakeLeverStateIn;
         interface brakeHealthToPlatform : IfA008BrakeHealth
-            connect driverInteraction.brakeHealthOut to compute.platform.brakeHealthIn;
+            connect driverInteraction.brakeHealthOut to controlUnit.computePlatform.platform.brakeHealthIn;
         interface acceleratorToRidingControl : IfA001AcceleratorPosition
             connect driverInteraction.acceleratorPositionOut to ridingControl.acceleratorPositionIn;
         interface acceleratorHealthToPlatform : IfA008AcceleratorHealth
-            connect driverInteraction.acceleratorHealthOut to compute.platform.acceleratorHealthIn;
+            connect driverInteraction.acceleratorHealthOut to controlUnit.computePlatform.platform.acceleratorHealthIn;
         interface settingsToRidingControl : IfA002RiderSettingsRequest
             connect driverInteraction.ridingSettingsOut to ridingControl.hmiRiderSettingsRequestIn;
         interface reportableErrorCodesToDriverInteraction : IfA006ReportableErrorCodes
@@ -453,9 +457,9 @@ package X2CityComponent_X2CityMCU {
         interface temperatureToRidingControl : IfA008QualifiedTemperature
             connect traction.qualifiedTemperatureOut to ridingControl.qualifiedTemperatureIn;
         interface temperatureToPlatform : IfA008QualifiedTemperature
-            connect traction.qualifiedTemperatureOut to compute.platform.qualifiedTemperatureIn;
+            connect traction.qualifiedTemperatureOut to controlUnit.computePlatform.platform.qualifiedTemperatureIn;
         interface fastDcLinkVoltageToPlatform : IfA008FastDcLinkVoltage
-            connect traction.fastDcLinkVoltageOut to compute.platform.fastDcLinkVoltageIn;
+            connect traction.fastDcLinkVoltageOut to controlUnit.computePlatform.platform.fastDcLinkVoltageIn;
         interface tractionConditionToRidingControl : IfA005TractionConditionEvidence
             connect traction.tractionConditionEvidenceOut to ridingControl.tractionConditionEvidenceIn;
         interface actualTractionOutputToRidingControl : IfA005ActualTractionOutput
@@ -464,6 +468,5 @@ package X2CityComponent_X2CityMCU {
             connect batteryControl.batteryStatusOut to ridingControl.batteryStatusIn;
         interface batteryLimitsToRidingControl : IfA003BatteryOperatingLimits
             connect batteryControl.batteryOperatingLimitsOut to ridingControl.batteryOperatingLimitsIn;
-        interface stateOfChargeToRidingControl : IfA003BatteryStateOfCharge
     }
 }

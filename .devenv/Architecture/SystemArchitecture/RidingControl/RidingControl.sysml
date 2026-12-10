@@ -92,7 +92,7 @@ package X2CityComponent_RidingControl {
     private import X2CityContract_MotorPositionProcessing::*;
     private import X2CityContract_BatteryControl::*;
     private import X2CityContract_LightControl::*;
-    private import X2CityContract_Compute::*;
+    private import X2CityContract_ComputePlatform::*;
     private import X2CityContract_HmiControl::*;
     private import X2CityComponent_RidingPolicy::*;
     private import X2CityComponent_CurrentConsumptionCoordination::*;

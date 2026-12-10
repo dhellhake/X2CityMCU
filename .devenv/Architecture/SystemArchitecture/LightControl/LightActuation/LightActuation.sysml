@@ -1,7 +1,7 @@
 package X2CityComponent_LightActuation {
     private import X2CitySharedContracts::*;
     private import X2CityContract_LightControl::*;
-    private import X2CityContract_EnergyPath::*;
+    private import X2CityContract_ControlUnit::*;
     private import X2CityContract_LightPower::*;
     private import X2CityComponent_LightPower::*;
 
@@ -10,12 +10,12 @@ package X2CityComponent_LightActuation {
         part lightPower:LightPower;
         port lightModesIn:LightModesInputPort;
         port lightingAvailabilityIn:LightingAvailabilityInputPort { doc /* Delegates the budget-derived operational constraint to LightPower, independent of software mode selection. */ }
-        port vehicleElectricalPowerIn:VehicleElectricalPowerInputPort { doc /* Receives LightControl's delegated distributed vehicle electrical energy for LightPower. */ }
+        port lightingSupplyPowerIn:LightingSupplyPowerInputPort { doc /* Receives LightControl's delegated distributed vehicle electrical energy for LightPower. */ }
         port lightingPowerIn:LightingPowerInputPort { doc /* Internal-facing consumption port fed only by LightPower; it is not an additional external supply boundary. */ }
         port frontIlluminationOut:FrontIlluminationOutputPort;
         port rearIlluminationOut:RearIlluminationOutputPort;
         flow lightingAvailabilityToLightPower from lightingAvailabilityIn.lightingAvailability to lightPower.lightingAvailabilityIn.lightingAvailability;
-        flow vehicleElectricalPowerToLightPower from vehicleElectricalPowerIn.vehicleElectricalPower to lightPower.vehicleElectricalPowerIn.vehicleElectricalPower;
+        flow vehicleElectricalPowerToLightPower from lightingSupplyPowerIn.lightingSupplyPower to lightPower.lightingSupplyPowerIn.lightingSupplyPower;
         interface lightingPowerFromLightPower : IfA010LightingPower
             connect lightPower.lightingPowerOut to lightingPowerIn;
     }

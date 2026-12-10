@@ -45,7 +45,7 @@ package X2CitySpecification_HmiElectricalInterface_Requirements {
             [REQ-SYS-PWR-001](../../../../Specification/PowerStartupAndFaults.sysml),
             [REQ-SYS-HSI-002](../../../../Specification/SystemHardwareSoftwareInterface.sysml); governing
             sibling interface
-            [REQ-SYS-CMPH-001](../../../../Compute/ComputeHardware/Specification/Requirements.sysml);
+            [REQ-SYS-CMPH-001](../../../../ControlUnit/ComputePlatform/ComputeHardware/Specification/Requirements.sysml);
             `CON-012`, `IF-EPCS-006`, `HW-I-001`;
             [VD18MT reference](../../HMIControl.md#vd18mt-device-reference-vd18mt-tongsheng-uart-interface).
             Planned verification / remaining gate: `T-HW`, `T-FI`, `T-SYS`: exercise the on action from

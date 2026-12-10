@@ -13,7 +13,6 @@ package X2CityComponent_DriverInteraction {
     private import X2CityContract_BatteryControl::*;
     private import X2CityContract_MotorControl::*;
     private import X2CityContract_HmiControl::*;
-    private import X2CityContract_EnergyPath::*;
     private import X2CityContract_ComputeHardware::*;
 
     port def DriverElectricalConnectionPort {
@@ -40,7 +39,7 @@ package X2CityComponent_DriverInteraction {
         port batteryCurrentIn:BatteryCurrentInputPort { doc /* Receives qualified signed pack current for HMI rider-information encoding. */ }
         port vehicleMotionIn:QualifiedVehicleMotionInputPort { doc /* Receives qualified Traction vehicle motion for HMI rider-information encoding. */ }
         port vehicleOperationRequestOut:VehicleOperationRequestOutputPort { doc /* Forwards HMIControl's qualified physical On/Off request to RidingControl, independent of UART state. */ }
-        port vehicleElectricalPowerIn:VehicleElectricalPowerInputPort { doc /* Receives EnergyPath supply for the display on/off function, available while MCU software sleeps. */ }
+        port displayPowerIn:BatteryPowerInputPort { doc /* Receives direct protected battery power for the VD18MT display, independently of MCU startup and sleep. */ }
         port controllerWakeOut:ControllerWakeOutputPort { doc /* Forwards the conditioned hardware wake to Compute independently of UART or running software. */ }
         flow acceleratorSignalToFunction from driverElectricalConnection.acceleratorConnection.signal to accelerator.electricalSignalIn.signal;
         flow brakeSignalToFunction from driverElectricalConnection.brakeLeverConnection.signal to mechanicalBrakeDetection.brakeElectricalSignalIn.signal;
@@ -59,7 +58,7 @@ package X2CityComponent_DriverInteraction {
         flow batteryCurrentToHmi from batteryCurrentIn.signedPackCurrentAmperes to hmiControl.batteryCurrentIn.signedPackCurrentAmperes;
         flow vehicleMotionToHmi from vehicleMotionIn.payload to hmiControl.vehicleMotionIn.payload;
         flow operationRequestFromHmi from hmiControl.vehicleOperationRequestOut.request to vehicleOperationRequestOut.request;
-        flow powerToHmi from vehicleElectricalPowerIn.vehicleElectricalPower to hmiControl.vehicleElectricalPowerIn.vehicleElectricalPower;
+        flow displayPowerToHmi from displayPowerIn.batteryPower to hmiControl.displayPowerIn.batteryPower;
         flow conditionedWakeFromHmi from hmiControl.controllerWakeOut.controllerWake to controllerWakeOut.controllerWake;
     }
 }

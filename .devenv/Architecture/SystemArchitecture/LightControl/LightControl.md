@@ -1,6 +1,6 @@
 # LightControl
 
-`LE-LIGHT-CONTROL` composes software [LightModeSelection](LightModeSelection/LightModeSelection.md) (`LE-LIGHT-POLICY`) and logical hardware [LightActuation](LightActuation/LightActuation.md) (`LE-LAMP-HW`). `LightPower` (`LE-LIGHT-POWER`) is contained within LightActuation and owns its lighting supply. [Canonical system requirements](LightControl.md) remain the end-to-end contract; vehicle electrical power is an external boundary supplied through LE-ENERGY-PATH.
+`LE-LIGHT-CONTROL` composes software [LightModeSelection](LightModeSelection/LightModeSelection.md) (`LE-LIGHT-POLICY`) and logical hardware [LightActuation](LightActuation/LightActuation.md) (`LE-LAMP-HW`). `LightPower` (`LE-LIGHT-POWER`) is contained within LightActuation and owns its lighting supply. [Canonical system requirements](LightControl.md) remain the end-to-end contract; nominal 12 V lighting supply is an external boundary supplied through ControlUnit's AuxiliaryPowerSupply.
 
 ```mermaid
 flowchart TD
@@ -14,7 +14,7 @@ flowchart TD
     A -->|lighting availability| P
 ```
 
-EnergyPath → Energy → LightControl → LightActuation → LightPower; LightPower supplies LightActuation internally. CurrentConsumptionCoordination → RidingControl → LightControl → LightActuation → LightPower carries qualified lighting availability as a budget-derived operational constraint on physical supply, independently of LightModeSelection. Qualified available neither proves physical supply nor lamp output.
+ControlUnit → AuxiliaryPowerSupply → LightControl → LightActuation → LightPower; LightPower supplies LightActuation internally. CurrentConsumptionCoordination → RidingControl → LightControl → LightActuation → LightPower carries qualified lighting availability as a budget-derived operational constraint on physical supply, independently of LightModeSelection. Qualified available neither proves physical supply nor lamp output.
 
 | Port | Meaning | Owner |
 | --- | --- | --- |
@@ -23,8 +23,7 @@ EnergyPath → Energy → LightControl → LightActuation → LightPower; LightP
 | `electricalBrakingStateIn` | Actual motor-braking state from Traction | LightModeSelection |
 | `lightModesOut` / `lightModesIn` | Front On/Off and rear Off/Dim/Full intent | LightModeSelection → LightActuation |
 | `lightingAvailabilityIn` | Qualified budget-derived operational constraint; delegated through LightControl and LightActuation to LightPower | CurrentConsumptionCoordination → RidingControl → LightControl → LightActuation → LightPower |
-| `vehicleElectricalPowerIn` | Distributed vehicle electrical energy at the LightControl boundary | LE-ENERGY-PATH → LightControl |
-| `vehicleElectricalPowerOut` | Electrical energy delegated by LE-ENERGY-PATH toward lighting supply | LE-ENERGY-PATH |
+| `lightingSupplyPowerIn` | Nominal 12 V lighting supply at the LightControl boundary | ControlUnit `lightingSupplyPowerOut` → LightControl |
 | `lightingPowerOut` | Lighting power provided by LightPower to the owned actuation path | LightPower → LightActuation |
 | `frontIlluminationOut` / `rearIlluminationOut` | Physical illumination results | LightActuation |
 
@@ -34,7 +33,7 @@ Actual electrical braking includes rollback retardation and constant-speed desce
 
 ## Light control requirements
 
-**Type:** System Requirement. **Target:** `LE-LIGHT-CONTROL`. **Status:** Draft. The end-to-end logical function comprises [LightModeSelection](LightModeSelection/LightModeSelection.md) (`LE-LIGHT-POLICY`) and [LightActuation](LightActuation/LightActuation.md) (`LE-LAMP-HW`). LightPower (`LE-LIGHT-POWER`) is owned within LightActuation; vehicle electrical energy remains an external distributed boundary through LE-ENERGY-PATH. Electrical protection remains governed by [AUX-001](../Specification/AuxiliaryContinuity.sysml).
+**Type:** System Requirement. **Target:** `LE-LIGHT-CONTROL`. **Status:** Draft. The end-to-end logical function comprises [LightModeSelection](LightModeSelection/LightModeSelection.md) (`LE-LIGHT-POLICY`) and [LightActuation](LightActuation/LightActuation.md) (`LE-LAMP-HW`). LightPower (`LE-LIGHT-POWER`) is owned within LightActuation; vehicle electrical energy remains an external distributed boundary through ControlUnit. Electrical protection remains governed by [AUX-001](../Specification/AuxiliaryContinuity.sysml).
 
 The illumination and brake-priority obligations below are subject to qualified lighting availability under LGT-010 and to available supply and protection; mode-selection intent and request retention remain independent of that physical constraint.
 

@@ -1,5 +1,5 @@
-package X2CitySpecification_TractionHardware_Requirements {
-    private import X2CityComponent_TractionHardware::TractionHardware;
+package X2CitySpecification_MotorDriver_Requirements {
+    private import X2CityComponent_MotorDriver::MotorDriver;
     private import RequirementTypes::*;
 
     requirement <'REQ-SYS-TRQHW-001'> tractionBridgeAndStageEvidence : AbstractHardwareRequirement {
@@ -7,7 +7,7 @@ package X2CitySpecification_TractionHardware_Requirements {
             Original source:
             .devenv/Architecture/SystemArchitecture/Traction/TractionControl/TractionHardware/TractionHardware.md#req-sys-trqhw-001
             (line 10).
-            Original target: LE-TRACTION-HW.
+            Original target: LE-TRACTION-HW; current target: MotorDriver (LE-TRACTION-HW).
             Original type: Abstract Hardware Requirement.
             Status: Draft.
             ID: <a id="req-sys-trqhw-001"></a>`REQ-SYS-TRQHW-001` **Draft successor allocation; refined
@@ -15,14 +15,15 @@ package X2CitySpecification_TractionHardware_Requirements {
             Original obligation column: Requirement
             Derived from: `REQ-SYS-HSI-004`, `REQ-SYS-HSI-009`, `REQ-SYS-ENE-002`, `REQ-SYS-ENE-003`; owner
             allocation decision 2026-10-02.
+            Derived from: [REQ-SYS-CU-001](../../Specification/Requirements.sysml).
             Planned verification and remaining gate: `I`, `A`, `T-FI`, `T-SYS`: DC-link
             scale/latency/window, lost voltage path, high-modulation blind zones, fault shutdown, stage
             evidence, externally driven wheel and requested-zero physical outcome. Current
             polarity/scale/window/epoch verification remains `REQ-SYS-MSM-001`. Limits, timing/headroom,
             coverage and physical acceptance remain gates.
         */
-        subject owner:TractionHardware =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.traction.tractionControl.tractionHardware;
+        subject owner:MotorDriver =
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.motorDriver;
         require constraint {
             doc /*
                 `LE-TRACTION-HW` shall provide the complementary three-phase bridge, locally observed
@@ -35,7 +36,7 @@ package X2CitySpecification_TractionHardware_Requirements {
             */
         }
     }
-    satisfy tractionBridgeAndStageEvidence by X2CitySystemArchitecture::x2CityVehicle.epcs.traction.tractionControl.tractionHardware;
+    satisfy tractionBridgeAndStageEvidence by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.motorDriver;
 
     requirement <'REQ-SYS-TRQHW-002'> independentTractionHardwareInhibit : AbstractHardwareRequirement {
         doc /*
@@ -43,7 +44,7 @@ package X2CitySpecification_TractionHardware_Requirements {
             Original source:
             .devenv/Architecture/SystemArchitecture/Traction/TractionControl/TractionHardware/TractionHardware.md#req-sys-trqhw-002
             (line 11).
-            Original target: LE-TRACTION-HW.
+            Original target: LE-TRACTION-HW; current target: MotorDriver (LE-TRACTION-HW).
             Original type: Abstract Hardware Requirement.
             Status: Draft.
             ID: <a id="req-sys-trqhw-002"></a>`REQ-SYS-TRQHW-002` **Draft successor allocation; relocated**
@@ -55,8 +56,8 @@ package X2CitySpecification_TractionHardware_Requirements {
             power cycle. Measure PWM inputs, inhibit indication and physical energy
             outcome. Component selection, thresholds, coverage and response remain gates.
         */
-        subject owner:TractionHardware =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.traction.tractionControl.tractionHardware;
+        subject owner:MotorDriver =
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.motorDriver;
         require constraint {
             doc /*
                 `LE-TRACTION-HW` shall realize the established traction-HSI six-gate `PERMIT`/inhibit
@@ -72,14 +73,14 @@ package X2CitySpecification_TractionHardware_Requirements {
             */
         }
     }
-    satisfy independentTractionHardwareInhibit by X2CitySystemArchitecture::x2CityVehicle.epcs.traction.tractionControl.tractionHardware;
+    satisfy independentTractionHardwareInhibit by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.motorDriver;
 
     requirement <'REQ-SYS-TRQHW-003'> tractionTemperatureAndRailEvidence : AbstractHardwareRequirement {
         doc /*
             Original source:
             .devenv/Architecture/SystemArchitecture/Traction/TractionControl/TractionHardware/TractionHardware.md#req-sys-trqhw-003
             (line 12).
-            Original target: LE-TRACTION-HW.
+            Original target: LE-TRACTION-HW; current target: MotorDriver (LE-TRACTION-HW).
             Original type: Abstract Hardware Requirement.
             Status: Draft.
             ID: <a id="req-sys-trqhw-003"></a>`REQ-SYS-TRQHW-003` **Draft**
@@ -91,8 +92,8 @@ package X2CitySpecification_TractionHardware_Requirements {
             preservation. Sensing circuits, calibration, thresholds, settling, detection coverage and time
             budgets remain gates.
         */
-        subject owner:TractionHardware =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.traction.tractionControl.tractionHardware;
+        subject owner:MotorDriver =
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.motorDriver;
         require constraint {
             doc /*
                 `LE-TRACTION-HW` shall provide source-identified physical evidence for traction-board/motor
@@ -102,14 +103,14 @@ package X2CitySpecification_TractionHardware_Requirements {
             */
         }
     }
-    satisfy tractionTemperatureAndRailEvidence by X2CitySystemArchitecture::x2CityVehicle.epcs.traction.tractionControl.tractionHardware;
+    satisfy tractionTemperatureAndRailEvidence by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.motorDriver;
 
     requirement <'REQ-SYS-TRQHW-004'> hardwareExcitationProtectionPriority : AbstractHardwareRequirement {
         doc /*
             Original source:
             .devenv/Architecture/SystemArchitecture/Traction/TractionControl/TractionHardware/TractionHardware.md#req-sys-trqhw-004
             (line 13).
-            Original target: LE-TRACTION-HW.
+            Original target: LE-TRACTION-HW; current target: MotorDriver (LE-TRACTION-HW).
             Original type: Abstract Hardware Requirement.
             Status: Draft.
             ID: <a id="req-sys-trqhw-004"></a>`REQ-SYS-TRQHW-004` **Draft**
@@ -121,8 +122,8 @@ package X2CitySpecification_TractionHardware_Requirements {
             stage-evidence mismatch and qualified inhibited-state retention without MCU execution.
             Thresholds, response budgets, coverage and physical acceptance remain gates.
         */
-        subject owner:TractionHardware =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.traction.tractionControl.tractionHardware;
+        subject owner:MotorDriver =
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.motorDriver;
         require constraint {
             doc /*
                 `LE-TRACTION-HW` shall give `PhaseExcitationCommand.actuationInhibited` and each independent
@@ -136,14 +137,14 @@ package X2CitySpecification_TractionHardware_Requirements {
             */
         }
     }
-    satisfy hardwareExcitationProtectionPriority by X2CitySystemArchitecture::x2CityVehicle.epcs.traction.tractionControl.tractionHardware;
+    satisfy hardwareExcitationProtectionPriority by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.motorDriver;
 
     requirement <'REQ-SYS-TRQDC-003'> appliedBridgeModulationEvidence : AbstractHardwareRequirement {
         doc /*
             Original source:
             .devenv/Architecture/SystemArchitecture/Traction/TractionControl/TractionHardware/TractionHardware.md#req-sys-trqdc-003
             (line 14).
-            Original target: LE-TRACTION-HW.
+            Original target: LE-TRACTION-HW; current target: MotorDriver (LE-TRACTION-HW).
             Original type: Abstract Hardware Requirement.
             Status: Draft.
             ID: <a id="req-sys-trqdc-003"></a>`REQ-SYS-TRQDC-003` **Draft**
@@ -154,8 +155,8 @@ package X2CitySpecification_TractionHardware_Requirements {
             evidence. Transistor switching is not claimed as directly sensed; timing, observability and
             reconstruction error remain acceptance gates.
         */
-        subject owner:TractionHardware =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.traction.tractionControl.tractionHardware;
+        subject owner:MotorDriver =
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.motorDriver;
         require constraint {
             doc /*
                 `LE-TRACTION-HW` shall provide MotorControl qualified evidence of applied bridge modulation
@@ -167,6 +168,6 @@ package X2CitySpecification_TractionHardware_Requirements {
             */
         }
     }
-    satisfy appliedBridgeModulationEvidence by X2CitySystemArchitecture::x2CityVehicle.epcs.traction.tractionControl.tractionHardware;
+    satisfy appliedBridgeModulationEvidence by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.motorDriver;
 
 }

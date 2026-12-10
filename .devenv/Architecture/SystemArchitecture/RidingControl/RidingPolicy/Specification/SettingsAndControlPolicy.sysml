@@ -339,7 +339,7 @@ package X2CitySpecification_RidingPolicy_SettingsAndControlPolicy {
             Derived from: [REQ-SYS-CTL-005](SettingsAndControlPolicy.sysml),
             [REQ-SYS-TRQACT-003](../../../Traction/TractionControl/MotorControl/Specification/Requirements.sysml),
             [REQ-SYS-PWR-003](../../../Specification/PowerStartupAndFaults.sysml); execution sibling
-            contract [REQ-SYS-PLT-005](../../../Compute/Platform/Specification/Requirements.sysml).
+            contract [REQ-SYS-PLT-005](../../../ControlUnit/ComputePlatform/Platform/Specification/Requirements.sysml).
             Planned verification / acceptance: `T-SW`, `T-FI`, `T-SYS`: vary explicit Off qualification and
             physical sleep permission independently; verify false, missing, invalid, stale or changed
             evidence revokes/cancels and only their current qualified conjunction grants. Verify expiry,
@@ -379,7 +379,7 @@ package X2CitySpecification_RidingPolicy_SettingsAndControlPolicy {
             Derived from: [REQ-SYS-STA-001](../../../Specification/PowerStartupAndFaults.sysml),
             [REQ-SYS-STA-006](../../../Specification/PowerStartupAndFaults.sysml),
             [REQ-SYS-FLT-011](../../../Specification/PowerStartupAndFaults.sysml); runtime sibling contract
-            [REQ-SYS-PLT-003](../../../Compute/Platform/Specification/Requirements.sysml), current HMI
+            [REQ-SYS-PLT-003](../../../ControlUnit/ComputePlatform/Platform/Specification/Requirements.sysml), current HMI
             request input
             [REQ-SYS-CMP-001](../../../DriverInteraction/HMIControl/Specification/Requirements.sysml).
             Planned verification / acceptance: `T-SW`, `T-FI`, `T-SYS`: test On before sleep entry, wake

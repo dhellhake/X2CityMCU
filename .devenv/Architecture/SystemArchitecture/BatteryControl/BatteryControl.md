@@ -1,6 +1,6 @@
 # BatteryControl
 
-`LE-BATTERY-CONTROL` is an `LE-EPCS` child. It contains the owner-built physical `BatteryAssembly` (`Cells` plus the supplied `Bms` hardware and vendor firmware) and the vehicle-host `BatterySupervision` logical responsibility for reading and qualifying BMS information and determining capability. The energy wrapper is retired; `LE-ENERGY-PATH` is an EPCS sibling. BatteryControl supplies qualified battery information and capability; it does not own motor-controller enforcement or vehicle-wide physical protection.
+`LE-BATTERY-CONTROL` is an `LE-EPCS` child. It contains the owner-built physical `BatteryAssembly` (`Cells` plus the supplied `Bms` hardware and vendor firmware) and the vehicle-host `BatterySupervision` logical responsibility for reading and qualifying BMS information and determining capability. The retired EnergyPath wrapper is replaced by the ControlUnit allocation; BatteryControl supplies battery power to its ControlUnit sibling. BatteryControl supplies qualified battery information and capability; it does not own motor-controller enforcement or vehicle-wide physical protection.
 
 ## Requirement review status
 
@@ -11,7 +11,7 @@ Dominik (project owner) approved the 65 then-current canonical requirements and 
 ```mermaid
 flowchart LR
   EPCS[LE-EPCS] --> BC[LE-BATTERY-CONTROL]
-  EPCS --> EP[LE-ENERGY-PATH]
+  EPCS --> CU[LE-CONTROL-UNIT]
   BC --> PBA[BatteryAssembly]
   PBA --> Cells[Cells]
   PBA --> Bms[Bms: supplied HW + vendor FW]
@@ -26,7 +26,8 @@ flowchart LR
   RidingControl --> RCC[CurrentConsumptionCoordination]
   BS -->|batteryCurrentOut| RCC
   BS -->|batteryCurrentOut| HMI
-  BC <-->|batteryPower| EP
+  BC <-->|batteryPower| CU[LE-CONTROL-UNIT]
+  BC -->|batteryPower| DI[DriverInteraction / HMIControl / VD18MT]
 ```
 
 BatteryControl publishes its scalar outputs as direct value/qualification pairs, with no intermediate payload wrapper:
@@ -45,7 +46,7 @@ Each value and its qualification are published coherently and qualify independen
 
 | Port or internal exchange | Mandatory members / consumer | Requirement source |
 |---|---|---|
-| `batteryPower` ↔ `LE-ENERGY-PATH` | physical pack energy only; energy-path protection and generated/residual energy remain EPCS responsibility | [BMS-004](../Specification/BatteryControl.sysml), [BMS-005](../Specification/BatteryControl.sysml), [BMS-009](../Specification/BatteryControl.sysml) |
+| `batteryPower` ↔ `LE-CONTROL-UNIT`; → DriverInteraction / HMIControl (VD18MT) | BMS-protected physical pack energy supplied directly to both consumers; protection and generated/residual energy remain EPCS responsibility | [BMS-004](../Specification/BatteryControl.sysml), [BMS-005](../Specification/BatteryControl.sysml), [BMS-009](../Specification/BatteryControl.sysml) |
 | `batteryStatusOut` → `LE-RIDING` | Exactly three independent `QualifiedBoolean` fields: `batteryFault.{value, qualification}`, `mosDisabledWarning.{value, qualification}`, and `lowDischargeVoltageWarning.{value, qualification}`. Qualified true/false means known present/absent; Unqualified means unknown and its value is ignored. `batteryFault` is known true when any recognized current fault cause is known present (including BMS errors, startup mismatch, or required-data failure), known false only when all applicable fault assessments conclude absence, and otherwise unknown. The MOS warning is qualified only when both charge/discharge path states are qualified; true if either is disabled, false if both are enabled. The low-voltage warning uses all fourteen qualified group voltages and the qualified discharge cutoff: true at or below cutoff, false above, otherwise unknown. These are reporting-only current conditions. RidingControl maps qualified-true `batteryFault` to 0x07 and either qualified-true warning to deduplicated 0x01; HMIControl cycles all current codes including 0x01. No inference of isolation. | [BMS-010](Specification/Reporting.sysml), [BATSUP-028](BatterySupervision/Specification/Reporting.sysml), [BMS-007](Specification/OperatingPolicy.sysml), [BatterySupervision fault handling](BatterySupervision/Specification/FaultHandling.sysml), [BatterySupervision reporting](BatterySupervision/Specification/Reporting.sysml), [HMI-007](../DriverInteraction/HMIControl/Specification/Requirements.sysml) |
 | `batteryOperatingLimitsOut` → `LE-RIDING` | direct `dischargeCurrentLimitAmperes.{value, qualification}` and `regenerativeChargeCurrentLimitAmperes.{value, qualification}` pairs; independent discharge and regenerative-charge branch qualification; applicable shared checks are internal and included in every dependent branch; finite, nonnegative effective current ceilings; and effective current limits. Each published operating limit is the selected curve result for its branch (the minimum of the applicable temperature and voltage curves), subject to the existing path-disabled, required-data qualification and current-fault rules; a qualified disabled/prohibited path contributes zero. BatterySupervision adds no generic physical/configuration current ceiling, runtime cap or settings input. Actual SOC is not required for either branch or startup eligibility. Missing required evidence leaves the affected branch unqualified with effective zero. A qualified zero is known zero capability; unqualified required information leaves every dependent branch unqualified and its effective current zero. Fault handling applies only while faults recognized under BATSUP-017/022/023 remain current or required information is unqualified; each branch recovers automatically from current qualified evidence when its fault clears. Valid measurements otherwise retain their independent validity. RidingControl consumes limits and qualification for budgeting and battery functional behavior and suppresses requested regenerative braking when charge is unqualified or the qualified charge-current ceiling is zero. | [BMS-001](../Specification/BatteryControl.sysml), [REQ-SYS-BMS-008](Specification/OperatingPolicy.sysml), [REQ-SYS-BMSPOL-001](BatterySupervision/Specification/CommonCurrentCapabilities.sysml), [REQ-SYS-BATSUP-004/005](BatterySupervision/BatterySupervision.md#specification), [REQ-SYS-BATSUP-019](BatterySupervision/Specification/FaultHandling.sysml) |
 | `stateOfChargeOut` → `LE-HMI` | direct `actualStateOfChargePercent.{value, qualification}` pair; HMI consumes the display members in HMI-002/003 and SOC supports display and range information; low-charge warning follows the independent low-voltage status condition. | [BMS-003](Specification/BmsIntegration.sysml), [BATSUP-003](BatterySupervision/Specification/MeasurementQualification.sysml), [SOC-008](../RidingControl/RidingControl.md), [HMI-002/003](../DriverInteraction/HMIControl/Specification/Requirements.sysml), [HMI-009](../RidingControl/Specification/SessionReportPolicy.sysml) |

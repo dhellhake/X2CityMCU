@@ -12,18 +12,18 @@ package X2CitySpecification_Platform_SystemHardwareSoftwareInterface {
             Status: Approved.
             ID: <a id="req-sys-hsi-007"></a>`REQ-SYS-HSI-007` **Approved**
             Original obligation column: Approved requirement
-            Target / allocation direction: [LE-PLATFORM](../../../X2CityMCU.md#le-platform); selected
+            Target / allocation direction: [LE-PLATFORM](../../../../X2CityMCU.md#le-platform); selected
             vehicle power/reset realization remains open; software realization remains pending.
             Derived from / interfaces: IF-A-001–006/009–011,
-            [STA-001](../../../Specification/PowerStartupAndFaults.sysml),
-            [FLT-005](../../../Specification/PowerStartupAndFaults.sysml).
+            [STA-001](../../../../Specification/PowerStartupAndFaults.sysml),
+            [FLT-005](../../../../Specification/PowerStartupAndFaults.sysml).
             Planned verification and open acceptance: `A`, `T-FI`, `T-SYS`: interrupt each relevant
             rail/host and each peer endpoint in every vehicle configuration; verify context invalidation and
             the specified retained states. Derive reset domains, brownout behavior, retention integrity,
             scheduling/health bounds and shared-dependency coverage.
         */
         subject owner:Platform =
-            X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+            X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
         require constraint {
             doc /*
                 A power, reset, retention or platform-health event affecting a vehicle endpoint shall make
@@ -34,6 +34,6 @@ package X2CitySpecification_Platform_SystemHardwareSoftwareInterface {
             */
         }
     }
-    satisfy endpointContextRequalification by X2CitySystemArchitecture::x2CityVehicle.epcs.compute.platform;
+    satisfy endpointContextRequalification by X2CitySystemArchitecture::x2CityVehicle.epcs.controlUnit.computePlatform.platform;
 
 }

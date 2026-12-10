@@ -3,20 +3,18 @@ package X2CityComponent_Traction {
     private import X2CityComponent_TractionControl::*;
     private import X2CityComponent_MotorPositionEstimation::*;
     private import X2CityContract_RidingControl::*;
-    private import X2CityContract_EnergyPath::*;
+    private import X2CityContract_ControlUnit::*;
     private import X2CityContract_MotorControl::*;
     private import X2CityContract_MotorPositionProcessing::*;
     private import X2CityContract_TractionControl::*;
     private import X2CityContract_MotorSignalMeasurement::*;
     part def Traction { // LE-TRACTION
         /* Wrapper for TractionControl and sibling MotorPositionEstimation. Hall and phase electrical observation
-           enter the estimator directly: board packaging never makes TractionHardware their logical source. */
+           enter the estimator directly: board packaging does not change their logical ownership. */
         part tractionControl:TractionControl;
         part motorPositionEstimation:MotorPositionEstimation;
         port ridingAuthorityIn:RidingAuthorityInputPort;
         port wheelTorqueCommandIn:WheelTorqueCommandInputPort;
-        port tractionElectricalPower:TractionElectricalPowerPort { doc /* Physical bidirectional EnergyPath connection for propulsion and regenerative return. */ }
-        port physicalMotorActuation:PhysicalMotorActuationPort { doc /* Explicit physical motor-actuation boundary delegated to TractionControl hardware. */ }
         port qualifiedVehicleMotionOut:QualifiedVehicleMotionOutputPort { doc /* Delegates TractionControl's qualified physical-motion evidence. */ }
         port actualTractionOutputOut:ActualTractionOutputPort { doc /* Delegates TractionControl's actual output-stage evidence. */ }
         port electricalBrakingStateOut:ElectricalBrakingStateOutputPort { doc /* Publishes MotorControl's qualified actual electrical-braking projection for LightControl. */ }
@@ -28,10 +26,6 @@ package X2CityComponent_Traction {
         port tractionConditionEvidenceOut:TractionConditionEvidenceOutputPort { doc /* Local categorized traction evidence for Session; it has no local latch. */ }
         flow ridingAuthorityToTractionControl from ridingAuthorityIn.payload to tractionControl.ridingAuthorityIn.payload;
         flow wheelTorqueCommandToTractionControl from wheelTorqueCommandIn.payload to tractionControl.wheelTorqueCommandIn.payload;
-        interface energyToTractionControl : IfA010TractionElectricalPower
-            connect tractionElectricalPower to tractionControl.tractionElectricalPower;
-        interface motorActuationFromTractionControl : IfA005PhysicalMotorActuation
-            connect tractionControl.physicalMotorActuation to physicalMotorActuation;
         flow hallSignalsToMotorPositionEstimation from hallSignalsIn.hallSignals to motorPositionEstimation.hallSignalsIn.hallSignals;
         flow motorPhaseElectricalToMotorPositionEstimation from motorPhaseElectricalIn.motorPhaseElectrical to motorPositionEstimation.motorPhaseElectricalIn.motorPhaseElectrical;
         interface motorPositionToTractionControl : IfA005MotorPosition

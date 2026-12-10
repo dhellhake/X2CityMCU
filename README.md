@@ -588,6 +588,10 @@ The owner revised riding ambient to **−10…+40°C** to address the cell disch
 
 Resolve the manufacturer's non-isolated UART restriction, actual board/firmware/settings, protection coordination and SOC calibration before dependent integration. Electrical regeneration, range, pack energy/current/thermal behavior and E/E environmental qualification remain required using the supplied load duty case. Loaded 40 km/h compatibility at the selected pack voltage is unresolved against the motor's reported speed constant; BAT-001 records the provisional calculation. The EVM host/adapter and protection augmentation remain to be designed and qualified.
 
+### 10.9 ControlUnit supply and packaging context
+
+Owner decision DEC-CU-001 fixes a common housing for the selected ControlUnit board contributions and nominal 5 V controller-supply and 12 V lighting-supply interfaces. The WeAct board retains 3.3 V logic. VD18MT supply is supplied directly from BatteryControl’s BMS-protected pack output, independent of the ControlUnit’s nominal 5 V and 12 V rails. Rail range, tolerance, capacity, thermal behavior, wake/sleep availability and simultaneous-load margins remain open qualification gates. Motor Hall 5 V supply allocation and load acceptance also remain open; this context selects no converter design or numeric rating. See [ControlUnit](.devenv/Architecture/SystemArchitecture/ControlUnit/ControlUnit.md) and [DEC-CU-001](.devenv/Architecture/DEC-001_Decisions_and_Open_Issues.md#dec-cu-001).
+
 ## 11. External and boundary interfaces
 
 ### 11.1 Item-level external interfaces

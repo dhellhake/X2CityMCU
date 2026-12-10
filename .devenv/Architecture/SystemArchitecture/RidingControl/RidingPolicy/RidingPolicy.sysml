@@ -6,7 +6,7 @@ package X2CityComponent_RidingPolicy {
     private import X2CityContract_MotorControl::*;
     private import X2CityContract_MotorPositionProcessing::*;
     private import X2CityContract_BatteryControl::*;
-    private import X2CityContract_Compute::*;
+    private import X2CityContract_ComputePlatform::*;
     private import X2CityContract_HmiControl::*;
     part def RidingPolicy { // LE-RIDING-POLICY
         doc /* Owns requested, pending and active settings, operation-session and current fault response, riding authority, demand arbitration, capability recovery, regenerative recovery and post-stop state. Explicit qualified Off ends the session regardless of motion; subsequent On begins fresh qualification. Authority and signed demand are separate outputs. */

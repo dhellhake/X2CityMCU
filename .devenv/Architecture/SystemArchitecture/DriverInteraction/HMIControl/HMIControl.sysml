@@ -4,7 +4,6 @@ package X2CityContract_HmiControl {
     private import X2CityContract_LightControl::*;
     private import X2CityContract_BatteryControl::*;
     private import X2CityContract_MotorControl::*;
-    private import X2CityContract_EnergyPath::*;
     private import X2CityContract_ComputeHardware::*;
 
     enum def HmiPowerLockObservationState { enum Active; enum Inactive; enum Unknown; }
@@ -53,7 +52,6 @@ package X2CityComponent_HmiControl {
     private import X2CityContract_LightControl::*;
     private import X2CityContract_BatteryControl::*;
     private import X2CityContract_MotorControl::*;
-    private import X2CityContract_EnergyPath::*;
     private import X2CityContract_ComputeHardware::*;
     private import X2CityContract_HmiElectricalInterface::*;
     private import X2CityComponent_HmiElectricalInterface::*;
@@ -70,7 +68,7 @@ package X2CityComponent_HmiControl {
         port batteryCurrentIn:BatteryCurrentInputPort { doc /* Qualified signed pack current for rider-information encoding. */ }
         port vehicleMotionIn:QualifiedVehicleMotionInputPort { doc /* Qualified Traction-owned speed/direction/standstill for rider-information encoding. */ }
         port vehicleOperationRequestOut:VehicleOperationRequestOutputPort { doc /* HMI-owned qualified physical On/Off semantic request to RidingControl, independent of UART framing or protocol availability. */ }
-        port vehicleElectricalPowerIn:VehicleElectricalPowerInputPort { doc /* EnergyPath supply made available to the VD18MT on/off function. */ }
+        port displayPowerIn:BatteryPowerInputPort { doc /* Direct protected battery power supplied to the VD18MT on/off function independently of MCU startup and sleep. */ }
         port vd18mtConnection:HmiDevicePort { doc /* Vehicle-side logical VD18MT energy and information exchange. */ }
         port controllerWakeOut:ControllerWakeOutputPort { doc /* Conditioned hardware wake forwarded from HmiElectricalInterface to Compute, independent of UART/software execution. */ }
         interface receivedDataToInformation : IfA006HmiUartReceivedData
@@ -86,7 +84,7 @@ package X2CityComponent_HmiControl {
         flow batteryCurrentToInformation from batteryCurrentIn.signedPackCurrentAmperes to hmiInformationProcessing.batteryCurrentIn.signedPackCurrentAmperes;
         flow vehicleMotionToInformation from vehicleMotionIn.payload to hmiInformationProcessing.vehicleMotionIn.payload;
         flow operationRequestFromInformation from hmiInformationProcessing.vehicleOperationRequestOut.request to vehicleOperationRequestOut.request;
-        flow powerToElectrical from vehicleElectricalPowerIn.vehicleElectricalPower to hmiElectricalInterface.vehicleElectricalPowerIn.vehicleElectricalPower;
+        flow displayPowerToElectrical from displayPowerIn.batteryPower to hmiElectricalInterface.displayPowerIn.batteryPower;
         flow displayPowerFromElectrical from hmiElectricalInterface.vd18mtConnection.displayPower to vd18mtConnection.displayPower;
         flow informationToDisplayFromElectrical from hmiElectricalInterface.vd18mtConnection.informationToDisplay to vd18mtConnection.informationToDisplay;
         flow informationFromDisplayToElectrical from vd18mtConnection.informationFromDisplay to hmiElectricalInterface.vd18mtConnection.informationFromDisplay;

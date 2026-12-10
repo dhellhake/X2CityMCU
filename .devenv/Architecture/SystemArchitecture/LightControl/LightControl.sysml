@@ -8,7 +8,7 @@ package X2CityContract_LightControl {
 
     item def LightingAvailability {
         doc /* Qualified budget-derived operational lighting availability constraint from CurrentConsumptionCoordination; it is not measured supply or lamp output.
-         * Available false inhibits all illumination, including rear Full and startup fallback. True permits current selected modes subject to EnergyPath physical supply and protection; it neither proves supply or lamp output nor commands On.
+         * Available false inhibits all illumination, including rear Full and startup fallback. True permits current selected modes subject to ControlUnit physical supply and protection; it neither proves supply or lamp output nor commands On.
          * Unqualified information is not known false. In the live powered actuation context, loss, invalidity, or expiry cannot release a known qualified false restriction; only a new qualified true can release it. Qualification includes transport expiry or timeout evaluated using trusted time, without additional public freshness fields. */
         attribute Available:Boolean;
         item Qualification:QualifiedInformationRecord;
@@ -76,7 +76,7 @@ package X2CityComponent_LightControl {
     private import X2CityContract_LightControl::*;
     private import X2CityComponent_LightModeSelection::*;
     private import X2CityComponent_LightActuation::*;
-    private import X2CityContract_EnergyPath::*;
+    private import X2CityContract_ControlUnit::*;
     private import X2CityContract_BrakeStateIdentification::*;
     private import X2CityContract_MotorControl::*;
 
@@ -88,7 +88,7 @@ package X2CityComponent_LightControl {
         port brakeLeverStateIn:BrakeLeverStateInputPort { doc /* Receives the qualified mechanical brake State/Qualification composite; it is not brake-force evidence. */ }
         port electricalBrakingStateIn:ElectricalBrakingStateInputPort { doc /* Receives Traction's qualified actual electrical-braking present/absent projection. */ }
         port lightingAvailabilityIn:LightingAvailabilityInputPort { doc /* Budget-derived operational constraint, delegated to actuation independently of mode selection. */ }
-        port vehicleElectricalPowerIn:VehicleElectricalPowerInputPort { doc /* Receives distributed vehicle electrical energy from Energy for the contained actuation path. */ }
+        port lightingSupplyPowerIn:LightingSupplyPowerInputPort { doc /* Receives nominal 12 V lighting power from ControlUnit AuxiliaryPowerSupply for the contained actuation path; rail input range, tolerances and current capacity await hardware acceptance. */ }
         port frontIlluminationOut:FrontIlluminationOutputPort;
         port rearIlluminationOut:RearIlluminationOutputPort;
         flow normalRequestToSelection from runningLightStateIn.normalLightRequest to lightModeSelection.runningLightStateIn.normalLightRequest;
@@ -97,7 +97,7 @@ package X2CityComponent_LightControl {
         interface selectedModesToActuation : IfA006LightModes
             connect lightModeSelection.lightModesOut to lightActuation.lightModesIn;
         flow lightingAvailabilityToActuation from lightingAvailabilityIn.lightingAvailability to lightActuation.lightingAvailabilityIn.lightingAvailability;
-        flow vehicleElectricalPowerToActuation from vehicleElectricalPowerIn.vehicleElectricalPower to lightActuation.vehicleElectricalPowerIn.vehicleElectricalPower;
+        flow vehicleElectricalPowerToActuation from lightingSupplyPowerIn.lightingSupplyPower to lightActuation.lightingSupplyPowerIn.lightingSupplyPower;
         flow frontIlluminationFromActuation from lightActuation.frontIlluminationOut.frontIllumination to frontIlluminationOut.frontIllumination;
         flow rearIlluminationFromActuation from lightActuation.rearIlluminationOut.rearIllumination to rearIlluminationOut.rearIllumination;
     }

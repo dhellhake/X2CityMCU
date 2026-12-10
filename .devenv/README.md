@@ -24,11 +24,11 @@
   contains the firmware-visible MCU configuration for the owner-confirmed V1.2
   board with fitted 0.96 inch 80x160 ST7735 LCD, including 550 MHz startup,
   memory, scheduler, watchdog and peripheral requirements.
-- [DRV8300DRGE-EVM vendor reference](Architecture/SystemArchitecture/Traction/TractionControl/TractionHardware/TractionHardware.md#drv8300drge-evm-vendor-reference) retains
+- [DRV8300DRGE-EVM vendor reference](Architecture/SystemArchitecture/ControlUnit/MotorDriver/MotorDriver.md#drv8300drge-evm-vendor-reference) retains
   the reduced vendor documentation set. The owner-selected-board [integration and
-  requirements fit](Architecture/SystemArchitecture/Traction/TractionControl/TractionHardware/TractionHardware.md#drv8300drge-evm-integration-and-requirements-fit)
+  requirements fit](Architecture/SystemArchitecture/ControlUnit/MotorDriver/MotorDriver.md#drv8300drge-evm-integration-and-requirements-fit)
   records the separate project allocation, host/adapter and acceptance boundaries.
-  The canonical [EVM–WeAct traction HSI](Architecture/SystemArchitecture/Traction/TractionControl/TractionHardware/TractionHardware.md#drv8300drge-evm--weact-stm32h723vgt6-traction-hsi)
+  The canonical [EVM–WeAct traction HSI](Architecture/SystemArchitecture/ControlUnit/MotorDriver/MotorDriver.md#drv8300drge-evm--weact-stm32h723vgt6-traction-hsi)
   contains the one vehicle pin/peripheral/epoch/inhibit contract and its Draft qualification gates. Software realization and runtime integration remain pending.
 
 The owner-selected WeAct Studio STM32H723VGT6 is the vehicle controller board; its existing firmware evidence remains a controlled development configuration. Its physical

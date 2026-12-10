@@ -258,7 +258,7 @@ package X2CitySpecification_AcceleratorPositionIdentification_Requirements {
             ID: <a id="req-sys-acc-026"></a>`REQ-SYS-ACC-026` **Draft**
             Original obligation column: Requirement
             Derived from: [REQ-SYS-STA-003](../../../Specification/PowerStartupAndFaults.sysml),
-            [REQ-SYS-HSI-007](../../../Compute/Platform/Specification/SystemHardwareSoftwareInterface.sysml)
+            [REQ-SYS-HSI-007](../../../ControlUnit/ComputePlatform/Platform/Specification/SystemHardwareSoftwareInterface.sysml)
             Related / governing contracts: Initial qualification and recognized-fault criteria remain
             distinct.
             Planned verification / acceptance: `T-SYS`, `T-FI`: start with an old measurement visible,

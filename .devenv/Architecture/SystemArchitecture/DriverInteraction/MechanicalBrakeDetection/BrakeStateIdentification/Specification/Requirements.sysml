@@ -108,7 +108,7 @@ package X2CitySpecification_BrakeStateIdentification_Requirements {
             Original obligation column: Requirement
             Derived from: [REQ-SYS-BRKDET-002](../../Specification/Requirements.sysml),
             [REQ-SYS-INT-002](../../../../Specification/InterfaceQualification.sysml),
-            [REQ-SYS-HSI-007](../../../../Compute/Platform/Specification/SystemHardwareSoftwareInterface.sysml).
+            [REQ-SYS-HSI-007](../../../../ControlUnit/ComputePlatform/Platform/Specification/SystemHardwareSoftwareInterface.sysml).
             Related / governing contracts: `REQ-SYS-INP-002`, `REQ-SYS-PLT-002`.
             Planned verification and remaining gate: `T-SW`, `T-FI`: start with old evidence available,
             perform startup checks, recover health without a measurement, then supply a new measurement;

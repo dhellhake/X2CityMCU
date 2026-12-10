@@ -1,12 +1,12 @@
-# TractionHardware
-## TractionHardware requirements
+# MotorDriver
+## MotorDriver requirements
 
 **Draft successor allocation — 2026-10-02.** **Type:** Abstract Hardware Requirement. **Target:** `LE-TRACTION-HW`, realized by the traction power/interface hardware.
 
-TractionHardware provides physical actuation and its physical evidence. HC-TRACTION-POWER/HC-INPUT-FE can support both TractionHardware and the independent MotorSignalMeasurement role, but there is no logical `LE-TRACTION-HW` Hall/current/bridge-observation feed. `LE-MOTOR-SIGNAL` exclusively owns that measurement evidence. The independent hardware shutdown path remains distinct from a software zero command and from evidence of the physical output.
+MotorDriver provides physical actuation and its physical evidence. HC-TRACTION-POWER/HC-INPUT-FE can support both MotorDriver and the independent MotorSignalMeasurement role, but there is no logical `LE-TRACTION-HW` Hall/current/bridge-observation feed. `LE-MOTOR-SIGNAL` exclusively owns that measurement evidence. The independent hardware shutdown path remains distinct from a software zero command and from evidence of the physical output.
 
 
-`REQ-SYS-MSM-001/002` remain canonical in [MotorSignalMeasurement requirements](../../MotorPositionEstimation/MotorSignalMeasurement/MotorSignalMeasurement.md). The first owns low-side current measurement, and both own the logical Hall/current/bridge observation contract. HC-TRACTION-POWER/HC-INPUT-FE may support that independent role without a logical TractionHardware observation feed.
+`REQ-SYS-MSM-001/002` remain canonical in [MotorSignalMeasurement requirements](../../Traction/MotorPositionEstimation/MotorSignalMeasurement/MotorSignalMeasurement.md). The first owns low-side current measurement, and both own the logical Hall/current/bridge observation contract. HC-TRACTION-POWER/HC-INPUT-FE may support that independent role without a logical MotorDriver observation feed.
 
 ## Specification
 
@@ -68,7 +68,7 @@ The following maps the requirements materially affected by the selection. It doe
 
 | Requirement / existing contract | Board fit | Required realization or qualification |
 | --- | --- | --- |
-| `REQ-SYS-TRQHW-001`; `REQ-SYS-MSM-001/002`; HW-I-003 | **Partial fit.** The bridge, local rails and motor/board-temperature sources fit TractionHardware, while Hall/current evidence physically serves direct MotorPositionEstimation inputs. One board may serve both logical functions; TractionHardware does not relay Hall or phase evidence. | Define the host/adapter pin map, ADC trigger/sample epochs, valid windows at the selected PWM/modulation range, reconstruction semantics, Vdc latency, calibration and board thermal/current envelope. Keep applied winding-voltage evidence unavailable until its separate qualified source exists. Supply independently acting shutdown and separately observed physical-stage/output-energy evidence externally. |
+| `REQ-SYS-TRQHW-001`; `REQ-SYS-MSM-001/002`; HW-I-003 | **Partial fit.** The bridge, local rails and motor/board-temperature sources fit MotorDriver, while Hall/current evidence physically serves direct MotorPositionEstimation inputs. One board may serve both logical functions; MotorDriver does not relay Hall or phase evidence. | Define the host/adapter pin map, ADC trigger/sample epochs, valid windows at the selected PWM/modulation range, reconstruction semantics, Vdc latency, calibration and board thermal/current envelope. Keep applied winding-voltage evidence unavailable until its separate qualified source exists. Supply independently acting shutdown and separately observed physical-stage/output-energy evidence externally. |
 | `REQ-SYS-ENE-002/003`, `REQ-SYS-FSC-005/006` (Draft) | **Augmentation required.** The selected EVM has no local comparator clamp or independent shutdown. | Establish an independent safe transition for host loss, off/fault, high-SOC/charge-ineligible regeneration and wheel drive. Characterize bus overvoltage, BMS path removal, body-diode paths, residual energy, external contacts and wheel restraint; do not credit a zero command or a BMS telemetry/status bit. |
 | `REQ-SYS-BRK-001–005`, rear-light policy | **Compatible but not implementing the policy.** FOC accepts signed wheel-torque demand; no brake input or lamp output belongs to EVM. | Host arbitration must inhibit only positive torque on brake, preserve allowed accelerator-requested regeneration, and report active electrical braking only from qualified observed decelerating wheel torque. Hardware lamp default/full priority remains `HC-LAMP-DRIVE` work. |
 | `REQ-SYS-TRQCTL-001` | **Compatible subject to timing.** Six PWM inputs and three shunts can serve the Hall-required estimator and FOC. | The phase-excitation command carries overriding actuation inhibition. Independent physical-stage/protection evidence must remain distinct from that command. No rider speed servo, hold current, forced alignment, sensorless fallback or field weakening. Verify PWM/gate timing, current-feedback coherence and failure response. |
@@ -84,6 +84,7 @@ The [allocated traction HSI](#drv8300drge-evm--weact-stm32h723vgt6-traction-hsi)
 
 This selection supersedes only previous statements that no inverter is selected. It does not close the existing energy, motor, safety or architecture issues.  The controlled design must add an external shutdown/protection implementation; the eventual owner decision is needed only if that augmentation cannot meet the approved physical outcome without a requirement or architecture change.  No requirement is weakened by this board choice.
 
+<a id="drv8300drge-evm--weact-stm32h723vgt6-traction-hsi"></a>
 ## DRV8300DRGE-EVM ↔ WeAct STM32H723VGT6 traction HSI
 
 **Draft 0.4 — 2026-09-21.** This is the canonical, allocated vehicle traction interconnection and software HSI for `HC-TRACTION-POWER`, `HC-CONTROLLER`, `HC-INPUT-FE` and the logical traction-control responsibility. It refines the selected EVM and WeAct integration records; it does not alter an approved requirement, authorize firmware, or demonstrate bench or vehicle acceptance.
@@ -150,7 +151,7 @@ With the 15-MHz selected ADC clock, ADC1/ADC2 offset calibration takes 1280 ADC 
 
 #### Regular ADC configuration derivation gate
 
-The 1-kHz regular scan is a planned nominal integration target, not a selected STM32 trigger or rank table. Before implementation, the platform responsibility shall derive and record the regular trigger source, start phase, rate/jitter bound, ADC1 and ADC2 rank/channel tables, DMA scan lengths, injected-pre-emption behavior and error/vector binding in the [DEC-001 decision record](../../../../DEC-001_Decisions_and_Open_Issues.md). At startup it shall read back those identities and hold regular acquisition unavailable on absent, mismatched or unqualified configuration. Measurement must establish the achieved period/jitter and the independent 10-ms consumer latency; neither nominal value is acceptance evidence.
+The 1-kHz regular scan is a planned nominal integration target, not a selected STM32 trigger or rank table. Before implementation, the platform responsibility shall derive and record the regular trigger source, start phase, rate/jitter bound, ADC1 and ADC2 rank/channel tables, DMA scan lengths, injected-pre-emption behavior and error/vector binding in the [DEC-001 decision record](../../../DEC-001_Decisions_and_Open_Issues.md). At startup it shall read back those identities and hold regular acquisition unavailable on absent, mismatched or unqualified configuration. Measurement must establish the achieved period/jitter and the independent 10-ms consumer latency; neither nominal value is acceptance evidence.
 
 #### Applied winding-voltage evidence gate
 

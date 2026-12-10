@@ -10,7 +10,7 @@
 
 ```mermaid
 flowchart LR
-    VD[Supplied VD18MT] <-->|display power, raw UART bytes, physical power-lock| HW
+    VD[Supplied VD18MT] <-->|direct protected-pack power, raw UART bytes, physical power-lock| HW
     subgraph HmiControl[LE-HMI-CONTROL]
         HW[LE-HMI-ELECTRICAL]
         SW[LE-HMI]
@@ -27,7 +27,7 @@ flowchart LR
     RidingControl -->|reportableErrorCodesOut| SW
     Battery -->|qualified SOC/current| SW
     Traction -->|qualified motion speed| SW
-    Energy[LE-ENERGY-PATH] -->|display supply| HW
+    ControlUnit[LE-CONTROL-UNIT] -->|battery-derived vehicle electrical power, voltage unspecified| HW
 ```
 
 `HmiElectricalInterface` publishes `HmiPowerLockObservation` as Active, Inactive or Unknown with integrity from the supplied physical power-lock signal. It also conditions that signal to an MCU-safe hardware wake output, forwarded through Compute to ComputeHardware independently of execution and UART. This preserves wake while the MCU sleeps; the wake path does not depend on software or UART.
@@ -36,7 +36,7 @@ flowchart LR
 
 HmiInformationProcessing also owns UART framing, protocol interpretation, timestamps and VD18MT encoding. It receives the qualified set of known current reportable codes and qualified SOC, current and speed records. HmiInformationProcessing cycles distinct codes in ascending order with a common calibrated dwell and produces outgoing bytes without claiming visible-display acknowledgement. A qualified empty set reports 0x00 and does not establish that every fault source is healthy. It reuses `RiderSettingsRequest`; setting acceptance and active-policy state remain in `RidingControl`. Vehicle control uses a fixed nominal 16-inch basis independently of the configurable VD18MT display wheel-size setting. Changing that display setting can make shown speed inaccurate, but cannot change control speed, direction, standstill or regeneration.
 
-RidingControl owns lifecycle, Ready, current-fault inhibition and riding permission. Runtime initialization readiness is a prerequisite, not Ready. The [Compute overview](../../Compute/Compute.md) describes startup and guarded sleep execution. This logical contract makes no physical disconnect/isolation claim. Transmission provides no display acknowledgement; selected-device presentation validation remains open.
+RidingControl owns lifecycle, Ready, current-fault inhibition and riding permission. Runtime initialization readiness is a prerequisite, not Ready. The [Compute overview](../../ControlUnit/ComputePlatform/ComputePlatform.md) describes startup and guarded sleep execution. This logical contract makes no physical disconnect/isolation claim. Transmission provides no display acknowledgement; selected-device presentation validation remains open.
 
 Pins, wire colours, ground, connector topology, voltage classes and electrical limits are owned by the [VD18MT electrical refinement](HmiElectricalInterface/HmiElectricalInterface.sysml). The project-independent [VD18MT reference](#vd18mt-device-reference-vd18mt-tongsheng-uart-interface) remains the source for supplied-device evidence.
 
@@ -52,7 +52,7 @@ Pins, wire colours, ground, connector topology, voltage classes and electrical l
 These are System requirements targeted to `LE-HMI-CONTROL`. The information-processing leaf provides only the bounded software contribution; RidingControl maps known current conditions to reportable codes; the information-processing leaf cycles those codes.
 
 
-The confirmed VD18MT device reference remains project-independent. Its historical implementation is evidence only. Selected-unit identity, connector electrical limits, timing, UART transport limits, display presentation, speed-status fallback and period remain open acceptance work under `WS-OI-008`/`009`. Pin-5 conditioning and wake-input compatibility are traced by [REQ-SYS-HMIE-002](HmiElectricalInterface/Specification/Requirements.sysml) and [REQ-SYS-CMPH-001](../../Compute/ComputeHardware/Specification/Requirements.sysml). The awake observation and operation-request derivation are allocated to [REQ-SYS-CMPH-002](HmiElectricalInterface/Specification/Requirements.sysml) and [REQ-SYS-PLT-004](HmiInformationProcessing/Specification/Requirements.sysml); raw physical Inactive-to-Off recognition remains Draft pending selected-unit qualification and is not a measured fact.
+The confirmed VD18MT device reference remains project-independent. Its historical implementation is evidence only. Selected-unit identity, connector electrical limits, timing, UART transport limits, display presentation, speed-status fallback and period remain open acceptance work under `WS-OI-008`/`009`. Pin-5 conditioning and wake-input compatibility are traced by [REQ-SYS-HMIE-002](HmiElectricalInterface/Specification/Requirements.sysml) and [REQ-SYS-CMPH-001](../../ControlUnit/ComputePlatform/ComputeHardware/Specification/Requirements.sysml). The awake observation and operation-request derivation are allocated to [REQ-SYS-CMPH-002](HmiElectricalInterface/Specification/Requirements.sysml) and [REQ-SYS-PLT-004](HmiInformationProcessing/Specification/Requirements.sysml); raw physical Inactive-to-Off recognition remains Draft pending selected-unit qualification and is not a measured fact.
 
 ## Specification
 

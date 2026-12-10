@@ -58,7 +58,7 @@ package X2CitySpecification_X2CityMCU_BatteryControl {
             levels, grounding/power domains and permissible vehicle interface arrangement; verify relevant
             powered/unpowered/disconnected states and credible interface faults with suitably rated methods.
             Sources: PD `OBJ-005`, `OI-045/046`; BAT-001;
-            [energy protection](../EnergyPath/EnergyPath.md)
+            [energy protection](../X2CityMCU.md)
             Open dependencies / qualifications: `OI-041/045/046/049`: resolve the explicit non-isolated UART
             warning before vehicle electrical interconnection. Connector B+ is not a logic supply.
             Interface/isolating realization and margins remain to be derived.
@@ -93,7 +93,7 @@ package X2CitySpecification_X2CityMCU_BatteryControl {
             restart; separately, protection trip, path interruption and power loss. Verify physical energy
             outcomes and fresh riding Ready guards under their existing release events.
             Sources: PD `OI-041/045/048/049`; BAT-001; DEC-FLT-002–009;
-            [energy protection](../EnergyPath/EnergyPath.md)
+            [energy protection](../X2CityMCU.md)
             Open dependencies / qualifications: `WS-OI-007/018/019`: derive event classification and finite
             protective response. A BMS-reported fault, including a BMS-reported thermal fault, contributes
             to the independent BatteryStatus battery-fault condition and uses 0x07. Physical battery thermal
@@ -129,7 +129,7 @@ package X2CitySpecification_X2CityMCU_BatteryControl {
             [REQ-SYS-ENE-003](EnergyAndProtection.sysml)
             Planned verification / acceptance: `I`, `A`, `T-SYS`, `T-FI`. Analyze the energized-path
             configurations in
-            [energy protection](../EnergyPath/EnergyPath.md), then
+            [energy protection](../X2CityMCU.md), then
             verify loss of each vehicle host/supply/link, BMS charge-path interruption during wheel
             generation, handling and detached storage against assigned physical limits.
             Open dependencies / qualifications: OI-041/045/048/049/061/063. Identify remaining sources,

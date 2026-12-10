@@ -19,9 +19,9 @@ This file contains only the new lifecycle-adjacent Platform allocation. Unrelate
 <a id="context-system-interface-allocations-system-interface-allocations"></a>
 ## System interface allocations
 
-**Draft successor — 2026-10-28; retains REQ-001-R2.0.** This page retains the System-level Abstract Software obligations for acquisition, context, compiled parameters, caller-supplied time and fast-epoch execution. Their logical targets and parent links remain active; software realization and Unit Requirements are pending under [DEC-ARCH-004](../../../DEC-001_Decisions_and_Open_Issues.md#dec-arch-004).
+**Draft successor — 2026-10-28; retains REQ-001-R2.0.** This page retains the System-level Abstract Software obligations for acquisition, context, compiled parameters, caller-supplied time and fast-epoch execution. Their logical targets and parent links remain active; software realization and Unit Requirements are pending under [DEC-ARCH-004](../../../../DEC-001_Decisions_and_Open_Issues.md#dec-arch-004).
 
-The cross-leaf fast-epoch interface [REQ-SYS-TRQIO-001](../../Specification/SystemHardwareSoftwareInterface.sysml) remains canonical in the System HSI table. Its obligations retain separate acquisition, phase-current, supply and motor-control responsibilities through their logical targets.
+The cross-leaf fast-epoch interface [REQ-SYS-TRQIO-001](../../../Specification/SystemHardwareSoftwareInterface.sysml) remains canonical in the System HSI table. Its obligations retain separate acquisition, phase-current, supply and motor-control responsibilities through their logical targets.
 
 <a id="context-system-interface-allocations-caller-supplied-execution-time-and-private-validity"></a>
 ### Caller-supplied execution time and private validity
